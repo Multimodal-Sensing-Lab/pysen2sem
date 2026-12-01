@@ -1,5 +1,4 @@
 """Reproduce Table 30 from archived standalone and integrated gaze vectors.
-Reconstructed table-generation script, not the historical source file.
 """
 import argparse
 from pathlib import Path

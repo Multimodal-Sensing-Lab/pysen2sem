@@ -1,5 +1,4 @@
 """Reproduce Table 26 from archived benchmark counts and controlled reference boxes.
-Reconstructed table-generation script, not the historical source file.
 """
 import argparse
 from pathlib import Path

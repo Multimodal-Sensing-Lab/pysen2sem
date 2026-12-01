@@ -1,5 +1,5 @@
-"""Collect evidence required by supervisor comments A227 and A293.
-Read-only w.r.t. thesis, project, archived results and datasets. Outputs are new.
+"""Collect CAER-S dataset diagnostics and compare standalone and integrated blink measurements.
+Read existing validation records and datasets; write diagnostics to a separate output directory.
 Run in the original project's Python environment. No model training.
 """
 from __future__ import annotations
@@ -173,7 +173,7 @@ def main():
     p.add_argument('--blink-root',type=Path)
     p.add_argument('--blink-evaluator',type=Path)
     p.add_argument('--blink-results',type=Path)
-    p.add_argument('--out',type=Path,default=Path('round3_missing_evidence'))
+    p.add_argument('--out',type=Path,default=Path('supplementary_diagnostics'))
     p.add_argument('--only',choices=['caer','blink','both'],default='both')
     a=p.parse_args(); project=a.project.resolve();out=a.out.resolve()
     if out.exists():raise FileExistsError(f'Output directory already exists: {out}. Use a new output directory.')

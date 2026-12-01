@@ -86,27 +86,27 @@
   },
   {
     "file": "A05_Blink_discrepancy/blink_rerun_sequence_counts.csv",
-    "source": "round3_missing_evidence(1).zip::blink_rerun_sequence_counts.csv",
+    "source": "Local supplementary archive (archive name omitted)::blink_rerun_sequence_counts.csv",
     "sha256": "2a5950fc84573bab02314c5b410b795769f712b858ab5aeb09891e844d15e894"
   },
   {
     "file": "A05_Blink_discrepancy/collect_round3_evidence.py",
-    "source": "PySen2Sem_A227_A293_Complete_Handover(1).zip::PySen2Sem_A227_A293_evidence_extractor.zip::collect_round3_evidence.py",
-    "sha256": "394665a08bc4a627c44388229ec3df2d476501a9dba36ec583c133a610a6d6c9"
+    "source": "Local supplementary archive (archive name omitted)::collect_round3_evidence.py",
+    "sha256": "4acf9e913767da514d92226bbe8e6b0d02a30504ba939141bd211f92c5fd9cda"
   },
   {
     "file": "A05_Blink_discrepancy/blink_event_interval_differences.csv",
-    "source": "round3_missing_evidence(1).zip::blink_event_interval_differences.csv",
+    "source": "Local supplementary archive (archive name omitted)::blink_event_interval_differences.csv",
     "sha256": "c74180d22da3af7269771809c5bf740c516f94dfa26da61237acc010f73baec3"
   },
   {
     "file": "A05_Blink_discrepancy/blink_evidence_summary.json",
-    "source": "round3_missing_evidence(1).zip::blink_evidence_summary.json",
+    "source": "Local supplementary archive (archive name omitted)::blink_evidence_summary.json",
     "sha256": "48c75d672e3755620ee7c2f2609bd0f44248841c5e51b663c5666d1b9471914e"
   },
   {
     "file": "A05_Blink_discrepancy/blink_frame_differences.csv",
-    "source": "round3_missing_evidence(1).zip::blink_frame_differences.csv",
+    "source": "Local supplementary archive (archive name omitted)::blink_frame_differences.csv",
     "sha256": "16788ce0d5d7b1426dfb0cd3ec3a0102a8b288b43134572f88dbe6564412703d"
   },
   {
@@ -116,7 +116,7 @@
   },
   {
     "file": "A05_Blink_discrepancy/blink_sequence_availability_comparison.csv",
-    "source": "round3_missing_evidence(1).zip::blink_sequence_availability_comparison.csv",
+    "source": "Local supplementary archive (archive name omitted)::blink_sequence_availability_comparison.csv",
     "sha256": "1e1c044adc28e3c9b8df3ce061db74dc87ef72c247cf9c4507499dd3ac75be62"
   },
   {
@@ -126,7 +126,7 @@
   },
   {
     "file": "A05_Blink_discrepancy/blink_neighbor_controlled_trace.csv",
-    "source": "round3_missing_evidence(1).zip::blink_neighbor_controlled_trace.csv",
+    "source": "Local supplementary archive (archive name omitted)::blink_neighbor_controlled_trace.csv",
     "sha256": "34213016ba63187d1fb21d0bbb072274623baf855259688e4ae97293e10e8bc6"
   },
   {
@@ -438,12 +438,12 @@
   },
   {
     "file": "D04_CAER_annotation/caers_evidence_summary.json",
-    "source": "round3_missing_evidence(1).zip::caers_evidence_summary.json",
+    "source": "Local supplementary archive (archive name omitted)::caers_evidence_summary.json",
     "sha256": "ddfcc37e041f417db7947740b62ca157ed5c2d98afff4834327da9f1bdbefd08"
   },
   {
     "file": "D04_CAER_annotation/test.txt",
-    "source": "PySen2Sem_A227_A293_Complete_Handover(1).zip::test.txt",
+    "source": "Local supplementary archive (archive name omitted)::test.txt",
     "sha256": "27e61a923ae0c4715cb207333a02459b2e62d554a12e5710b54485eea369a258"
   },
   {
@@ -604,18 +604,18 @@
   },
   {
     "file": "T26_Blink_size/blink_face_size_groups.csv",
-    "source": "PySen2Sem_A227_A293_Complete_Handover(1).zip::previous_evidence/blink_face_size_groups.csv",
+    "source": "Local supplementary archive (archive name omitted)::previous_evidence/blink_face_size_groups.csv",
     "sha256": "36069db3e1c9d71ad9b218a2d11cdb9df90762d94a813e3bfe12aa222e08d509"
   },
   {
     "file": "T26_Blink_size/blink_sequence_f1_and_face_size.csv",
-    "source": "PySen2Sem_A227_A293_Complete_Handover(1).zip::previous_evidence/blink_sequence_f1_and_face_size.csv",
+    "source": "Local supplementary archive (archive name omitted)::previous_evidence/blink_sequence_f1_and_face_size.csv",
     "sha256": "490df1080f008b6ffec8496c695eedef8a0d49954226dbe806f67d277da8942c"
   },
   {
     "file": "T26_Blink_size/recompute_blink_face_size.py",
     "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/table_reproduction/recompute_blink_face_size.py",
-    "sha256": "fe849fd3131d923804ca3abfb2fa5284fbce75fcd7b3ede04512b55f6f6a8337"
+    "sha256": "166517f2f8a09a63c92a19a761a402fe749c7f1e8ce5eb9f6d56e6cdd782b8fa"
   },
   {
     "file": "T30_Gaze/gaze_integrated_comparison.csv",
@@ -630,7 +630,7 @@
   {
     "file": "T30_Gaze/recompute_gaze_comparison.py",
     "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/table_reproduction/recompute_gaze_comparison.py",
-    "sha256": "8eb16bf4bc628a8ff0be451a1c432e7a96eae6681ffcdee6a5b794a2df90d734"
+    "sha256": "c5f9c3c9433cfbc3fe29b868099f8435576fc63136bef986655dd8a863b021d5"
   },
   {
     "file": "T32_CAER/caers_visual_errors.csv",
@@ -649,12 +649,12 @@
   },
   {
     "file": "T32_CAER/caers_class_coverage.csv",
-    "source": "round3_missing_evidence(1).zip::caers_class_coverage.csv",
+    "source": "Local supplementary archive (archive name omitted)::caers_class_coverage.csv",
     "sha256": "967ca80378d125aff97d3d2fc7ad46a8e8248168be3483fea349dfea1f9a034a"
   },
   {
     "file": "T32_CAER/caers_test_manifest.csv",
-    "source": "round3_missing_evidence(1).zip::caers_test_manifest.csv",
+    "source": "Local supplementary archive (archive name omitted)::caers_test_manifest.csv",
     "sha256": "4c3f008e493689bf3a2a0947cb0413480c9c435327235489660aeca90279fda4"
   },
   {
@@ -664,7 +664,7 @@
   },
   {
     "file": "T32_CAER/collect_caers_final_evidence.py",
-    "source": "PySen2Sem_A227_A293_Complete_Handover(1).zip::collect_caers_final_evidence.py",
+    "source": "Local supplementary archive (archive name omitted)::collect_caers_final_evidence.py",
     "sha256": "b2256ba19e093947abb6250bf9c5abb91346215966185520e1683948f44a479f",
     "source_sha256": "868968a006639ad2f4cdea73d839b1029181137d6a3323d3625760f97a97897b"
   },
