@@ -1,0 +1,9 @@
+{
+  "full_count": 20992,
+  "evaluated_count": 13942,
+  "excluded_count": 7050,
+  "benchmark_csv_sha256": "d9fb46135de3fb4d6eb83715d7a918f3c7dfd7df832190c6f25e33a5fcb9d240",
+  "note": "Class coverage only; visual-condition bias requires additional image-level assessment.",
+  "original_box_file_sha256": "27e61a923ae0c4715cb207333a02459b2e62d554a12e5710b54485eea369a258",
+  "original_box_file_bytes": 456734
+}

@@ -1,0 +1,12 @@
+{
+  "recorded_observations": [
+    "Repository: https://github.com/Multimodal-Sensing-Lab/pysen2sem",
+    "Earlier deposited revision: 0ba99f8",
+    "Intermediate revision: 7a566bfc2f3805d4817d6bf34829974236e1e0cd (parent 0ba99f8; README.md only)",
+    "Archived revision: 3760ec7552bc6bb3970053cc5101060161ad46fd (parent 7a566bf; 15 files under validation/emotion_recognition, documentation and synthetic demonstration)",
+    "Sources:",
+    "https://github.com/Multimodal-Sensing-Lab/pysen2sem/commit/7a566bfc2f3805d4817d6bf34829974236e1e0cd",
+    "https://github.com/Multimodal-Sensing-Lab/pysen2sem/commit/3760ec7552bc6bb3970053cc5101060161ad46fd",
+    "The two commits form a direct parent chain from the earlier deposited revision. Their displayed change lists do not alter core face-analysis code, benchmark evaluation scripts or original benchmark result files."
+  ]
+}

@@ -1,0 +1,3 @@
+inference_path,images,mean_deg,median_deg
+Standalone benchmark,37629,8.241855199453523,7.744507660118784
+Integrated path,37661,8.247859544528787,7.74077165233302

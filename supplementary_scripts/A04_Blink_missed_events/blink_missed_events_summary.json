@@ -1,0 +1,17 @@
+{
+  "gt": 7564,
+  "pred": 5979,
+  "tp": 1938,
+  "fp": 4041,
+  "fn": 5626,
+  "precision": 0.3241344706472654,
+  "recall": 0.2562136435748281,
+  "f1": 0.2861995126633685,
+  "missed_coverage": {
+    "all": 4154,
+    "partial": 784,
+    "none": 687,
+    "out_of_range": 1
+  },
+  "fully_measured_without_three_closed": 1834
+}

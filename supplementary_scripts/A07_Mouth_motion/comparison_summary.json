@@ -1,0 +1,24 @@
+{
+  "matched_records": 158286,
+  "absolute_tolerance": 1e-12,
+  "outputs": {
+    "mouth_openness": {
+      "matched": 158286,
+      "exactly_equal": 39263,
+      "maximum_absolute_difference": 2.220446049250313e-16,
+      "within_tolerance": 158286
+    },
+    "mouth_movement": {
+      "matched": 158286,
+      "exactly_equal": 36781,
+      "maximum_absolute_difference": 3.3306690738754696e-16,
+      "within_tolerance": 158286
+    },
+    "mouth_velocity": {
+      "matched": 158286,
+      "exactly_equal": 36893,
+      "maximum_absolute_difference": 9.992007221626409e-15,
+      "within_tolerance": 158286
+    }
+  }
+}

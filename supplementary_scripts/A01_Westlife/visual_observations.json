@@ -1,0 +1,10 @@
+{
+  "recorded_observations": [
+    "Source: Westlife(1).mp4, original ECCV tracking video supplied with Westlife_gt(2).xml.",
+    "Frame numbers are one-based, matching the reference XML and component-execution records.",
+    "Frame 1: 0 reference boxes, 26 tracked boxes; several boxes visibly enclose audience faces.",
+    "Frame 100: 4 reference boxes, 13 tracked boxes; 9 have maximum reference IoU below 0.50, including boxes enclosing visible audience faces.",
+    "Frame 700: 1 reference box, 1 tracked box; IoU approximately 0.6715.",
+    "The original footage is retained locally; use the optional --video argument of analyze_westlife.py to reproduce the overlays. Visual inspection is illustrative, not an exhaustive accounting of benchmark false positives."
+  ]
+}

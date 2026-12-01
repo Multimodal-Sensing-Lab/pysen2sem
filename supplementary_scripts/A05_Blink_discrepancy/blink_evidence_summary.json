@@ -1,0 +1,24 @@
+{
+  "original_benchmark_available": 389567,
+  "rerun_available": 389567,
+  "original_integrated_available": 389366,
+  "standalone_only": 201,
+  "integrated_only": 0,
+  "net_availability_difference": 201,
+  "rerun_sequence_counts_match_original": true,
+  "original_benchmark_events": 5984,
+  "rerun_benchmark_events": 5984,
+  "replayed_integrated_events": 5979,
+  "integrated_only_event_intervals": 1,
+  "standalone_only_event_intervals": 6,
+  "controlled_trace_rows": 201,
+  "neighbor_rejection_count": 201,
+  "evaluator_sha256": "aca1b514646fb06733dd827c32a16cbc25e4d4deb6660c93af23bfd93cbadad3",
+  "model_sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "archived_benchmark_csv_sha256": "2a5950fc84573bab02314c5b410b795769f712b858ab5aeb09891e844d15e894",
+  "archived_integrated_csv_hashes": {
+    "eye_openness_blink_component_results_part001.csv": "e5e710862223736e7620d656eb7aab7e66e2cf7c6ee7b7c4b28fce87d73ec4cd",
+    "eye_openness_blink_component_results_part002.csv": "c8a7dad98bbb719d820d39146b657d1c4ba634f6c3ce89758f5ed4714a782aa2"
+  },
+  "warning": "A new rerun is not the historical frame log. If aggregate and per-sequence counts fail to reproduce, do not attribute historical differences to this run. The paired control isolates only the supplied other_boxes setting for the rerun."
+}

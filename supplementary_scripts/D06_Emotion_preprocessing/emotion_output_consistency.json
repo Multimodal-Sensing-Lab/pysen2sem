@@ -1,0 +1,9 @@
+{
+  "recorded_rows": 23746,
+  "emotion_available_rows": 23745,
+  "label_matches": 23745,
+  "max_confidence_absolute_error": 0.0,
+  "max_score_absolute_error": 0.0,
+  "wrapper_bgr_to_rgb": true,
+  "wrapper_logits_false": true
+}

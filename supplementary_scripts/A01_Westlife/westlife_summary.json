@@ -1,0 +1,30 @@
+{
+  "video_frames": 5736,
+  "reference_trajectories": 4,
+  "reference_observations": 11380,
+  "frames_with_reference": 5045,
+  "frames_without_reference": 691,
+  "frames": [
+    {
+      "frame": 1,
+      "reference_boxes": 0,
+      "tracked_boxes": 26,
+      "boxes_below_iou_0_50": 26,
+      "maximum_iou": 0.0
+    },
+    {
+      "frame": 100,
+      "reference_boxes": 4,
+      "tracked_boxes": 13,
+      "boxes_below_iou_0_50": 9,
+      "maximum_iou": 0.7264758931449896
+    },
+    {
+      "frame": 700,
+      "reference_boxes": 1,
+      "tracked_boxes": 1,
+      "boxes_below_iou_0_50": 0,
+      "maximum_iou": 0.6714922685945193
+    }
+  ]
+}

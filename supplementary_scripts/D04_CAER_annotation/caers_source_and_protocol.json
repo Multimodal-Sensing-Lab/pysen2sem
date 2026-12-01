@@ -1,0 +1,22 @@
+{
+  "repository": "https://github.com/ndkhanh360/CAER",
+  "local_sha256": "27e61a923ae0c4715cb207333a02459b2e62d554a12e5710b54485eea369a258",
+  "local_bytes": 456734,
+  "matches_previous_evidence": true,
+  "published_download_url": "https://drive.google.com/file/d/1eEpjAmLrz9f9_SqZh5qCPsScHikg91V4/view",
+  "verified_immutable_readme": true,
+  "download_matches_local": true,
+  "errors": [],
+  "commit": "93d25828ce2ea050fb379d85258ba3fdbf59d2a6",
+  "commit_date": "2021-01-22T10:51:38Z",
+  "commit_url": "https://github.com/ndkhanh360/CAER/commit/93d25828ce2ea050fb379d85258ba3fdbf59d2a6",
+  "readme_url": "https://github.com/ndkhanh360/CAER/blob/93d25828ce2ea050fb379d85258ba3fdbf59d2a6/README.md",
+  "readme_sha256": "98040f63f95ef3406d09fe9c1de2c54a3d949762eb7237f4ab4f96ba1ff39d20",
+  "download_bytes": 456734,
+  "download_sha256": "27e61a923ae0c4715cb207333a02459b2e62d554a12e5710b54485eea369a258",
+  "opencv_version": "5.0.0",
+  "cascade_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0",
+  "visual_protocol": "Whole-image grayscale mean/std and Laplacian variance after resize to 320 pixels long edge; native resolution; identical OpenCV frontal-face cascade applied independently to both groups. Detector outputs are proxies, not ground truth for face presence, pose, or occlusion. Area statistics conditional on a detected frontal face.",
+  "processed_images": 20992,
+  "failed_images": 0
+}

@@ -1,0 +1,6 @@
+{
+  "valid_cases": 180,
+  "degenerate_cases": 3,
+  "maximum_absolute_error": 1.6764367671839864e-14,
+  "tolerance": 1e-12
+}

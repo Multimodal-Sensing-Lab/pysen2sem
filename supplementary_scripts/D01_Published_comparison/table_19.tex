@@ -1,0 +1,40 @@
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.21\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.25\textwidth}|}
+\caption{Comparison of thesis results with published reference values.}
+\label{tab:published_result_comparison}\\
+\hline
+\textbf{Component / dataset} & \textbf{Metric / this work} & \textbf{Published value} & \textbf{Comparability} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Component / dataset} & \textbf{Metric / this work} & \textbf{Published value} & \textbf{Comparability} \\
+\hline
+\endhead
+\textbf{Face detection}\newline WIDER FACE & AP (Easy / Medium / Hard, \%)\newline \textbf{95.90 / 94.91 / 87.21} & 95.55 / 93.91 / 84.85 (YOLO11s-face) \cite{yolo11face_reference} & Partial: different model size; exact training split not verified. \\
+\hline
+\textbf{Face tracking}\newline ECCV 2016 music videos & MOTA (\%); IDS\newline \textbf{44.04; 2,302} & 62.80; 699 (SymTriplet) \cite{zhang2016personsofinterest} & Partial: different association and detection procedures. \\
+\hline
+\textbf{Facial landmarks}\newline 300-W (600 images) & Mean NME (\%)\newline \textbf{4.65} & 4.30 (DAN); 4.05 (SHN); 3.88 (DCFE) \cite{valle2018deeply} & Partial: landmark mapping and initialization differ. \\
+\hline
+\textbf{Head pose}\newline AFLW & Axis MAE ($^\circ$)\newline \textbf{12.85} & 4.26 (AFLW2000); 2.66 (CMU Panoptic + 300W-LP) \cite{hempel2024fullrange} & No: different test data and reference conventions. \\
+\hline
+\textbf{Eye openness and blink}\newline MPEBlink 2.0 & Event F1 (\%)\newline \textbf{28.62} & 27.19 Blink-AP50 (InstBlink, original MPEBlink) \cite{zeng2023real} & No: different metric and dataset version. \\
+\hline
+\textbf{Mouth analysis}\newline FELT / RAVDESS & MAE: openness / movement / velocity\newline \textbf{0.033 / 0.012 / 0.345} & Not established & No matched geometric and temporal reference. \\
+\hline
+\textbf{Geometric gaze}\newline Controlled geometries & Cases passed\newline \textbf{183/183} & Not applicable & Deterministic numerical verification. \\
+\hline
+\textbf{Learning-based gaze}\newline MPIIFaceGaze & Mean angular error ($^\circ$)\newline \textbf{8.24} & 7.50 (ETH-XGaze trained, MPIIGaze test) \cite{zhang2020ethxgaze} & Reference only: target protocol and preprocessing not matched. \\
+\hline
+\textbf{Facial expression}\newline CAER-S target-face subset & Accuracy (\%)\newline \textbf{26.75} & 70.09 (CAER-Net-S face-only); 60.95 (EmotiEffLib, AffectNet-8) \cite{lee2019context,emotiefflib_model_results} & Partial for CAER-S; no direct comparison for AffectNet. \\
+\hline
+\textbf{Semantic regions}\newline CelebAMask-HQ & Foreground mean Dice/F1 (\%)\newline \textbf{88.95} & 88.96 (SegFace Swin-Base, 512) \cite{narayan2025segface,segface_model_results} & Partial: identical backbone weights and matching dataset; evaluation protocol differences. \\
+\hline
+\textbf{Face quality}\newline 300-W perturbations & Monotonic responses\newline \textbf{600/600 brightness and sharpness; 532/532 area} & Not applicable & Controlled descriptor verification. \\
+\hline
+\textbf{Temporal aggregation}\newline Controlled sequences & Checks passed\newline \textbf{150/150} & Not applicable & Project-specific numerical verification. \\
+\hline
+\textbf{Sensitivity check}\newline Seven conditions & Static component availability\newline \textbf{10/10 in each} & Not applicable & Project-specific perturbations. \\
+\hline
+\textbf{Integration}\newline Selected video and image fixtures & Functional tests; CPU throughput\newline \textbf{7/7; 0.610 FPS} & Not established & Configuration and hardware dependent. \\
+\hline
+\end{longtable}

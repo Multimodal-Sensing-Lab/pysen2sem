@@ -1,0 +1,21 @@
+{
+  "source": "segface_checkpoint_comparison.webp (recorded terminal output, 1 December 2026)",
+  "local_file": "segface_swinb_celeba_512.pt",
+  "local_bytes": 364670635,
+  "local_sha256": "ed84c98eae626924e63925a199db4cfa1e9db0756ec793ea0768b9c97770ac64",
+  "upstream_file": "model_299.pt",
+  "upstream_bytes": 1093095540,
+  "upstream_sha256": "320b1c167191804913323b229a5256b1fc71f1987161fc54dc440e59af45dae8",
+  "upstream_commit": "7c6077ee6b09c0ea63ac15c5b4184db52637da78",
+  "local_state_dict": "state_dict_backbone",
+  "upstream_state_dict": "state_dict_backbone",
+  "local_tensors": 474,
+  "upstream_tensors": 474,
+  "common_tensors": 474,
+  "identical_tensors": 474,
+  "different_tensors": 0,
+  "shape_mismatches": 0,
+  "dtype_mismatches": 0,
+  "local_only": 0,
+  "upstream_only": 0
+}

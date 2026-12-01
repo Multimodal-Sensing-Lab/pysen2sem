@@ -1,0 +1,16 @@
+{
+  "standalone_available": 389567,
+  "integrated_available": 389366,
+  "standalone_only": 201,
+  "integrated_only": 0,
+  "both_available_different_value": 0,
+  "standalone_rerun_events": 5984,
+  "archived_integrated_replayed_events": 5979,
+  "archived_standalone_events": 5984,
+  "affected_person_sequences": 25,
+  "paired_neighbor_rejections": 201,
+  "event_intervals": {
+    "standalone_rerun_only": 6,
+    "archived_integrated_replay_only": 1
+  }
+}

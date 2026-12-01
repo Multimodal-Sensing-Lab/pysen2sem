@@ -1,0 +1,12 @@
+{
+  "model": "yolo11m.pt",
+  "data": "datasets/widerface.yaml",
+  "epochs": 100,
+  "batch": 16,
+  "imgsz": 640,
+  "version": "8.3.6",
+  "license": "AGPL-3.0 (https://ultralytics.com/license)",
+  "checkpoint": "yolov11m-face.pt",
+  "bytes": 40499429,
+  "sha256": "6ccbe920c1fac95ed84de570519e89fbe24d326d466a7aae297960b3ecc6c661"
+}

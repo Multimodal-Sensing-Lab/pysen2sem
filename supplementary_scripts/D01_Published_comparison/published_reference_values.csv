@@ -1,0 +1,10 @@
+thesis_reference,bibtex_key,method,metric,reported_value,publication_url
+24,yolo11face_reference,YOLO11s-face,"AP (%), Easy / Medium / Hard",95.55 / 93.91 / 84.85,https://github.com/zjykzj/YOLO11Face
+29,zhang2016personsofinterest,SymTriplet,MOTA (%); IDS,62.80; 699,https://link.springer.com/chapter/10.1007/978-3-319-46454-1_26
+44,valle2018deeply,DAN; SHN; DCFE,Mean NME (%),4.30; 4.05; 3.88,https://www.ecva.net/papers/eccv_2018/papers_ECCV/papers/Roberto_Valle_A_Deeply-initialized_Coarse-to-fine_ECCV_2018_paper.pdf
+50,hempel2024fullrange,6DRepNet360,"Axis MAE (degrees), AFLW2000; CMU Panoptic + 300W-LP",4.26; 2.66,https://arxiv.org/abs/2309.07654
+52,zeng2023real,InstBlink,Blink-AP50 (%),27.19,https://wenzhengzeng.github.io/mpeblink/
+65,zhang2020ethxgaze,ETH-XGaze,"Mean angular error (degrees), MPIIGaze test",7.50,https://www.ecva.net/papers/eccv_2020/papers_ECCV/html/3477_ECCV_2020_paper.php
+74,lee2019context,CAER-Net-S face-only,Accuracy (%),70.09,https://openaccess.thecvf.com/content_ICCV_2019/html/Lee_Context-Aware_Emotion_Recognition_Networks_ICCV_2019_paper.html
+76,emotiefflib_model_results,enet_b0_8_best_afew,AffectNet-8 accuracy (%),60.95,https://sb-ai-lab.github.io/EmotiEffLib/
+"77, 80",narayan2025segface; segface_model_results,SegFace Swin-Base 512,Foreground mean F1 (%),88.96,https://ojs.aaai.org/index.php/AAAI/article/view/32661; https://github.com/Kartik-3004/SegFace

@@ -1,0 +1,677 @@
+[
+  {
+    "file": "A01_Westlife/analyze_westlife.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/01_Westlife_tracking/analyze_westlife.py",
+    "sha256": "d1afb6a0411ba5c5d2d6f7297c982b496c6ac7edebbaa7ff2f0e986882d0b712"
+  },
+  {
+    "file": "A01_Westlife/westlife_selected_track_ious.csv",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/01_Westlife_tracking/westlife_selected_track_ious.csv",
+    "sha256": "d225d19742310d39c3f188020c60b4a111704468cb032d739bb8c8be73cb1ec2"
+  },
+  {
+    "file": "A01_Westlife/westlife_component_records.csv",
+    "source": "face_tracking(3).zip::face_tracking/results/component_execution/face_tracking_component_results.csv (Westlife rows)",
+    "sha256": "17731359d9ce5a2e8efefcb50bb64d5767c7b5b52bb660aef9d4999087238198"
+  },
+  {
+    "file": "A01_Westlife/westlife_summary.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/01_Westlife_tracking/westlife_summary.json",
+    "sha256": "1d052c1a90e3e1b7474e5030a68b8338365c5ff0168fabd6f7737f788b1cbbfd"
+  },
+  {
+    "file": "A01_Westlife/Westlife_gt.xml",
+    "source": "Westlife_gt(2).xml",
+    "sha256": "dc2479777baf76bd95e8893f1e50c1e4291c8721e0af58e0aac0574b7377b5ab"
+  },
+  {
+    "file": "A02_Head_pose_signs/aflw_head_pose_results.csv",
+    "source": "head_pose(3).zip::head_pose/results/aflw_head_pose_results.csv",
+    "sha256": "4b1c4879a733c49d9f3a944e1733b6a05fa21a5ee728595885afe71fdadfec6b"
+  },
+  {
+    "file": "A02_Head_pose_signs/analyze_head_pose_signs.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/02_Head_pose_signed_and_sign_sensitivity/analyze_head_pose_signs.py",
+    "sha256": "ac3f80344e2c6e3b0a3d1babb6732ec4db0215d32bba0a522fe1bd3cd9b44627"
+  },
+  {
+    "file": "A02_Head_pose_signs/head_pose_sign_summary.csv",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/02_Head_pose_signed_and_sign_sensitivity/head_pose_sign_summary.csv",
+    "sha256": "c13a7c4f2ed85b31f9fd4a1f5c430b286524774e0a19b4fd390c8488f377b8a4"
+  },
+  {
+    "file": "A02_Head_pose_signs/head_pose_component_results.csv",
+    "source": "head_pose(3).zip::head_pose/results/component_execution/head_pose_component_results.csv",
+    "sha256": "67057928a3175c4a695d8ecbc25410447228e6a8956825d0e1516e0d1403dd23"
+  },
+  {
+    "file": "A02_Head_pose_signs/head_pose_path_agreement.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/02_Head_pose_signed_and_sign_sensitivity/head_pose_path_agreement.json",
+    "sha256": "0236a59ed272ba83f99abb4dd1ef20966376deb9aee6b86ac97ed32a05bd328d"
+  },
+  {
+    "file": "A03_Head_pose_geodesic/head_pose_geodesic_summary.csv",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/03_Head_pose_geodesic/head_pose_geodesic_summary.csv",
+    "sha256": "ed2465b7906a838d8e93471f444465e4f228855b0b44df67a2359a8dda87e9af"
+  },
+  {
+    "file": "A03_Head_pose_geodesic/recompute_head_pose_geodesic.py",
+    "source": "head_pose_diagnostics_evidence.zip::recompute_head_pose_geodesic.py",
+    "sha256": "b4e7b4ac911a72e7655a04b0f58b0aff75bb73d00e22233deca285d246f966ab"
+  },
+  {
+    "file": "A04_Blink_missed_events/blink_event_diagnostics.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/04_Blink_missed_events/blink_event_diagnostics.py",
+    "sha256": "b2ee3c9985deb0e7e9f453d794f758652da377d3eeaf40273f79bc8c4ccc26af"
+  },
+  {
+    "file": "A04_Blink_missed_events/event_diagnostics.csv",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/04_Blink_missed_events/event_diagnostics.csv",
+    "sha256": "b40f08937c31f075fa62d7bcecf6d1b26501eb5c2d4e088fbab7afbdbf811343"
+  },
+  {
+    "file": "A04_Blink_missed_events/sequence_recomputed.csv",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/04_Blink_missed_events/sequence_recomputed.csv",
+    "sha256": "5e5258f84c22d885f1e592760f05a2d5a17e94b8ff31803b6d0ca04d3a409cfb"
+  },
+  {
+    "file": "A04_Blink_missed_events/summarize_blink_missed_events.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/04_Blink_missed_events/summarize_blink_missed_events.py",
+    "sha256": "e2390547fad9ae69d91bca4d23419bde0967f816316f7f19878f5e30ad500c19"
+  },
+  {
+    "file": "A04_Blink_missed_events/blink_missed_events_summary.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/04_Blink_missed_events/blink_missed_events_summary.json",
+    "sha256": "8a867821007d3581fbdf2b59009c434bb8c858b3be8e3ceca0bce0daac87763c"
+  },
+  {
+    "file": "A05_Blink_discrepancy/blink_rerun_sequence_counts.csv",
+    "source": "round3_missing_evidence(1).zip::blink_rerun_sequence_counts.csv",
+    "sha256": "2a5950fc84573bab02314c5b410b795769f712b858ab5aeb09891e844d15e894"
+  },
+  {
+    "file": "A05_Blink_discrepancy/collect_round3_evidence.py",
+    "source": "PySen2Sem_A227_A293_Complete_Handover(1).zip::PySen2Sem_A227_A293_evidence_extractor.zip::collect_round3_evidence.py",
+    "sha256": "394665a08bc4a627c44388229ec3df2d476501a9dba36ec583c133a610a6d6c9"
+  },
+  {
+    "file": "A05_Blink_discrepancy/blink_event_interval_differences.csv",
+    "source": "round3_missing_evidence(1).zip::blink_event_interval_differences.csv",
+    "sha256": "c74180d22da3af7269771809c5bf740c516f94dfa26da61237acc010f73baec3"
+  },
+  {
+    "file": "A05_Blink_discrepancy/blink_evidence_summary.json",
+    "source": "round3_missing_evidence(1).zip::blink_evidence_summary.json",
+    "sha256": "48c75d672e3755620ee7c2f2609bd0f44248841c5e51b663c5666d1b9471914e"
+  },
+  {
+    "file": "A05_Blink_discrepancy/blink_frame_differences.csv",
+    "source": "round3_missing_evidence(1).zip::blink_frame_differences.csv",
+    "sha256": "16788ce0d5d7b1426dfb0cd3ec3a0102a8b288b43134572f88dbe6564412703d"
+  },
+  {
+    "file": "A05_Blink_discrepancy/blink_discrepancy_verification.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/05_Blink_path_discrepancy/blink_discrepancy_verification.json",
+    "sha256": "db84993ee4db9435d2084f77288493e32ee4dc6a6c52ef6ecd6979e5af9e360d"
+  },
+  {
+    "file": "A05_Blink_discrepancy/blink_sequence_availability_comparison.csv",
+    "source": "round3_missing_evidence(1).zip::blink_sequence_availability_comparison.csv",
+    "sha256": "1e1c044adc28e3c9b8df3ce061db74dc87ef72c247cf9c4507499dd3ac75be62"
+  },
+  {
+    "file": "A05_Blink_discrepancy/verify_blink_discrepancy.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/05_Blink_path_discrepancy/verify_blink_discrepancy.py",
+    "sha256": "b7c5f09904616bc75b4d49c394cf0157f9fe78359ffb603a6f2b65a3b054bb00"
+  },
+  {
+    "file": "A05_Blink_discrepancy/blink_neighbor_controlled_trace.csv",
+    "source": "round3_missing_evidence(1).zip::blink_neighbor_controlled_trace.csv",
+    "sha256": "34213016ba63187d1fb21d0bbb072274623baf855259688e4ae97293e10e8bc6"
+  },
+  {
+    "file": "A06_Mouth_openness/compare_mouth_openness.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/06_Mouth_openness_comparison/compare_mouth_openness.py",
+    "sha256": "f1fb42e54be575c019525d57091d002e4126bd0dadd0df58b7c18c7d68ece4b3",
+    "source_sha256": "5d316fc4db794e9c0ac86993f49891f631e46787bdd8c344154f1a8869a55f2b"
+  },
+  {
+    "file": "A06_Mouth_openness/comparison_summary.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/06_Mouth_openness_comparison/comparison_summary.json",
+    "sha256": "53656c41126c29b20024a799bdf80ca4abff541a1231a4b92ceeeefb9e225ee3"
+  },
+  {
+    "file": "A07_Mouth_motion/compare_mouth_movement_velocity.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/07_Mouth_movement_velocity_comparison/compare_mouth_movement_velocity.py",
+    "sha256": "a8bb5aa19637b40976bc3b6c68810bdcde06909584ee7b25935faaabf31fe5da",
+    "source_sha256": "ca80f0d525ce9ced4518e98efc8821c73f9a7954b1ad59ce8b7d54a6a053acda"
+  },
+  {
+    "file": "A07_Mouth_motion/comparison_summary.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/07_Mouth_movement_velocity_comparison/comparison_summary.json",
+    "sha256": "eb9e0d677d321aa9d244ad781ec04f5838064d05cc255c69cf0094645a6adddd"
+  },
+  {
+    "file": "A08_Geometric_gaze/verify_gaze_geometry.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/08_Geometric_gaze/verify_gaze_geometry.py",
+    "sha256": "2f521f2defff7da93aa7987afd5b8944150201ae639499defa4e856fa4baf02d"
+  },
+  {
+    "file": "A08_Geometric_gaze/supplementary_geometry_result.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/08_Geometric_gaze/supplementary_geometry_result.json",
+    "sha256": "1b8cc976f311d0c1f79be04409db0da0e9c4029d3aecd8b3ffa8edf9a993549a"
+  },
+  {
+    "file": "A08_Geometric_gaze/original_geometry_result.json",
+    "source": "gaze_descriptor_check_evidence.zip::results.json",
+    "sha256": "b4b0c7629d8e151e2c059ebfab798d45ddcfbe06d9376d5774efafbef639915e"
+  },
+  {
+    "file": "A08_Geometric_gaze/gaze.py",
+    "source": "physiotrack-v2(6).zip::physiotrack-v2/src/physiotrack/face/gaze.py",
+    "sha256": "31c30e1078feb843949b8da41eb272c6ad230eba418f2f54b8d0a1074b4e2749"
+  },
+  {
+    "file": "A08_Geometric_gaze/gaze_descriptor_check.py",
+    "source": "gaze_descriptor_check_evidence.zip::gaze_descriptor_check.py",
+    "sha256": "bcb44fb6d7187fcc00cc76fdcdf7661efa2476151be2b946d2684825d51d5161"
+  },
+  {
+    "file": "A09_Emotion_matrices/original_confusion_counts.csv",
+    "source": "emotion_recognition(3).zip::emotion_recognition/results/caers_emotion_confusion_matrix.csv",
+    "sha256": "7b4a0e9b6be55553059a61288dc946c889ea65f2eb372bd6f73962a3d1609cf0"
+  },
+  {
+    "file": "A09_Emotion_matrices/thesis_figure_27.png",
+    "source": "emotion_caers_three_confusion_matrices_verified.png",
+    "sha256": "132f14d8a8bc6d74f1a4f11f7aa042a9f380d839541fd67fafb3912eb75d3b9f"
+  },
+  {
+    "file": "A09_Emotion_matrices/caers_emotion_results.csv",
+    "source": "emotion_recognition(3).zip::emotion_recognition/results/caers_emotion_results.csv",
+    "sha256": "d9fb46135de3fb4d6eb83715d7a918f3c7dfd7df832190c6f25e33a5fcb9d240"
+  },
+  {
+    "file": "A09_Emotion_matrices/three_confusion_matrices.png",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/09_Emotion_confusion_matrices/three_confusion_matrices.png",
+    "sha256": "9033b23dd639557844c4f889f1c6da41fa34610abc58bf1a96090e87fceae669"
+  },
+  {
+    "file": "A09_Emotion_matrices/c_square_row_percent.csv",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/09_Emotion_confusion_matrices/c_square_row_percent.csv",
+    "sha256": "8d559df9e69dd9ca4542b612459a51b004ad461a7a7d74e5a25ea05610ce914f"
+  },
+  {
+    "file": "A09_Emotion_matrices/a_full_row_percent.csv",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/09_Emotion_confusion_matrices/a_full_row_percent.csv",
+    "sha256": "bfe6634c5a45482050e2521220cd28b1ee8bd15a81787ad2335c3fbc1bd91d2c"
+  },
+  {
+    "file": "A09_Emotion_matrices/confusion_matrix_summary.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/09_Emotion_confusion_matrices/confusion_matrix_summary.json",
+    "sha256": "80b2afa59c488005214cf39d6f0c2cfefe4c560921549f9f3324c5cfbb16ed3c"
+  },
+  {
+    "file": "A09_Emotion_matrices/plot_caers_three_confusion_matrices.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/09_Emotion_confusion_matrices/plot_caers_three_confusion_matrices.py",
+    "sha256": "1aafc2824fcafbe16144f6e0d22e7bd6105016a4560fe08543b0518583aa600f"
+  },
+  {
+    "file": "A09_Emotion_matrices/b_shared_row_percent.csv",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/09_Emotion_confusion_matrices/b_shared_row_percent.csv",
+    "sha256": "2f9d4c71030eed3626adf5b6a27784f7746ef55dfd1627368ae0bb74f5bb440a"
+  },
+  {
+    "file": "D01_Published_comparison/citations.bib",
+    "source": "citations(1).bib",
+    "sha256": "cf06042e2786ecac3841759086cb3fc64eb28f80510d0c386537d922b56e7ad4"
+  },
+  {
+    "file": "D01_Published_comparison/table_19.tex",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/10_Published_results_comparison/table_19.tex",
+    "sha256": "0ce4b13c03838f23795a77fc581abb5385121281deba6474ac243bf3ef45bff8"
+  },
+  {
+    "file": "D01_Published_comparison/published_reference_values.csv",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/10_Published_results_comparison/published_reference_values.csv",
+    "sha256": "2be3189dfab5cf35236f019a1502c2363d974293bd89f51274fd5503fbadf499"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/integration/image_e2e_summary.json",
+    "source": "integration(3).zip::integration/results/image_e2e/image_e2e_summary.json",
+    "sha256": "4f0facc716f0b33b8c2f0eafb9d7e99b396055d8b28ce2086a3aac0307037d90"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/integration/face_pipeline_e2e_summary.csv",
+    "source": "integration(3).zip::integration/results/face_pipeline_e2e/face_pipeline_e2e_summary.csv",
+    "sha256": "2202b1bb8d2875d8b88c15ecbc3476b0d5f75fcbb96e9a114240ba41669d6819"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/integration/whole_project_analysis_summary.json",
+    "source": "integration(3).zip::integration/results/whole_project_video_analysis/whole_project_analysis_summary.json",
+    "sha256": "6355be07611794b5eba9c028563860846e216f9afc778b0c65dd136695bbd0fe"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/integration/runtime_smoke_summary.json",
+    "source": "integration(3).zip::integration/results/runtime_smoke/runtime_smoke_summary.json",
+    "sha256": "c56e0bce09ee9abdd4f6f30d4d1a67af5a9afaa867c851eac4624c3a69f4a2c6"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/integration/multi_person_full_video_summary.json",
+    "source": "integration(3).zip::integration/results/multi_person_e2e/multi_person_full_video_summary.json",
+    "sha256": "f67f16869c3853cf20789b64676ab9e52110f36c813f868a326ad42d2593ae80"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/integration/face_pipeline_runtime_summary.json",
+    "source": "integration(3).zip::integration/results/runtime_performance/face_pipeline_runtime_summary.json",
+    "sha256": "8d46723bcd67769352eb07a296692410454e7faf6be0ba21391fb87a0a56addf"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/integration/multi_person_full_video_summary.csv",
+    "source": "integration(3).zip::integration/results/multi_person_e2e/multi_person_full_video_summary.csv",
+    "sha256": "e74ad59159ea5d3d7643143f55192db55a26ffd3a68bc1af163549fe582babe4"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/integration/face_pipeline_native_export_summary.json",
+    "source": "integration(3).zip::integration/results/native_export/face_pipeline_native_export_summary.json",
+    "sha256": "2e6bafaf5ae274da9d95ed3edbd054412fa437fe3029cb7ce4e386c77f236494"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/integration/whole_project_e2e_summary.json",
+    "source": "integration(3).zip::integration/results/whole_project_e2e/whole_project_e2e_summary.json",
+    "sha256": "abf5b967831bbf4665d877ab83fbf1ce96b8bf612d5fc5c3d4440cbd18fe9598"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/integration/multi_person_full_summary.csv",
+    "source": "integration(3).zip::integration/results/multi_person_e2e/multi_person_full_summary.csv",
+    "sha256": "4a9ae2925a16ff008998ff2a1099d560c6d94d4fda1c451de1957564fad4a516"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/eye_openness_and_blink/synthetic_accuracy_summary.json",
+    "source": "eye_openness_and_blink(3).zip::eye_openness_and_blink/results/synthetic_demo_accuracy/synthetic_accuracy_summary.json",
+    "sha256": "7fec8a3d1809341849772a39da01455ea26a7dd6c84dd470d36072fc7b186d42"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/eye_openness_and_blink/mpeblink_test_thesis_table.csv",
+    "source": "eye_openness_and_blink(3).zip::eye_openness_and_blink/results/mpeblink_test_thesis_table.csv",
+    "sha256": "e462ae62823d00071c211ad9d2e34bb336d2440b7267a32c6f9825200a1469ba"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/mouth_openness/felt_ravdess_mouth_openness_thesis_table.csv",
+    "source": "mouth_openness(3).zip::mouth_openness/results/felt_ravdess_mouth_openness_thesis_table.csv",
+    "sha256": "35cee632c8782356394e11a1a3615b6958b6213450897558ad0eaba2ba3cb99f"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/mouth_openness/felt_ravdess_mouth_openness_per_actor_thesis_table.csv",
+    "source": "mouth_openness(3).zip::mouth_openness/results/felt_ravdess_mouth_openness_per_actor_thesis_table.csv",
+    "sha256": "4925be1bf54050c79bcb5c6105362eb1fe5a08ec920c789ef8536a84907a6993"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/temporal_aggregation/temporal_aggregation_metrics.csv",
+    "source": "temporal_aggregation(3).zip::temporal_aggregation/results/temporal_aggregation_metrics.csv",
+    "sha256": "ca89cdc6bf443587331207f4331f96338be6b924b06d974f226212276c8dbb3a"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/temporal_aggregation/temporal_aggregation_thesis_table.csv",
+    "source": "temporal_aggregation(3).zip::temporal_aggregation/results/temporal_aggregation_thesis_table.csv",
+    "sha256": "e0de9b1e760856b951857dd7ee6cf31132bf284c43bbfce02891e2026960bf02"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/face_tracking/eccv16_tracking_thesis_table.csv",
+    "source": "face_tracking(3).zip::face_tracking/results/eccv16_tracking_thesis_table.csv",
+    "sha256": "6fd58653119e142ab054899ef050c3ac3bcd57ccae83b9202970a8ef8965b29b"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/face_regions/celebamaskhq_thesis_table.csv",
+    "source": "face_regions(3).zip::face_regions/results/celebamaskhq_thesis_table.csv",
+    "sha256": "1c025f54a6b7d2da150e129065e7d554ecee9d7f8f12b7f12b075e9e0863cd12"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/face_regions/celebamaskhq_summary_table.csv",
+    "source": "face_regions(3).zip::face_regions/results/celebamaskhq_summary_table.csv",
+    "sha256": "ff0f74a76c7e5ba5a04ae3baf2c4dc3f44a6d24f4e59813cf585b38aa1ef256d"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/face_regions/celebamaskhq_class_metrics.csv",
+    "source": "face_regions(3).zip::face_regions/results/celebamaskhq_class_metrics.csv",
+    "sha256": "8732ba5a142ddad5695d1fbcb54b4e223336822d11e91fc061bcaad22cd2afc5"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/robustness/robustness_summary.json",
+    "source": "robustness(3).zip::robustness/results/robustness_summary.json",
+    "sha256": "ec6e7db1313f3745f8e58907708a69097d3f591f843f9e7d56c67134b2821cc6"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/robustness/robustness_metrics.csv",
+    "source": "robustness(3).zip::robustness/results/robustness_metrics.csv",
+    "sha256": "e6d3d9dc85ebc6c3907fa4a8e51f9831f69773063f4925d2b1a1d236aca7cc16"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/head_pose/aflw_head_pose_thesis_table.csv",
+    "source": "head_pose(3).zip::head_pose/results/aflw_head_pose_thesis_table.csv",
+    "sha256": "0a802bec7c969db906331c1e05e5cca24ed558ddda417798253274f5689007d3"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/gaze_estimation/mpiifacegaze_ethxgaze_thesis_table.csv",
+    "source": "gaze_estimation(3).zip::gaze_estimation/results/mpiifacegaze_ethxgaze_thesis_table.csv",
+    "sha256": "f91f3db05f0e5838228e72d2765765ef4844c87ee4c3dc21239afe8666696d5d"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/face_landmarks/300w_landmark_thesis_table.csv",
+    "source": "face_landmarks(3).zip::face_landmarks/results/300w_landmark_thesis_table.csv",
+    "sha256": "d6c6c96e7d1271f18c3d83b2556f318ccc3a04d6e13a4914713ec369c4da9106"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/mouth_movement_velocity/felt_ravdess_mouth_movement_velocity_thesis_table.csv",
+    "source": "mouth_movement_velocity(3).zip::mouth_movement_velocity/results/felt_ravdess_mouth_movement_velocity_thesis_table.csv",
+    "sha256": "1486c0a27045b8e2a505961e88b79e41a48a0abb4b500dd851c3d3b1d2fd812b"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/mouth_movement_velocity/felt_ravdess_mouth_movement_velocity_per_actor_thesis_table.csv",
+    "source": "mouth_movement_velocity(3).zip::mouth_movement_velocity/results/felt_ravdess_mouth_movement_velocity_per_actor_thesis_table.csv",
+    "sha256": "c72f14813e1a84f9f8c8cf15db651aa7e33a9c2ca526d701ed44aa6e125954f4"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/emotion_recognition/caers_emotion_per_class_metrics.csv",
+    "source": "emotion_recognition(3).zip::emotion_recognition/results/caers_emotion_per_class_metrics.csv",
+    "sha256": "807237e3a90606eb5399d5fc70bd5348133047cafebf3df961c454ec74761df2"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/emotion_recognition/caers_emotion_metrics.csv",
+    "source": "emotion_recognition(3).zip::emotion_recognition/results/caers_emotion_metrics.csv",
+    "sha256": "c83b0cc68d81b9733a24cef8851e0cca4b2174e4b8f3a5f3042ef6736f2311c5"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/emotion_recognition/caers_emotion_thesis_table.csv",
+    "source": "emotion_recognition(3).zip::emotion_recognition/results/caers_emotion_thesis_table.csv",
+    "sha256": "c69e62af4fe52f256be8ffe921d94bb1707f52839c35b6f1d1c44390e04b42ee"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/face_quality/face_quality_metrics.csv",
+    "source": "face_quality(3).zip::face_quality/results/face_quality_metrics.csv",
+    "sha256": "d8349fd9fb669e6e66f6707036b09ef35b374d7fd09ae5b10c95c946aa4f55d3"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/face_detection/wider_face_thesis_table.csv",
+    "source": "face_detection(3).zip::face_detection/results/wider_face_thesis_table.csv",
+    "sha256": "77faa02e0bcb1017130ea7299ca2001b3fcee67d7536c379b3dde9be4db512ac"
+  },
+  {
+    "file": "D01_Published_comparison/component_summaries/face_detection/wider_face_inference_summary.json",
+    "source": "face_detection(3).zip::face_detection/results/wider_face_inference_summary.json",
+    "sha256": "4058684d1cf3b5a6a17969df2b1580732a46418f6bb158326046a9ba6f189f6a"
+  },
+  {
+    "file": "D02_YOLO_metadata/inspect_yolo_training_metadata.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/11_YOLO_training_metadata/inspect_yolo_training_metadata.py",
+    "sha256": "62226dff8ee8c83ef6f62067cb574da19c7d48d38da22fdb70066a037e55dbd7"
+  },
+  {
+    "file": "D02_YOLO_metadata/yolo_training_metadata.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/11_YOLO_training_metadata/yolo_training_metadata.json",
+    "sha256": "311d4483e6a7a950507b289652273cbc776d117264e5c7bef69a0b12d7bb963c"
+  },
+  {
+    "file": "D03_SegFace_weights/segface_local_inventory.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/12_SegFace_backbone_weights/segface_local_inventory.json",
+    "sha256": "6544eac1f225ed6625eefb316791764882a6aed95f5a303ddc155fb2853651b6"
+  },
+  {
+    "file": "D03_SegFace_weights/compare_segface_backbones.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/12_SegFace_backbone_weights/compare_segface_backbones.py",
+    "sha256": "b97942600742b666f57f0eb5053efa965bea6a001ddef0e07b24fee5e46a2ac9"
+  },
+  {
+    "file": "D03_SegFace_weights/segface_checkpoint_comparison.webp",
+    "source": "Screenshot 2026-12-01 182809.webp",
+    "sha256": "32e1b46c6ebda0725f159e4153079655d104d7b76f32856103009a961f08d61b"
+  },
+  {
+    "file": "D03_SegFace_weights/recorded_segface_comparison.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/12_SegFace_backbone_weights/recorded_segface_comparison.json",
+    "sha256": "9aa04d7b7b57577e2e02f7efa355d1c5116f97aa6074800eec1edf0086f6a3bb"
+  },
+  {
+    "file": "D04_CAER_annotation/caers_source_and_protocol.json",
+    "source": "caers_final_evidence_20261129_225129(1).zip::caers_source_and_protocol.json",
+    "sha256": "2a2e1d920c2982eee26bb3e78fc00256b8e2aae2fd0cd62820bbb963d51678db"
+  },
+  {
+    "file": "D04_CAER_annotation/caers_evidence_summary.json",
+    "source": "round3_missing_evidence(1).zip::caers_evidence_summary.json",
+    "sha256": "ddfcc37e041f417db7947740b62ca157ed5c2d98afff4834327da9f1bdbefd08"
+  },
+  {
+    "file": "D04_CAER_annotation/test.txt",
+    "source": "PySen2Sem_A227_A293_Complete_Handover(1).zip::test.txt",
+    "sha256": "27e61a923ae0c4715cb207333a02459b2e62d554a12e5710b54485eea369a258"
+  },
+  {
+    "file": "D04_CAER_annotation/annotation_hash_verification.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/13_CAER_S_annotation_source/annotation_hash_verification.json",
+    "sha256": "fc65640c32cb1778cd9c7a363f122aff63ede0a4351d4134bc9fe1fef99df326"
+  },
+  {
+    "file": "D04_CAER_annotation/verify_caers_annotation_hash.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/13_CAER_S_annotation_source/verify_caers_annotation_hash.py",
+    "sha256": "9a6d82ee6504c6b098548e823666b66efe2a812dc53aee83a1c3ff05578165ec"
+  },
+  {
+    "file": "D05_Revision_comparison/compare_archived_revisions.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/14_Archived_revision_comparison/compare_archived_revisions.py",
+    "sha256": "4471f9242698c7957e5075af084f19c5e47b40e188c8154765c2f0547a9f576f"
+  },
+  {
+    "file": "D05_Revision_comparison/changed_paths.csv",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/14_Archived_revision_comparison/changed_paths.csv",
+    "sha256": "c522d738e9ab5776bf2a13c06eff15c9d1c249679f6cdbb4dc1bcc21612e99af"
+  },
+  {
+    "file": "D06_Emotion_preprocessing/emotion_output_consistency.json",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/15_Emotion_preprocessing/emotion_output_consistency.json",
+    "sha256": "19a89029d1d9b36cb7b58a6db51d42dba4037a5e12f9f8e806e894fed7772dd0"
+  },
+  {
+    "file": "D06_Emotion_preprocessing/verify_emotion_output_consistency.py",
+    "source": "supplementary_scripts/Supplementary_9_Analyses_and_6_Documentation/Supplementary_Text_Analyses_and_Documentation/15_Emotion_preprocessing/verify_emotion_output_consistency.py",
+    "sha256": "7ab5da50ce4b29c56d9efb196abafe3c39bf519d47dc76f7cac3b8cfe6fc57f1"
+  },
+  {
+    "file": "D06_Emotion_preprocessing/emotion_recognition_component_results.csv",
+    "source": "emotion_recognition(3).zip::emotion_recognition/results/component_execution/emotion_recognition_component_results.csv",
+    "sha256": "69b2546a40c28cca3533515b025f3af5797f1c7d69ce9c4044cb703611c2a8d5"
+  },
+  {
+    "file": "D06_Emotion_preprocessing/emotion.py",
+    "source": "physiotrack-v2(6).zip::physiotrack-v2/src/physiotrack/face/emotion.py",
+    "sha256": "36acd0007d48678a94eb11cbb3f7641d5b26084b9aac8737682c231e65ad7385"
+  },
+  {
+    "file": "A06_Mouth_openness/felt_ravdess_mouth_openness_per_frame_comparison_input.csv.gz",
+    "source": "mouth_openness(3).zip::mouth_openness/results/felt_ravdess_mouth_openness_per_frame.csv",
+    "source_sha256": "aabb9446ea7a90395b694a803c6b539af7acc45c8d5842086fb0f09e9665d3a2",
+    "sha256": "ab7eb099a1b368dc8cec94a1bab633aabf657cf8f9a267663e03d597496e93f8",
+    "columns": [
+      "actor",
+      "trial",
+      "frame",
+      "physiotrack_openness"
+    ],
+    "rows": 158286
+  },
+  {
+    "file": "A06_Mouth_openness/mouth_openness_component_results_comparison_input.csv.gz",
+    "source": "mouth_openness(3).zip::mouth_openness/results/component_execution/mouth_openness_component_results.csv",
+    "source_sha256": "bb0f62a3ff6a0804122fa66e453efac7a04adb232fb1c4cdcfb421f760bb1d99",
+    "sha256": "97231519efd377f0cfb8cc832ed0e1c40151c1e91d8c274ccdcb3fa1c251dd36",
+    "columns": [
+      "actor",
+      "trial",
+      "frame",
+      "mouth_openness"
+    ],
+    "rows": 158286
+  },
+  {
+    "file": "A07_Mouth_motion/felt_ravdess_mouth_movement_velocity_per_frame_comparison_input.csv.gz",
+    "source": "mouth_movement_velocity(3).zip::mouth_movement_velocity/results/felt_ravdess_mouth_movement_velocity_per_frame.csv",
+    "source_sha256": "60d12da41e503fd9667767c3f6f950ce55926c40e09473c47c534522cb9fb1dd",
+    "sha256": "02abbb4eddf004314381b35f089ae42adefa130a8a650d8e0fc856e7f6f11b01",
+    "columns": [
+      "actor",
+      "trial",
+      "frame",
+      "physiotrack_openness",
+      "physiotrack_mouth_movement",
+      "physiotrack_mouth_velocity"
+    ],
+    "rows": 158286
+  },
+  {
+    "file": "A07_Mouth_motion/mouth_movement_velocity_component_results_comparison_input.csv.gz",
+    "source": "mouth_movement_velocity(3).zip::mouth_movement_velocity/results/component_execution/mouth_movement_velocity_component_results.csv",
+    "source_sha256": "3980cac1bea087e3b1f0b858b927b8f01f410b1ce94308b3ce0b9eb6eb6ab18b",
+    "sha256": "b1556a25e0916ebd3ae56f62a87be2699c510af0b85df125404b491a1c8ca275",
+    "columns": [
+      "actor",
+      "trial",
+      "frame",
+      "mouth_openness",
+      "mouth_movement",
+      "mouth_velocity"
+    ],
+    "rows": 158286
+  },
+  {
+    "file": "T22_Tracking/T-ara_scores.txt",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/archived_evidence/tracking_shot_analysis_evidence/T-ara_scores.txt",
+    "sha256": "1d7178f5f82d191fe3f9ec7ab88e2dd9391bfe77898ef29ef2b3148e5efd04a6"
+  },
+  {
+    "file": "T22_Tracking/shifted_boundary_control.csv",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/archived_evidence/tracking_shot_analysis_evidence/shifted_boundary_control.csv",
+    "sha256": "224b5934305bbcc99ecdfb066587da7f673a3bff6fac918f18c53c10185adfc4"
+  },
+  {
+    "file": "T22_Tracking/Darling_scores.txt",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/archived_evidence/tracking_shot_analysis_evidence/Darling_scores.txt",
+    "sha256": "92bf22884bdd41751d18bdf34d954e21531766feefed198bc2b1289963f694ee"
+  },
+  {
+    "file": "T22_Tracking/Apink_scores.txt",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/archived_evidence/tracking_shot_analysis_evidence/Apink_scores.txt",
+    "sha256": "c90df89036bb90b3cf3ec917e516fce2bf9cacce4993941fbe8b75ae010e55c6"
+  },
+  {
+    "file": "T22_Tracking/shot_idf1_segments.csv",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/archived_evidence/tracking_shot_analysis_evidence/shot_idf1_segments.csv",
+    "sha256": "67156c31b5493e0abd03e29bf8adce699e34f596231b9e5e664b7a5f3547fa6d"
+  },
+  {
+    "file": "T22_Tracking/HelloBubble_scores.txt",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/archived_evidence/tracking_shot_analysis_evidence/HelloBubble_scores.txt",
+    "sha256": "e16bbe2e83183b5d8027bed03ad18d964c29620261c5e5baded95b1d16dc8f2e"
+  },
+  {
+    "file": "T22_Tracking/shot_idf1_summary.csv",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/archived_evidence/tracking_shot_analysis_evidence/shot_idf1_summary.csv",
+    "sha256": "c6615565d85304b8edddc437427a64c9aef11630cd715da12857ef43d2127e90"
+  },
+  {
+    "file": "T22_Tracking/BrunoMars_scores.txt",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/archived_evidence/tracking_shot_analysis_evidence/BrunoMars_scores.txt",
+    "sha256": "6a4cc382ad71d610f50aecbeae313175072db13701dfcf33529cabb1e2d989d1"
+  },
+  {
+    "file": "T22_Tracking/GirlsAloud_scores.txt",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/archived_evidence/tracking_shot_analysis_evidence/GirlsAloud_scores.txt",
+    "sha256": "a3dd664f694839121fb558940d956972ff42d21d6714cb458450cf44c9475522"
+  },
+  {
+    "file": "T22_Tracking/Westlife_scores.txt",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/archived_evidence/tracking_shot_analysis_evidence/Westlife_scores.txt",
+    "sha256": "d1b49026a1bf05670335b675db7708756a074c4f9cc040e7c3e734391405ccd4"
+  },
+  {
+    "file": "T22_Tracking/PussycatDolls_scores.txt",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/archived_evidence/tracking_shot_analysis_evidence/PussycatDolls_scores.txt",
+    "sha256": "de5907953cfd48445d2cd993028fab8a7d89f21f75f589359605149f3926fa9b"
+  },
+  {
+    "file": "T22_Tracking/recompute_shot_idf1.py",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/archived_evidence/tracking_shot_analysis_evidence/recompute_shot_idf1.py",
+    "sha256": "a9640e48f18aee1efa0200a6a8be9e31608efc4f381e5de738da098aa27c3f9e"
+  },
+  {
+    "file": "T26_Blink_size/blink_face_size_groups.csv",
+    "source": "PySen2Sem_A227_A293_Complete_Handover(1).zip::previous_evidence/blink_face_size_groups.csv",
+    "sha256": "36069db3e1c9d71ad9b218a2d11cdb9df90762d94a813e3bfe12aa222e08d509"
+  },
+  {
+    "file": "T26_Blink_size/blink_sequence_f1_and_face_size.csv",
+    "source": "PySen2Sem_A227_A293_Complete_Handover(1).zip::previous_evidence/blink_sequence_f1_and_face_size.csv",
+    "sha256": "490df1080f008b6ffec8496c695eedef8a0d49954226dbe806f67d277da8942c"
+  },
+  {
+    "file": "T26_Blink_size/recompute_blink_face_size.py",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/table_reproduction/recompute_blink_face_size.py",
+    "sha256": "fe849fd3131d923804ca3abfb2fa5284fbce75fcd7b3ede04512b55f6f6a8337"
+  },
+  {
+    "file": "T30_Gaze/gaze_integrated_comparison.csv",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/results/gaze_integrated_comparison.csv",
+    "sha256": "7952f0adc450c9f5630425ea143a980e1637730abf8675aed257aee6b3420fff"
+  },
+  {
+    "file": "T30_Gaze/gaze_paired_errors.csv",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/results/gaze_paired_errors.csv",
+    "sha256": "69bf44bd99687930962f50698742dcc1f322ce093a898963ffc68b13110cc52d"
+  },
+  {
+    "file": "T30_Gaze/recompute_gaze_comparison.py",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/table_reproduction/recompute_gaze_comparison.py",
+    "sha256": "8eb16bf4bc628a8ff0be451a1c432e7a96eae6681ffcdee6a5b794a2df90d734"
+  },
+  {
+    "file": "T32_CAER/caers_visual_errors.csv",
+    "source": "caers_final_evidence_20261129_225129(1).zip::caers_visual_errors.csv",
+    "sha256": "e934b6e1211959ffe849170294b18f31ca982ba7122019c251750e9a97fbb394"
+  },
+  {
+    "file": "T32_CAER/caers_visual_by_group.csv",
+    "source": "caers_final_evidence_20261129_225129(1).zip::caers_visual_by_group.csv",
+    "sha256": "624481dfef609da1a7e0bac65263cad7abd9503604483e267db6c6969f83f390"
+  },
+  {
+    "file": "T32_CAER/caers_visual_per_image.csv",
+    "source": "caers_final_evidence_20261129_225129(1).zip::caers_visual_per_image.csv",
+    "sha256": "e9c5e096edb03b3fcfa8c4e19b0b6d68b2a689a5e0fc32067832913f7b0a0468"
+  },
+  {
+    "file": "T32_CAER/caers_class_coverage.csv",
+    "source": "round3_missing_evidence(1).zip::caers_class_coverage.csv",
+    "sha256": "967ca80378d125aff97d3d2fc7ad46a8e8248168be3483fea349dfea1f9a034a"
+  },
+  {
+    "file": "T32_CAER/caers_test_manifest.csv",
+    "source": "round3_missing_evidence(1).zip::caers_test_manifest.csv",
+    "sha256": "4c3f008e493689bf3a2a0947cb0413480c9c435327235489660aeca90279fda4"
+  },
+  {
+    "file": "T32_CAER/caers_visual_by_class.csv",
+    "source": "caers_final_evidence_20261129_225129(1).zip::caers_visual_by_class.csv",
+    "sha256": "0c3c68c4a37ca60d330b677b5687bc5b14df09e5422ec390a2fa6d5b16adcd58"
+  },
+  {
+    "file": "T32_CAER/collect_caers_final_evidence.py",
+    "source": "PySen2Sem_A227_A293_Complete_Handover(1).zip::collect_caers_final_evidence.py",
+    "sha256": "b2256ba19e093947abb6250bf9c5abb91346215966185520e1683948f44a479f",
+    "source_sha256": "868968a006639ad2f4cdea73d839b1029181137d6a3323d3625760f97a97897b"
+  },
+  {
+    "file": "T32_CAER/recompute_caers_group_summary.py",
+    "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/table_reproduction/recompute_caers_group_summary.py",
+    "sha256": "a1da41c71bbfe0f0380818c7209bee640c1c0e60ad2be39623ebe09d8be42942",
+    "source_sha256": "33312ba7ee6ac8405361ccbb9f65af5098dbdd395a625b0f6e271bcf1037d34e"
+  }
+]

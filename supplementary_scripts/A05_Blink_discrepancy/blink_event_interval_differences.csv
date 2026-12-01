@@ -1,0 +1,8 @@
+video_id,person_id,path,start_frame,end_frame
+143,person2,standalone_rerun_only,0,22
+144,person1,standalone_rerun_only,48,65
+144,person8,standalone_rerun_only,20,65
+144,person8,standalone_rerun_only,67,105
+144,person8,standalone_rerun_only,113,119
+144,person8,archived_integrated_replay_only,85,105
+182,person0,standalone_rerun_only,428,432

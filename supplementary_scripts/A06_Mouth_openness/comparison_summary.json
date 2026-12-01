@@ -1,0 +1,12 @@
+{
+  "matched_records": 158286,
+  "absolute_tolerance": 0,
+  "outputs": {
+    "mouth_openness": {
+      "matched": 158286,
+      "exactly_equal": 158286,
+      "maximum_absolute_difference": 0.0,
+      "within_tolerance": 158286
+    }
+  }
+}
