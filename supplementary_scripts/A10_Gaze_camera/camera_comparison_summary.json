@@ -1,0 +1,632 @@
+{
+  "metadata": {
+    "ptgaze_version": "0.3.0",
+    "opencv_version": "5.0.0",
+    "numpy_version": "2.4.6",
+    "torch_version": "2.14.1",
+    "gaze_wrapper_sha256": "85bf341e35da105791b7947da9730f7c0ff27d725d26a137b3de989f09aa4dd0",
+    "device": "cpu",
+    "mode": "eth-xgaze",
+    "min_association_iou": 0.1,
+    "camera_assumption": "fx=fy=W, cx=W/2, cy=H/2, zero distortion; not physical calibration",
+    "input_csv_sha256": {
+      "robustness": "040f7218cad013fc806b86eded20cf98ac5a35be8d47859a05185e91e3da9c27",
+      "native_export": "2b09d138de9524cbfbd19e1f23e6960c430041eddf0b4d06ec765a2ff752ad35"
+    },
+    "robustness": {
+      "default_camera": {
+        "width": 640,
+        "height": 480,
+        "K": [
+          [
+            640.0,
+            0.0,
+            320.0
+          ],
+          [
+            0.0,
+            640.0,
+            240.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "matched_camera": {
+        "width": 4160,
+        "height": 6240,
+        "K": [
+          [
+            4160.0,
+            0.0,
+            2080.0
+          ],
+          [
+            0.0,
+            4160.0,
+            3120.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "checkpoint_name": "model.safetensors",
+      "checkpoint_sha256": "d1c91b2aa6a0c73856c16890d337afdecdb05563ed52182dfdb77742f1c856bc",
+      "matched_camera_file": "camera_robustness_4160x6240.yaml"
+    },
+    "video": {
+      "default_camera": {
+        "width": 640,
+        "height": 480,
+        "K": [
+          [
+            640.0,
+            0.0,
+            320.0
+          ],
+          [
+            0.0,
+            640.0,
+            240.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "matched_camera": {
+        "width": 3840,
+        "height": 2160,
+        "K": [
+          [
+            3840.0,
+            0.0,
+            1920.0
+          ],
+          [
+            0.0,
+            3840.0,
+            1080.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "checkpoint_name": "model.safetensors",
+      "checkpoint_sha256": "d1c91b2aa6a0c73856c16890d337afdecdb05563ed52182dfdb77742f1c856bc",
+      "matched_camera_file": "camera_video_3840x2160.yaml"
+    }
+  },
+  "baseline": {
+    "samples": 1,
+    "default_available": 1,
+    "matched_available": 1,
+    "paired_available": 1,
+    "statistics": {
+      "archived_yaw": {
+        "count": 1,
+        "mean": -79.54602937588679,
+        "median": -79.54602937588679,
+        "min": -79.54602937588679,
+        "max": -79.54602937588679
+      },
+      "archived_pitch": {
+        "count": 1,
+        "mean": -25.54019296515713,
+        "median": -25.54019296515713,
+        "min": -25.54019296515713,
+        "max": -25.54019296515713
+      },
+      "default_yaw": {
+        "count": 1,
+        "mean": -79.54602937588679,
+        "median": -79.54602937588679,
+        "min": -79.54602937588679,
+        "max": -79.54602937588679
+      },
+      "default_pitch": {
+        "count": 1,
+        "mean": -25.54019296515713,
+        "median": -25.54019296515713,
+        "min": -25.54019296515713,
+        "max": -25.54019296515713
+      },
+      "matched_yaw": {
+        "count": 1,
+        "mean": 0.43401328943828704,
+        "median": 0.43401328943828704,
+        "min": 0.43401328943828704,
+        "max": 0.43401328943828704
+      },
+      "matched_pitch": {
+        "count": 1,
+        "mean": 25.069320176260064,
+        "median": 25.069320176260064,
+        "min": 25.069320176260064,
+        "max": 25.069320176260064
+      },
+      "default_vs_archived_abs_yaw": {
+        "count": 1,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "default_vs_archived_abs_pitch": {
+        "count": 1,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "matched_minus_default_yaw": {
+        "count": 1,
+        "mean": 79.98004266532507,
+        "median": 79.98004266532507,
+        "min": 79.98004266532507,
+        "max": 79.98004266532507
+      },
+      "matched_minus_default_pitch": {
+        "count": 1,
+        "mean": 50.609513141417196,
+        "median": 50.609513141417196,
+        "min": 50.609513141417196,
+        "max": 50.609513141417196
+      },
+      "direction_change_deg": {
+        "count": 1,
+        "mean": 92.32006766454342,
+        "median": 92.32006766454342,
+        "min": 92.32006766454342,
+        "max": 92.32006766454342
+      }
+    },
+    "paired_statistics": {
+      "archived_yaw": {
+        "count": 1,
+        "mean": -79.54602937588679,
+        "median": -79.54602937588679,
+        "min": -79.54602937588679,
+        "max": -79.54602937588679
+      },
+      "archived_pitch": {
+        "count": 1,
+        "mean": -25.54019296515713,
+        "median": -25.54019296515713,
+        "min": -25.54019296515713,
+        "max": -25.54019296515713
+      },
+      "default_yaw": {
+        "count": 1,
+        "mean": -79.54602937588679,
+        "median": -79.54602937588679,
+        "min": -79.54602937588679,
+        "max": -79.54602937588679
+      },
+      "default_pitch": {
+        "count": 1,
+        "mean": -25.54019296515713,
+        "median": -25.54019296515713,
+        "min": -25.54019296515713,
+        "max": -25.54019296515713
+      },
+      "matched_yaw": {
+        "count": 1,
+        "mean": 0.43401328943828704,
+        "median": 0.43401328943828704,
+        "min": 0.43401328943828704,
+        "max": 0.43401328943828704
+      },
+      "matched_pitch": {
+        "count": 1,
+        "mean": 25.069320176260064,
+        "median": 25.069320176260064,
+        "min": 25.069320176260064,
+        "max": 25.069320176260064
+      },
+      "default_vs_archived_abs_yaw": {
+        "count": 1,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "default_vs_archived_abs_pitch": {
+        "count": 1,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "matched_minus_default_yaw": {
+        "count": 1,
+        "mean": 79.98004266532507,
+        "median": 79.98004266532507,
+        "min": 79.98004266532507,
+        "max": 79.98004266532507
+      },
+      "matched_minus_default_pitch": {
+        "count": 1,
+        "mean": 50.609513141417196,
+        "median": 50.609513141417196,
+        "min": 50.609513141417196,
+        "max": 50.609513141417196
+      },
+      "direction_change_deg": {
+        "count": 1,
+        "mean": 92.32006766454342,
+        "median": 92.32006766454342,
+        "min": 92.32006766454342,
+        "max": 92.32006766454342
+      }
+    }
+  },
+  "robustness_all": {
+    "samples": 7,
+    "default_available": 7,
+    "matched_available": 7,
+    "paired_available": 7,
+    "statistics": {
+      "archived_yaw": {
+        "count": 7,
+        "mean": -54.00258995227864,
+        "median": -73.65210010991221,
+        "min": -83.48152328587898,
+        "max": 5.5918701639465445
+      },
+      "archived_pitch": {
+        "count": 7,
+        "mean": -20.401489002615214,
+        "median": -25.777845598014096,
+        "min": -31.151495918032396,
+        "max": 13.230213521805956
+      },
+      "default_yaw": {
+        "count": 7,
+        "mean": -54.00258995227864,
+        "median": -73.65210010991221,
+        "min": -83.48152328587898,
+        "max": 5.5918701639465445
+      },
+      "default_pitch": {
+        "count": 7,
+        "mean": -20.401489002615214,
+        "median": -25.777845598014096,
+        "min": -31.151495918032396,
+        "max": 13.230213521805956
+      },
+      "matched_yaw": {
+        "count": 7,
+        "mean": 6.090752062487375,
+        "median": 1.3798451252732522,
+        "min": 0.43401328943828704,
+        "max": 31.40050939664328
+      },
+      "matched_pitch": {
+        "count": 7,
+        "mean": 27.842325273149395,
+        "median": 24.75382564613182,
+        "min": 20.808047222180623,
+        "max": 43.547649081586215
+      },
+      "default_vs_archived_abs_yaw": {
+        "count": 7,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "default_vs_archived_abs_pitch": {
+        "count": 7,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "matched_minus_default_yaw": {
+        "count": 7,
+        "mean": 60.093342014766016,
+        "median": 75.03194523518545,
+        "min": 14.390767067402038,
+        "max": 84.67688993544346
+      },
+      "matched_minus_default_pitch": {
+        "count": 7,
+        "mean": 48.24381427576462,
+        "median": 50.609513141417196,
+        "min": 30.317435559780257,
+        "max": 54.724375192517606
+      },
+      "direction_change_deg": {
+        "count": 7,
+        "mean": 76.72838007024255,
+        "median": 86.39248608362593,
+        "min": 37.54601696262587,
+        "max": 97.01648635796899
+      }
+    },
+    "paired_statistics": {
+      "archived_yaw": {
+        "count": 7,
+        "mean": -54.00258995227864,
+        "median": -73.65210010991221,
+        "min": -83.48152328587898,
+        "max": 5.5918701639465445
+      },
+      "archived_pitch": {
+        "count": 7,
+        "mean": -20.401489002615214,
+        "median": -25.777845598014096,
+        "min": -31.151495918032396,
+        "max": 13.230213521805956
+      },
+      "default_yaw": {
+        "count": 7,
+        "mean": -54.00258995227864,
+        "median": -73.65210010991221,
+        "min": -83.48152328587898,
+        "max": 5.5918701639465445
+      },
+      "default_pitch": {
+        "count": 7,
+        "mean": -20.401489002615214,
+        "median": -25.777845598014096,
+        "min": -31.151495918032396,
+        "max": 13.230213521805956
+      },
+      "matched_yaw": {
+        "count": 7,
+        "mean": 6.090752062487375,
+        "median": 1.3798451252732522,
+        "min": 0.43401328943828704,
+        "max": 31.40050939664328
+      },
+      "matched_pitch": {
+        "count": 7,
+        "mean": 27.842325273149395,
+        "median": 24.75382564613182,
+        "min": 20.808047222180623,
+        "max": 43.547649081586215
+      },
+      "default_vs_archived_abs_yaw": {
+        "count": 7,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "default_vs_archived_abs_pitch": {
+        "count": 7,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "matched_minus_default_yaw": {
+        "count": 7,
+        "mean": 60.093342014766016,
+        "median": 75.03194523518545,
+        "min": 14.390767067402038,
+        "max": 84.67688993544346
+      },
+      "matched_minus_default_pitch": {
+        "count": 7,
+        "mean": 48.24381427576462,
+        "median": 50.609513141417196,
+        "min": 30.317435559780257,
+        "max": 54.724375192517606
+      },
+      "direction_change_deg": {
+        "count": 7,
+        "mean": 76.72838007024255,
+        "median": 86.39248608362593,
+        "min": 37.54601696262587,
+        "max": 97.01648635796899
+      }
+    }
+  },
+  "single_person_video": {
+    "samples": 429,
+    "default_available": 429,
+    "matched_available": 429,
+    "paired_available": 429,
+    "statistics": {
+      "archived_yaw": {
+        "count": 429,
+        "mean": -68.91701076259008,
+        "median": -69.31762732382244,
+        "min": -78.89877693457126,
+        "max": -36.48611458449119
+      },
+      "archived_pitch": {
+        "count": 429,
+        "mean": -25.59839045291087,
+        "median": -26.797439080611205,
+        "min": -33.36598742155684,
+        "max": 0.013399349166094032
+      },
+      "default_yaw": {
+        "count": 429,
+        "mean": -68.91701076259008,
+        "median": -69.31762732382244,
+        "min": -78.89877693457126,
+        "max": -36.48611458449119
+      },
+      "default_pitch": {
+        "count": 429,
+        "mean": -25.59839045291087,
+        "median": -26.797439080611205,
+        "min": -33.36598742155684,
+        "max": 0.013399349166094032
+      },
+      "matched_yaw": {
+        "count": 429,
+        "mean": -1.444764657198387,
+        "median": -1.6532769085769523,
+        "min": -15.718007616249094,
+        "max": 24.608214016938007
+      },
+      "matched_pitch": {
+        "count": 429,
+        "mean": 11.138054589416473,
+        "median": 10.54288124730309,
+        "min": 6.884876776494049,
+        "max": 28.251047877723522
+      },
+      "default_vs_archived_abs_yaw": {
+        "count": 429,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "default_vs_archived_abs_pitch": {
+        "count": 429,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "matched_minus_default_yaw": {
+        "count": 429,
+        "mean": 67.4722461053917,
+        "median": 67.91533341650262,
+        "min": 29.655233897448312,
+        "max": 74.52037143146964
+      },
+      "matched_minus_default_pitch": {
+        "count": 429,
+        "mean": 36.73644504232735,
+        "median": 37.16487059635908,
+        "min": 21.739956666358673,
+        "max": 44.77681994506853
+      },
+      "direction_change_deg": {
+        "count": 429,
+        "mean": 75.07878273993035,
+        "median": 75.2876992997074,
+        "min": 44.629151539330444,
+        "max": 81.25540547109712
+      }
+    },
+    "paired_statistics": {
+      "archived_yaw": {
+        "count": 429,
+        "mean": -68.91701076259008,
+        "median": -69.31762732382244,
+        "min": -78.89877693457126,
+        "max": -36.48611458449119
+      },
+      "archived_pitch": {
+        "count": 429,
+        "mean": -25.59839045291087,
+        "median": -26.797439080611205,
+        "min": -33.36598742155684,
+        "max": 0.013399349166094032
+      },
+      "default_yaw": {
+        "count": 429,
+        "mean": -68.91701076259008,
+        "median": -69.31762732382244,
+        "min": -78.89877693457126,
+        "max": -36.48611458449119
+      },
+      "default_pitch": {
+        "count": 429,
+        "mean": -25.59839045291087,
+        "median": -26.797439080611205,
+        "min": -33.36598742155684,
+        "max": 0.013399349166094032
+      },
+      "matched_yaw": {
+        "count": 429,
+        "mean": -1.444764657198387,
+        "median": -1.6532769085769523,
+        "min": -15.718007616249094,
+        "max": 24.608214016938007
+      },
+      "matched_pitch": {
+        "count": 429,
+        "mean": 11.138054589416473,
+        "median": 10.54288124730309,
+        "min": 6.884876776494049,
+        "max": 28.251047877723522
+      },
+      "default_vs_archived_abs_yaw": {
+        "count": 429,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "default_vs_archived_abs_pitch": {
+        "count": 429,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "matched_minus_default_yaw": {
+        "count": 429,
+        "mean": 67.4722461053917,
+        "median": 67.91533341650262,
+        "min": 29.655233897448312,
+        "max": 74.52037143146964
+      },
+      "matched_minus_default_pitch": {
+        "count": 429,
+        "mean": 36.73644504232735,
+        "median": 37.16487059635908,
+        "min": 21.739956666358673,
+        "max": 44.77681994506853
+      },
+      "direction_change_deg": {
+        "count": 429,
+        "mean": 75.07878273993035,
+        "median": 75.2876992997074,
+        "min": 44.629151539330444,
+        "max": 81.25540547109712
+      }
+    }
+  },
+  "complete": true
+}

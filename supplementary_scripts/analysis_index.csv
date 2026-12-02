@@ -1,6 +1,6 @@
 folder,thesis_location,scripts
 T22_Tracking,Table 22; 4.3; 5.2,recompute_shot_idf1.py
-T26_Blink_size,Table 26; Figure 18; 4.6; 5.5,recompute_blink_face_size.py
+T26_Blink_size,Table 26; 4.6; 5.5,recompute_blink_face_size.py
 T30_Gaze,Table 30; 4.8.2; 5.7.2,recompute_gaze_comparison.py
 T32_CAER,Table 32; 4.9; 5.8,collect_caers_final_evidence.py; recompute_caers_group_summary.py
 A01_Westlife,4.3; 5.2,analyze_westlife.py
@@ -11,10 +11,11 @@ A05_Blink_discrepancy,4.6; 5.5,collect_round3_evidence.py; verify_blink_discrepa
 A06_Mouth_openness,4.7.1; 5.6.1,compare_mouth_openness.py
 A07_Mouth_motion,4.7.2; 5.6.2,compare_mouth_movement_velocity.py
 A08_Geometric_gaze,4.8.1; 5.7.1,gaze_descriptor_check.py; verify_gaze_geometry.py
-A09_Emotion_matrices,5.8; Figure 27,plot_caers_three_confusion_matrices.py
+A09_Emotion_matrices,5.8,plot_caers_three_confusion_matrices.py
 D01_Published_comparison,Table 19,
 D02_YOLO_metadata,4.2,inspect_yolo_training_metadata.py
 D03_SegFace_weights,4.10; 5.9,compare_segface_backbones.py
 D04_CAER_annotation,4.9,verify_caers_annotation_hash.py
 D05_Revision_comparison,4.1,compare_archived_revisions.py
 D06_Emotion_preprocessing,3.8; 5.8,verify_emotion_output_consistency.py
+A10_Gaze_camera,3.7; 4.13; 4.14; 5.12; 5.13,check_gaze_camera.py

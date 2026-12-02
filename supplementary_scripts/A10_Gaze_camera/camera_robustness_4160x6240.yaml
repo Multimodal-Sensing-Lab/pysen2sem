@@ -1,0 +1,10 @@
+image_width: 4160
+image_height: 6240
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [4160.0, 0.0, 2080.0, 0.0, 4160.0, 3120.0, 0.0, 0.0, 1.0]
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.0, 0.0, 0.0, 0.0, 0.0]

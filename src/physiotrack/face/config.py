@@ -1,4 +1,6 @@
+import math
 from dataclasses import dataclass
+from numbers import Integral
 
 
 @dataclass
@@ -34,14 +36,18 @@ class FaceAnalysisConfig:
 
     def validate(self):
         """Validate configuration values and module dependencies."""
-        if self.blink_threshold <= 0:
+        if not math.isfinite(self.blink_threshold) or self.blink_threshold <= 0:
             raise ValueError(
-                "blink_threshold must be greater than zero"
+                "blink_threshold must be finite and greater than zero"
             )
 
-        if self.min_closed_frames < 1:
+        if (
+            isinstance(self.min_closed_frames, bool)
+            or not isinstance(self.min_closed_frames, Integral)
+            or self.min_closed_frames < 1
+        ):
             raise ValueError(
-                "min_closed_frames must be at least 1"
+                "min_closed_frames must be an integer of at least 1"
             )
 
         if not (
@@ -63,9 +69,12 @@ class FaceAnalysisConfig:
                 f"{self.gaze_estimation_mode}"
             )
 
-        if self.temporal_window_sec <= 0:
+        if (
+            not math.isfinite(self.temporal_window_sec)
+            or self.temporal_window_sec <= 0
+        ):
             raise ValueError(
-                "temporal_window_sec must be greater than zero"
+                "temporal_window_sec must be finite and greater than zero"
             )
 
         if self.tracker_type not in {

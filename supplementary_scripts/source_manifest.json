@@ -673,5 +673,35 @@
     "source": "supplementary_scripts/supplementary_analysis_tables_22_26_30_32/supplementary_analysis_bundle/table_reproduction/recompute_caers_group_summary.py",
     "sha256": "a1da41c71bbfe0f0380818c7209bee640c1c0e60ad2be39623ebe09d8be42942",
     "source_sha256": "33312ba7ee6ac8405361ccbb9f65af5098dbdd395a625b0f6e271bcf1037d34e"
+  },
+  {
+    "file": "A10_Gaze_camera/check_gaze_camera.py",
+    "source": "Gaze camera comparison script",
+    "sha256": "a2cda8e7b47fe66cbe9a89bfbb610ee8b3dc30c0ef29885707b1f2faec8f4657"
+  },
+  {
+    "file": "A10_Gaze_camera/camera_comparison_summary.json",
+    "source": "Gaze camera comparison recorded output (2026-12-02)",
+    "sha256": "13f14a8abef219da9be3fc08dfcf34f1fa674e7578c87e498bf19a7bf992c5f7"
+  },
+  {
+    "file": "A10_Gaze_camera/camera_robustness_4160x6240.yaml",
+    "source": "Gaze camera comparison recorded output (2026-12-02)",
+    "sha256": "a147adfdda44f6d0fd056d7488ccce4c39367ecea5d5875b5d05f40dc57d706b"
+  },
+  {
+    "file": "A10_Gaze_camera/camera_video_3840x2160.yaml",
+    "source": "Gaze camera comparison recorded output (2026-12-02)",
+    "sha256": "ac57f5b3a7952240a9267260031d389630d8c1275dd9d451538fd98014a5df67"
+  },
+  {
+    "file": "A10_Gaze_camera/robustness_comparison.csv",
+    "source": "Gaze camera comparison recorded output (2026-12-02)",
+    "sha256": "14ff5b98f6efe5538e8c6d2fe56ff7030f8de56f926f860ca62085bad37bc83d"
+  },
+  {
+    "file": "A10_Gaze_camera/video_comparison.csv",
+    "source": "Gaze camera comparison recorded output (2026-12-02)",
+    "sha256": "5918a6c8863457f025e1fea582f50d67697104e98ab7ff0ff4df9d9145f374eb"
   }
 ]

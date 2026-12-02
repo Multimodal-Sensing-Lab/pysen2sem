@@ -58,9 +58,11 @@ class FaceAnalysis(PredictorMixin):
         self.verbose = verbose
         self.fps = float(fps) if fps is not None else None
 
-        if self.fps is not None and self.fps <= 0:
+        if self.fps is not None and (
+            not math.isfinite(self.fps) or self.fps <= 0
+        ):
             raise ValueError(
-                "fps must be greater than zero"
+                "fps must be finite and greater than zero"
             )
 
         if config is None:
