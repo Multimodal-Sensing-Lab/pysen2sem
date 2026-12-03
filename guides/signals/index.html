@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Physiotrack — a Python toolkit for contactless human understanding from RGB video: detection, 2D/3D pose, segmentation, depth, face analysis, multi-object tracking, and physiological/motion signals (rPPG, joint angles, ROM).">
+        <meta name="description" content="PySen2Sem (formerly Physiotrack): an open-source Python framework that turns sensor data about people into interpretable information for intelligent systems. Released for RGB video: detection, 2D/3D pose, segmentation, depth, face analysis, multi-object tracking, and physiological/motion signals (rPPG, joint angles, ROM).">
       
       
-        <meta name="author" content="Tharindu Ekanayake">
+        <meta name="author" content="Multimodal Sensing Lab, University of Oulu">
       
       
-        <link rel="canonical" href="https://tharindu326.github.io/physiotrack/guides/signals/">
+        <link rel="canonical" href="https://multimodal-sensing-lab.github.io/pysen2sem/guides/signals/">
       
       
         <link rel="prev" href="../video/">
@@ -25,11 +25,11 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
-        <title>Signals (rPPG · Motion · ROM) - Physiotrack</title>
+        <title>Signals (rPPG · Motion · ROM) - PySen2Sem (formerly Physiotrack)</title>
       
     
     
@@ -100,7 +100,7 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Physiotrack" class="md-header__button md-logo" aria-label="Physiotrack" data-md-component="logo">
+    <a href="../.." title="PySen2Sem (formerly Physiotrack)" class="md-header__button md-logo" aria-label="PySen2Sem (formerly Physiotrack)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 1c0 2.7 1.56 5.16 4 6.32V22h2v-7h2v7h2V7.31C17.44 6.16 19 3.7 19 1h-2a5 5 0 0 1-5 5 5 5 0 0 1-5-5m5 0c-1.11 0-2 .89-2 2s.89 2 2 2 2-.89 2-2-.89-2-2-2"/></svg>
@@ -114,7 +114,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Physiotrack
+            PySen2Sem (formerly Physiotrack)
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -217,13 +217,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/tharindu326/physiotrack" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/Multimodal-Sensing-Lab/pysen2sem" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    tharindu326/physiotrack
+    Multimodal-Sensing-Lab/pysen2sem
   </div>
 </a>
       </div>
@@ -370,23 +370,23 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Physiotrack" class="md-nav__button md-logo" aria-label="Physiotrack" data-md-component="logo">
+    <a href="../.." title="PySen2Sem (formerly Physiotrack)" class="md-nav__button md-logo" aria-label="PySen2Sem (formerly Physiotrack)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 1c0 2.7 1.56 5.16 4 6.32V22h2v-7h2v7h2V7.31C17.44 6.16 19 3.7 19 1h-2a5 5 0 0 1-5 5 5 5 0 0 1-5-5m5 0c-1.11 0-2 .89-2 2s.89 2 2 2 2-.89 2-2-.89-2-2-2"/></svg>
 
     </a>
-    Physiotrack
+    PySen2Sem (formerly Physiotrack)
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/tharindu326/physiotrack" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/Multimodal-Sensing-Lab/pysen2sem" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    tharindu326/physiotrack
+    Multimodal-Sensing-Lab/pysen2sem
   </div>
 </a>
     </div>
@@ -2399,17 +2399,17 @@
 
 
 <h1 id="signals">Signals<a class="headerlink" href="#signals" title="Permanent link">&para;</a></h1>
-<p>The <code>physiotrack.signals</code> subsystem turns pose, segmentation and video output into
+<p>The <code>pysen2sem.signals</code> subsystem turns pose, segmentation and video output into
 <strong>interpretable human-state signals</strong>: a contactless heart rate from facial skin (rPPG),
 keypoint motion features, anatomical joint angles and clinical range-of-motion (ROM), plus
 the supporting DSP — filters, normalizers and signal-agreement metrics.</p>
 <p>Everything is <strong>plotter-free at the core</strong>: the measurement functions return plain numbers,
-NumPy arrays or DataFrames, and the live <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;RPPGPlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.RPPGPlotter"><code>RPPGPlotter</code></a>,
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRatePlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.HeartRatePlotter"><code>HeartRatePlotter</code></a> and
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;JointAnglePlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.JointAnglePlotter"><code>JointAnglePlotter</code></a> overlays are thin, optional
+NumPy arrays or DataFrames, and the live <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;RPPGPlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.RPPGPlotter"><code>RPPGPlotter</code></a>,
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRatePlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.HeartRatePlotter"><code>HeartRatePlotter</code></a> and
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;JointAnglePlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.JointAnglePlotter"><code>JointAnglePlotter</code></a> overlays are thin, optional
 wrappers you can drop onto any video frame.</p>
 <p>Import from the subsystem namespace:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">POS</span><span class="p">,</span> <span class="n">HeartRateEstimator</span><span class="p">,</span> <span class="n">FaceSkinExtractor</span><span class="p">,</span> <span class="n">bvp_to_hr</span><span class="p">,</span>   <span class="c1"># rPPG</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">joint_angles</span><span class="p">,</span> <span class="n">compute_rom_angles</span><span class="p">,</span> <span class="n">extract_keypoints_sequence</span><span class="p">,</span>  <span class="c1"># motion / ROM</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">bandpass_filter</span><span class="p">,</span> <span class="n">z_score_normalize</span><span class="p">,</span> <span class="n">compute_plv</span><span class="p">,</span>          <span class="c1"># DSP / metrics</span>
@@ -2428,85 +2428,85 @@ wrappers you can drop onto any video frame.</p>
 <tbody>
 <tr>
 <td>rPPG extraction</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;POS&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.POS"><code>POS</code></a>, <code>CHROM</code>, <code>LGI</code>, <code>OMIT</code></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;POS&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.POS"><code>POS</code></a>, <code>CHROM</code>, <code>LGI</code>, <code>OMIT</code></td>
 <td>BVP from an RGB skin trace <code>(3, N)</code></td>
 <td><a href="#rppg-heart-rate">rPPG / Heart Rate</a></td>
 </tr>
 <tr>
 <td>Skin ROI</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceSkinExtractor&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.FaceSkinExtractor"><code>FaceSkinExtractor</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceSkinExtractor&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.FaceSkinExtractor"><code>FaceSkinExtractor</code></a></td>
 <td>SegFace skin mask + canvases</td>
 <td><a href="#rppg-heart-rate">rPPG / Heart Rate</a></td>
 </tr>
 <tr>
 <td>HR / SNR</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRateEstimator&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.HeartRateEstimator"><code>HeartRateEstimator</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.bvp_to_hr"><code>bvp_to_hr</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_snr&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.bvp_snr"><code>bvp_snr</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRateEstimator&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.HeartRateEstimator"><code>HeartRateEstimator</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_to_hr"><code>bvp_to_hr</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_snr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_snr"><code>bvp_snr</code></a></td>
 <td>bpm, dB</td>
 <td><a href="#rppg-heart-rate">rPPG / Heart Rate</a></td>
 </tr>
 <tr>
 <td>HR / rPPG overlays</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;RPPGPlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.RPPGPlotter"><code>RPPGPlotter</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRatePlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.HeartRatePlotter"><code>HeartRatePlotter</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;RPPGPlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.RPPGPlotter"><code>RPPGPlotter</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRatePlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.HeartRatePlotter"><code>HeartRatePlotter</code></a></td>
 <td>on-frame panels</td>
 <td><a href="#rppg-heart-rate">rPPG / Heart Rate</a></td>
 </tr>
 <tr>
 <td>RR intervals</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_rri&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.bvp_to_rri"><code>bvp_to_rri</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;correct_rr_artifacts&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.correct_rr_artifacts"><code>correct_rr_artifacts</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_rri&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_to_rri"><code>bvp_to_rri</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;correct_rr_artifacts&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.correct_rr_artifacts"><code>correct_rr_artifacts</code></a></td>
 <td>inter-beat intervals (ms)</td>
 <td><a href="#heart-rate-variability-hrv">Heart-Rate Variability</a></td>
 </tr>
 <tr>
 <td>HRV</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_hrv&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.compute_hrv"><code>compute_hrv</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;hrv_time&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.hrv_time"><code>hrv_time</code></a>, <code>hrv_frequency</code>, <code>hrv_nonlinear</code></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_hrv&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.compute_hrv"><code>compute_hrv</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;hrv_time&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.hrv_time"><code>hrv_time</code></a>, <code>hrv_frequency</code>, <code>hrv_nonlinear</code></td>
 <td>RMSSD/SDNN/pNN50/SD1/SD2/LF-HF</td>
 <td><a href="#heart-rate-variability-hrv">Heart-Rate Variability</a></td>
 </tr>
 <tr>
 <td>Respiration</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;respiration_from_pulse&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.respiration_from_pulse"><code>respiration_from_pulse</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;respiration_from_motion&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.respiration_from_motion"><code>respiration_from_motion</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;respiration_from_pulse&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.respiration_from_pulse"><code>respiration_from_pulse</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;respiration_from_motion&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.respiration_from_motion"><code>respiration_from_motion</code></a></td>
 <td>breaths/min</td>
 <td><a href="#respiration">Respiration</a></td>
 </tr>
 <tr>
 <td>HRV / respiration overlays</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HRVPlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.HRVPlotter"><code>HRVPlotter</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;RespirationPlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.RespirationPlotter"><code>RespirationPlotter</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HRVPlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.HRVPlotter"><code>HRVPlotter</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;RespirationPlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.RespirationPlotter"><code>RespirationPlotter</code></a></td>
 <td>on-frame panels</td>
 <td><a href="#heart-rate-variability-hrv">HRV</a> · <a href="#respiration">Respiration</a></td>
 </tr>
 <tr>
 <td>Keypoint sequences</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_keypoints_sequence&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.extract_keypoints_sequence"><code>extract_keypoints_sequence</code></a>, centroids</td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_keypoints_sequence&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.extract_keypoints_sequence"><code>extract_keypoints_sequence</code></a>, centroids</td>
 <td>pandas DataFrames</td>
 <td><a href="#motion-features-joint-angles-rom">Motion, Joint Angles &amp; ROM</a></td>
 </tr>
 <tr>
 <td>Motion features</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_all_motion_features&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.compute_all_motion_features"><code>compute_all_motion_features</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_all_motion_features&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.compute_all_motion_features"><code>compute_all_motion_features</code></a></td>
 <td>velocity / accel / angles</td>
 <td><a href="#motion-features-joint-angles-rom">Motion, Joint Angles &amp; ROM</a></td>
 </tr>
 <tr>
 <td>Joint angles</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;joint_angles&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.joint_angles"><code>joint_angles</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_all_joint_angles&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.compute_all_joint_angles"><code>compute_all_joint_angles</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;joint_angles&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.joint_angles"><code>joint_angles</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_all_joint_angles&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.compute_all_joint_angles"><code>compute_all_joint_angles</code></a></td>
 <td>angles (see the <a href="#warning-degrees-vs-radians">units note</a>)</td>
 <td><a href="#motion-features-joint-angles-rom">Motion, Joint Angles &amp; ROM</a></td>
 </tr>
 <tr>
 <td>Clinical ROM</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_rom_angles&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.compute_rom_angles"><code>compute_rom_angles</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;JointAnglePlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.JointAnglePlotter"><code>JointAnglePlotter</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_rom_angles&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.compute_rom_angles"><code>compute_rom_angles</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;JointAnglePlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.JointAnglePlotter"><code>JointAnglePlotter</code></a></td>
 <td>degrees + overlay</td>
 <td><a href="#motion-features-joint-angles-rom">Motion, Joint Angles &amp; ROM</a></td>
 </tr>
 <tr>
 <td>Face geometry</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;eye_aspect_ratio&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.eye_aspect_ratio"><code>eye_aspect_ratio</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;mouth_aspect_ratio&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.mouth_aspect_ratio"><code>mouth_aspect_ratio</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;iris_position&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.iris_position"><code>iris_position</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;eye_aspect_ratio&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.eye_aspect_ratio"><code>eye_aspect_ratio</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;mouth_aspect_ratio&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.mouth_aspect_ratio"><code>mouth_aspect_ratio</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;iris_position&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.iris_position"><code>iris_position</code></a></td>
 <td>ratios per frame</td>
 <td><a href="#face-signals">Face signals</a></td>
 </tr>
 <tr>
 <td>Face over time</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;detect_blinks&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.detect_blinks"><code>detect_blinks</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;blink_rate&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.blink_rate"><code>blink_rate</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;mouth_movement&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.mouth_movement"><code>mouth_movement</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;face_feature_sequence&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.face_feature_sequence"><code>face_feature_sequence</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;face_window_summary&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.face_window_summary"><code>face_window_summary</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;detect_blinks&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.detect_blinks"><code>detect_blinks</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;blink_rate&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.blink_rate"><code>blink_rate</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;mouth_movement&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.mouth_movement"><code>mouth_movement</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;face_feature_sequence&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.face_feature_sequence"><code>face_feature_sequence</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;face_window_summary&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.face_window_summary"><code>face_window_summary</code></a></td>
 <td>events, rates, DataFrames</td>
 <td><a href="#face-signals">Face signals</a></td>
 </tr>
@@ -2553,7 +2553,7 @@ of shape <code>(3, N)</code> (rows ordered R, G, B). <code>.apply(trace)</code> 
 <tbody>
 <tr>
 <td>POS</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;POS&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.POS"><code>POS</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;POS&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.POS"><code>POS</code></a></td>
 <td>Plane-Orthogonal-to-Skin (Wang et al., 2017) — the default</td>
 </tr>
 <tr>
@@ -2576,7 +2576,7 @@ of shape <code>(3, N)</code> (rows ordered R, G, B). <code>.apply(trace)</code> 
 <h3 id="low-level-one-method-on-a-skin-trace">Low-level: one method on a skin trace<a class="headerlink" href="#low-level-one-method-on-a-skin-trace" title="Permanent link">&para;</a></h3>
 <p>When you already have an RGB skin trace, run a single method, band-pass it, and read the HR
 off the Welch power-spectral-density peak:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">POS</span><span class="p">,</span> <span class="n">bandpass_filter</span><span class="p">,</span> <span class="n">bvp_to_hr</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">POS</span><span class="p">,</span> <span class="n">bandpass_filter</span><span class="p">,</span> <span class="n">bvp_to_hr</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># rgb_trace: np.ndarray of shape (3, N) — rows R, G, B; one column per frame</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">bvp</span> <span class="o">=</span> <span class="n">POS</span><span class="p">(</span><span class="n">fps</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">rgb_trace</span><span class="p">)</span>                 <span class="c1"># blood-volume-pulse candidate</span>
@@ -2586,20 +2586,20 @@ off the Welch power-spectral-density peak:</p>
 </span></code></pre></div>
 <div class="admonition info">
 <p class="admonition-title">bvp_to_hr returns a per-window series</p>
-<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.bvp_to_hr"><code>bvp_to_hr</code></a> returns <code>(hr_bpm, times)</code> — arrays of the
+<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_to_hr"><code>bvp_to_hr</code></a> returns <code>(hr_bpm, times)</code> — arrays of the
 per-window heart rate and the window-centre timestamps. For a single number take
 <code>hr_bpm[-1]</code>. Score a full HR series against a reference with
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;hr_errors&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.hr_errors"><code>hr_errors</code></a> (MAE / RMSE / MAPE / Pearson) and quantify
-pulse quality with the de Haan SNR via <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_snr&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.bvp_snr"><code>bvp_snr</code></a>.</p>
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;hr_errors&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.hr_errors"><code>hr_errors</code></a> (MAE / RMSE / MAPE / Pearson) and quantify
+pulse quality with the de Haan SNR via <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_snr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_snr"><code>bvp_snr</code></a>.</p>
 </div>
 <h3 id="high-level-streaming-heartrateestimator">High-level: streaming HeartRateEstimator<a class="headerlink" href="#high-level-streaming-heartrateestimator" title="Permanent link">&para;</a></h3>
-<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRateEstimator&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.HeartRateEstimator"><code>HeartRateEstimator</code></a> wraps the whole flow in a
+<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRateEstimator&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.HeartRateEstimator"><code>HeartRateEstimator</code></a> wraps the whole flow in a
 sliding window. Feed it frames plus a skin ROI (from
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceSkinExtractor&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.FaceSkinExtractor"><code>FaceSkinExtractor</code></a>) and read the smoothed HR / SNR
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceSkinExtractor&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.FaceSkinExtractor"><code>FaceSkinExtractor</code></a>) and read the smoothed HR / SNR
 after each call. <code>FaceSkinExtractor</code> runs SegFace, which <strong>detects faces itself</strong> — no
 separate face detector or hard-coded ROI.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaceSkinExtractor</span><span class="p">,</span> <span class="n">HeartRateEstimator</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaceSkinExtractor</span><span class="p">,</span> <span class="n">HeartRateEstimator</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">fs</span> <span class="o">=</span> <span class="n">FaceSkinExtractor</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>                   <span class="c1"># SegFace skin parsing</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">est</span> <span class="o">=</span> <span class="n">HeartRateEstimator</span><span class="p">(</span><span class="s2">"POS"</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>            <span class="c1"># POS / CHROM / LGI / OMIT</span>
@@ -2626,8 +2626,8 @@ separate face detector or hard-coded ROI.</p>
 </div>
 <details class="note">
 <summary>One SegFace pass for both the ROI and a display canvas</summary>
-<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceSkinExtractor&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.FaceSkinExtractor"><code>FaceSkinExtractor.analyze</code></a> runs the segmenter
-once and returns a <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceParsing&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.FaceParsing"><code>FaceParsing</code></a> named tuple with
+<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceSkinExtractor&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.FaceSkinExtractor"><code>FaceSkinExtractor.analyze</code></a> runs the segmenter
+once and returns a <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceParsing&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.FaceParsing"><code>FaceParsing</code></a> named tuple with
 everything derived from that single inference:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">fp</span> <span class="o">=</span> <span class="n">fs</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>   <span class="c1"># one SegFace pass</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">fp</span><span class="o">.</span><span class="n">skin_mask</span>       <span class="c1"># bool (H, W)  — the skin ROI for rPPG</span>
@@ -2642,13 +2642,13 @@ between keeps the loop fast — see <code>examples/rppg_vitals.py</code>.</p>
 <h3 id="live-overlays">Live overlays<a class="headerlink" href="#live-overlays" title="Permanent link">&para;</a></h3>
 <p>The heart rate is derived from the same BVP signal that the pulse trace shows, so <strong>share one
 estimator</strong> across both plotters and the rPPG is computed once per frame.
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;RPPGPlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.RPPGPlotter"><code>RPPGPlotter</code></a> draws the band-passed pulse trace;
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRatePlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.HeartRatePlotter"><code>HeartRatePlotter</code></a> draws the waveform + bpm + SNR.</p>
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;RPPGPlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.RPPGPlotter"><code>RPPGPlotter</code></a> draws the band-passed pulse trace;
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRatePlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.HeartRatePlotter"><code>HeartRatePlotter</code></a> draws the waveform + bpm + SNR.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="shared-estimator-compute-once" name="__tabbed_1" type="radio" /><input id="standalone-plotter-builds-its-own-estimator" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="shared-estimator-compute-once">Shared estimator (compute once)</label><label for="standalone-plotter-builds-its-own-estimator">Standalone plotter (builds its own estimator)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">FaceSkinExtractor</span><span class="p">,</span> <span class="n">HeartRateEstimator</span><span class="p">,</span> <span class="n">RPPGPlotter</span><span class="p">,</span> <span class="n">HeartRatePlotter</span><span class="p">,</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
@@ -2675,7 +2675,7 @@ estimator</strong> across both plotters and the rPPG is computed once per frame.
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeartRatePlotter</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeartRatePlotter</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">hrp</span> <span class="o">=</span> <span class="n">HeartRatePlotter</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"POS"</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mf">30.0</span><span class="p">)</span>   <span class="c1"># owns a HeartRateEstimator</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">for</span> <span class="n">frame</span><span class="p">,</span> <span class="n">skin_mask</span> <span class="ow">in</span> <span class="n">stream</span><span class="p">:</span>
@@ -2701,23 +2701,23 @@ parsing, skin ROI, the rPPG pulse, HR, HRV and respiration) lives in
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>(pulse)   systolic peaks          RR intervals (ms)   Lipponen–Tarvainen        HRV indices
 </span></code></pre></div>
 <ul>
-<li><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_rri&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.bvp_to_rri"><code>bvp_to_rri</code></a> turns the pulse into an RR-interval series;
-  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;detect_pulse_peaks&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.detect_pulse_peaks"><code>detect_pulse_peaks</code></a> exposes the peak detector.</li>
-<li><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;find_rr_artifacts&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.find_rr_artifacts"><code>find_rr_artifacts</code></a> /
-  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;correct_rr_artifacts&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.correct_rr_artifacts"><code>correct_rr_artifacts</code></a> clean ectopic/missed beats
+<li><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_rri&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_to_rri"><code>bvp_to_rri</code></a> turns the pulse into an RR-interval series;
+  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;detect_pulse_peaks&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.detect_pulse_peaks"><code>detect_pulse_peaks</code></a> exposes the peak detector.</li>
+<li><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;find_rr_artifacts&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.find_rr_artifacts"><code>find_rr_artifacts</code></a> /
+  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;correct_rr_artifacts&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.correct_rr_artifacts"><code>correct_rr_artifacts</code></a> clean ectopic/missed beats
   (Lipponen &amp; Tarvainen, 2019) before analysis.</li>
-<li><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_hrv&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.compute_hrv"><code>compute_hrv</code></a> returns the indices across three domains —
-  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;hrv_time&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.hrv_time"><code>hrv_time</code></a> (RMSSD, SDNN, pNN50, …),
-  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;hrv_frequency&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.hrv_frequency"><code>hrv_frequency</code></a> (VLF/LF/HF power, LF/HF) and
-  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;hrv_nonlinear&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.hrv_nonlinear"><code>hrv_nonlinear</code></a> (Poincaré SD1/SD2,
-  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;sample_entropy&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.sample_entropy"><code>sample_entropy</code></a> /
-  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;approximate_entropy&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.approximate_entropy"><code>approximate_entropy</code></a>).</li>
+<li><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_hrv&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.compute_hrv"><code>compute_hrv</code></a> returns the indices across three domains —
+  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;hrv_time&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.hrv_time"><code>hrv_time</code></a> (RMSSD, SDNN, pNN50, …),
+  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;hrv_frequency&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.hrv_frequency"><code>hrv_frequency</code></a> (VLF/LF/HF power, LF/HF) and
+  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;hrv_nonlinear&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.hrv_nonlinear"><code>hrv_nonlinear</code></a> (Poincaré SD1/SD2,
+  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;sample_entropy&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.sample_entropy"><code>sample_entropy</code></a> /
+  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;approximate_entropy&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.approximate_entropy"><code>approximate_entropy</code></a>).</li>
 <li>Validate a computed series against a reference with
-  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;hrv_errors&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.hrv_errors"><code>hrv_errors</code></a>.</li>
+  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;hrv_errors&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.hrv_errors"><code>hrv_errors</code></a>.</li>
 </ul>
-<p>The <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRateEstimator&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.HeartRateEstimator"><code>HeartRateEstimator</code></a> reads HRV off the <strong>same
+<p>The <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRateEstimator&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.HeartRateEstimator"><code>HeartRateEstimator</code></a> reads HRV off the <strong>same
 sliding window</strong> it uses for HR — no extra buffering:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaceSkinExtractor</span><span class="p">,</span> <span class="n">HeartRateEstimator</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">FaceSkinExtractor</span><span class="p">,</span> <span class="n">HeartRateEstimator</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">fs</span>  <span class="o">=</span> <span class="n">FaceSkinExtractor</span><span class="p">(</span><span class="n">device</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 </span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">est</span> <span class="o">=</span> <span class="n">HeartRateEstimator</span><span class="p">(</span><span class="s2">"POS"</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">window_sec</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>   <span class="c1"># HRV needs a LONG window</span>
@@ -2737,13 +2737,13 @@ On short clips or with head motion the RR series is noisy and HRV values inflate
 (RMSSD/SDNN in the hundreds of ms) — use <code>window_sec=60</code>, a steady front-facing subject,
 and good lighting. The math is numerically cross-checked against NeuroKit2.</p>
 </div>
-<p><strong>Live overlay</strong> — <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HRVPlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.HRVPlotter"><code>HRVPlotter</code></a> shares the estimator with the
+<p><strong>Live overlay</strong> — <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HRVPlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.HRVPlotter"><code>HRVPlotter</code></a> shares the estimator with the
 HR/rPPG panels (one rPPG computation per frame) and renders the HRV grid:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">HRVPlotter</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">HRVPlotter</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">hrv_panel</span> <span class="o">=</span> <span class="n">HRVPlotter</span><span class="p">(</span><span class="n">estimator</span><span class="o">=</span><span class="n">est</span><span class="p">)</span>          <span class="c1"># share the same estimator</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">frame</span> <span class="o">=</span> <span class="n">hrv_panel</span><span class="o">.</span><span class="n">attach_to_frame</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="s2">"top_right"</span><span class="p">)</span>
 </span></code></pre></div>
-<p>In the <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Video&lt;/span&gt;" href="../../api/video/#physiotrack.Video"><code>Video</code></a> pipeline, just pass <code>hrv=True</code> (see the
+<p>In the <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Video&lt;/span&gt;" href="../../api/video/#pysen2sem.Video"><code>Video</code></a> pipeline, just pass <code>hrv=True</code> (see the
 <a href="../video/#vitals-rppg-heart-rate-hrv-respiration">Video guide</a>).</p>
 <hr />
 <h2 id="respiration">Respiration<a class="headerlink" href="#respiration" title="Permanent link">&para;</a></h2>
@@ -2761,33 +2761,33 @@ footage shows:</p>
 <tbody>
 <tr>
 <td>Pulse amplitude (RIAV)</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;respiration_from_pulse&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.respiration_from_pulse"><code>respiration_from_pulse</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;respiration_from_pulse&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.respiration_from_pulse"><code>respiration_from_pulse</code></a></td>
 <td>rPPG BVP modulation</td>
 <td>face/skin ROI</td>
 </tr>
 <tr>
 <td>RR variation (RSA)</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;respiration_from_rri&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.respiration_from_rri"><code>respiration_from_rri</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;respiration_from_rri&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.respiration_from_rri"><code>respiration_from_rri</code></a></td>
 <td>RR-interval series</td>
 <td>face/skin ROI</td>
 </tr>
 <tr>
 <td>Shoulder / torso motion</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;respiration_from_motion&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.respiration_from_motion"><code>respiration_from_motion</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;respiration_from_motion&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.respiration_from_motion"><code>respiration_from_motion</code></a></td>
 <td>pose keypoints (shoulders 5/6)</td>
 <td>pose (no face)</td>
 </tr>
 </tbody>
 </table>
 <p>All three read the dominant in-band frequency via
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;respiration_rate_from_signal&lt;/span&gt;" href="../../api/signals/rppg/#physiotrack.signals.respiration_rate_from_signal"><code>respiration_rate_from_signal</code></a>.</p>
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;respiration_rate_from_signal&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.respiration_rate_from_signal"><code>respiration_rate_from_signal</code></a>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Pulse-derived (shares the rPPG estimator): RIAV amplitude or RSA</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">rr_pulse</span> <span class="o">=</span> <span class="n">est</span><span class="o">.</span><span class="n">respiration_rate</span><span class="p">(</span><span class="s2">"pulse"</span><span class="p">)</span>     <span class="c1"># breaths/min</span>
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">rr_rsa</span>   <span class="o">=</span> <span class="n">est</span><span class="o">.</span><span class="n">respiration_rate</span><span class="p">(</span><span class="s2">"rsa"</span><span class="p">)</span>
 </span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
 </span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># Motion-derived: reuse the per-frame pose records (no face, no extra inference)</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">respiration_from_motion</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="n">records</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">Video</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s2">"in.mp4"</span><span class="p">,</span> <span class="n">pose</span><span class="o">=</span><span class="n">pt</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Person</span><span class="p">())</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>   <span class="c1"># VideoResults of frames</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">respiration_from_motion</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="n">records</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">Video</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s2">"in.mp4"</span><span class="p">,</span> <span class="n">pose</span><span class="o">=</span><span class="n">s2s</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Person</span><span class="p">())</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>   <span class="c1"># VideoResults of frames</span>
 </span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">resp_wave</span><span class="p">,</span> <span class="n">rr_motion</span> <span class="o">=</span> <span class="n">respiration_from_motion</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">original_fps</span><span class="o">=</span><span class="mf">30.0</span><span class="p">)</span>
 </span></code></pre></div>
 <div class="admonition tip">
@@ -2796,18 +2796,18 @@ footage shows:</p>
 far / masked (e.g. a <strong>VR headset</strong>) but the torso is visible → <strong>motion</strong>, which tracks
 the breathing rise-and-fall of the shoulders.</p>
 </div>
-<p><strong>Live overlay</strong> — <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;RespirationPlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.RespirationPlotter"><code>RespirationPlotter</code></a> (labelled
-<code>PULSE</code> or <code>MOTION</code>). In the <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Video&lt;/span&gt;" href="../../api/video/#physiotrack.Video"><code>Video</code></a> pipeline set <code>respiration=True</code> and
+<p><strong>Live overlay</strong> — <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;RespirationPlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.RespirationPlotter"><code>RespirationPlotter</code></a> (labelled
+<code>PULSE</code> or <code>MOTION</code>). In the <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Video&lt;/span&gt;" href="../../api/video/#pysen2sem.Video"><code>Video</code></a> pipeline set <code>respiration=True</code> and
 choose <code>respiration_source="pulse"</code> or <code>"motion"</code> — see the
 <a href="../video/#vitals-rppg-heart-rate-hrv-respiration">Video guide</a>.</p>
 <hr />
 <h2 id="motion-features-joint-angles-rom">Motion features, Joint Angles &amp; ROM<a class="headerlink" href="#motion-features-joint-angles-rom" title="Permanent link">&para;</a></h2>
 <p>From per-frame pose instances (the <code>instances</code> list in
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Video&lt;/span&gt;" href="../../api/video/#physiotrack.Video"><code>Video</code></a> / <code>Result.to_dict()</code> output), the motion tools build keypoint
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Video&lt;/span&gt;" href="../../api/video/#pysen2sem.Video"><code>Video</code></a> / <code>Result.to_dict()</code> output), the motion tools build keypoint
 trajectories, derive velocity/acceleration, and measure anatomical joint angles and clinical
 ROM.</p>
 <h3 id="keypoint-sequences-centroids">Keypoint sequences &amp; centroids<a class="headerlink" href="#keypoint-sequences-centroids" title="Permanent link">&para;</a></h3>
-<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_keypoints_sequence&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.extract_keypoints_sequence"><code>extract_keypoints_sequence</code></a> produces a
+<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_keypoints_sequence&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.extract_keypoints_sequence"><code>extract_keypoints_sequence</code></a> produces a
 <strong>wide</strong> DataFrame (one row per frame/person, columns <code>{k}_x</code>, <code>{k}_y</code>, <code>{k}_confidence</code> for
 2D and <code>3d_{k}_x/_y/_z</code> for 3D). Before extracting, you can synthesize reference keypoints:</p>
 <table>
@@ -2820,23 +2820,23 @@ ROM.</p>
 </thead>
 <tbody>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;add_head_centroid&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.add_head_centroid"><code>add_head_centroid</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;add_head_centroid&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.add_head_centroid"><code>add_head_centroid</code></a></td>
 <td><code>133</code></td>
 <td>mean of face keypoints</td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;add_body_centroid&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.add_body_centroid"><code>add_body_centroid</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;add_body_centroid&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.add_body_centroid"><code>add_body_centroid</code></a></td>
 <td><code>134</code></td>
 <td>mean of the 17 COCO body joints</td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;add_pelvic_centroid&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.add_pelvic_centroid"><code>add_pelvic_centroid</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;add_pelvic_centroid&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.add_pelvic_centroid"><code>add_pelvic_centroid</code></a></td>
 <td><code>135</code></td>
 <td>midpoint of the hips (ids 11 &amp; 12) — default motion reference</td>
 </tr>
 </tbody>
 </table>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">add_pelvic_centroid</span><span class="p">,</span> <span class="n">extract_keypoints_sequence</span><span class="p">,</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">get_relative_coordinates</span><span class="p">,</span> <span class="n">compute_all_motion_features</span><span class="p">,</span>
 </span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">resample_dataframe_by_interpolation</span><span class="p">,</span>
@@ -2853,23 +2853,23 @@ ROM.</p>
 <div class="admonition note">
 <p class="admonition-title">Single-keypoint extraction</p>
 <p>For one keypoint's trajectory use
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_keypoint_sequence_2d&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.extract_keypoint_sequence_2d"><code>extract_keypoint_sequence_2d</code></a> /
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_keypoint_sequence_3d&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.extract_keypoint_sequence_3d"><code>extract_keypoint_sequence_3d</code></a>
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_keypoint_sequence_2d&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.extract_keypoint_sequence_2d"><code>extract_keypoint_sequence_2d</code></a> /
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;extract_keypoint_sequence_3d&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.extract_keypoint_sequence_3d"><code>extract_keypoint_sequence_3d</code></a>
 (tidy long-form). Slice one keypoint's feature columns out of a motion DataFrame with
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;get_keypoint_features&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.get_keypoint_features"><code>get_keypoint_features</code></a> and pick the columns
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;get_keypoint_features&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.get_keypoint_features"><code>get_keypoint_features</code></a> and pick the columns
 for a feature type (<code>coordinates</code> / <code>velocity</code> / <code>acceleration</code> / <code>angles</code>) with
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;select_feature_data&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.select_feature_data"><code>select_feature_data</code></a>. See <code>examples/motion.py</code>.</p>
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;select_feature_data&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.select_feature_data"><code>select_feature_data</code></a>. See <code>examples/motion.py</code>.</p>
 </div>
 <h3 id="joint-angles-per-frame">Joint angles (per frame)<a class="headerlink" href="#joint-angles-per-frame" title="Permanent link">&para;</a></h3>
-<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;joint_angles&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.joint_angles"><code>joint_angles</code></a> measures the interior angle at each of the
+<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;joint_angles&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.joint_angles"><code>joint_angles</code></a> measures the interior angle at each of the
 eight major joints (left/right shoulder, elbow, hip, knee) directly on one frame's keypoints —
-no plotter needed. <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_rom_angles&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.compute_rom_angles"><code>compute_rom_angles</code></a> measures
+no plotter needed. <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_rom_angles&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.compute_rom_angles"><code>compute_rom_angles</code></a> measures
 clinical range-of-motion movements (hip flexion / extension / abduction / adduction) against a
 body reference axis.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">physiotrack</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pt</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">joint_angles</span><span class="p">,</span> <span class="n">compute_rom_angles</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pysen2sem</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">s2s</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">joint_angles</span><span class="p">,</span> <span class="n">compute_rom_angles</span>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Person</span><span class="p">()</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">result</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Person</span><span class="p">()</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
 </span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">kps</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>            <span class="c1"># an Instance; a Keypoints collection or a dict list also works</span>
 </span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
 </span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="n">joint_angles</span><span class="p">(</span><span class="n">kps</span><span class="p">)</span>                                       <span class="c1"># {'leftElbow': 152.3, 'leftKnee': 174.1, ...}  degrees</span>
@@ -2893,41 +2893,41 @@ units</strong> — a real quirk of the API, so be explicit about which you consu
 </thead>
 <tbody>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;joint_angles&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.joint_angles"><code>joint_angles</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;joint_angles&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.joint_angles"><code>joint_angles</code></a></td>
 <td>one frame</td>
 <td><strong>degrees</strong></td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_rom_angles&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.compute_rom_angles"><code>compute_rom_angles</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_rom_angles&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.compute_rom_angles"><code>compute_rom_angles</code></a></td>
 <td>one frame</td>
 <td><strong>degrees</strong></td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_all_joint_angles&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.compute_all_joint_angles"><code>compute_all_joint_angles</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_all_joint_angles&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.compute_all_joint_angles"><code>compute_all_joint_angles</code></a></td>
 <td>whole DataFrame (<code>ang_2d_*</code> / <code>ang_3d_*</code> columns)</td>
 <td><strong>radians</strong></td>
 </tr>
 </tbody>
 </table>
 <p>So <code>compute_all_joint_angles</code> (and the <code>ang_*</code> columns produced inside
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_all_motion_features&lt;/span&gt;" href="../../api/signals/motion/#physiotrack.signals.compute_all_motion_features"><code>compute_all_motion_features</code></a>) are in
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_all_motion_features&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.compute_all_motion_features"><code>compute_all_motion_features</code></a>) are in
 radians — apply <code>numpy.degrees(...)</code> if you want to compare them with the per-frame
 <code>joint_angles</code> output.</p>
 </div>
 <h3 id="live-joint-angle-rom-overlay">Live joint-angle &amp; ROM overlay<a class="headerlink" href="#live-joint-angle-rom-overlay" title="Permanent link">&para;</a></h3>
-<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;JointAnglePlotter&lt;/span&gt;" href="../../api/signals/plotting/#physiotrack.signals.JointAnglePlotter"><code>JointAnglePlotter</code></a> renders the interior angles and
+<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;JointAnglePlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.JointAnglePlotter"><code>JointAnglePlotter</code></a> renders the interior angles and
 (optionally) ROM as compact 2-column (left | right) grid panels — each cell shows a label,
 the live value in degrees, a 0–180° gauge and a sparkline. The definitions are shared with
-<code>physiotrack.signals.motion.features</code>, so the panel and any skeleton arcs agree.</p>
+<code>pysen2sem.signals.motion.features</code>, so the panel and any skeleton arcs agree.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="end-to-end-via-video" name="__tabbed_2" type="radio" /><input id="standalone-frame-by-frame" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="end-to-end-via-video">End-to-end via Video</label><label for="standalone-frame-by-frame">Standalone, frame by frame</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">physiotrack</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pt</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pysen2sem</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">s2s</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">pt</span><span class="o">.</span><span class="n">Video</span><span class="p">(</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">s2s</span><span class="o">.</span><span class="n">Video</span><span class="p">(</span>
 </span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">source</span><span class="o">=</span><span class="s2">"in.mp4"</span><span class="p">,</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">detector</span><span class="o">=</span><span class="n">pt</span><span class="o">.</span><span class="n">Detection</span><span class="o">.</span><span class="n">Person</span><span class="p">(),</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="n">pose</span><span class="o">=</span><span class="n">pt</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Person</span><span class="p">(),</span>          <span class="c1"># whole-body pose feeds the angle panel</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">detector</span><span class="o">=</span><span class="n">s2s</span><span class="o">.</span><span class="n">Detection</span><span class="o">.</span><span class="n">Person</span><span class="p">(),</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="n">pose</span><span class="o">=</span><span class="n">s2s</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Person</span><span class="p">(),</span>          <span class="c1"># whole-body pose feeds the angle panel</span>
 </span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="n">plot_angles</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>               <span class="c1"># interior joint-angle grid (left side)</span>
 </span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    <span class="n">rom</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>                       <span class="c1"># add clinical ROM grid + skeleton canvas</span>
 </span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    <span class="c1"># angle_joints=["leftElbow", "rightElbow", "leftKnee", "rightKnee"],  # optional subset</span>
@@ -2937,10 +2937,10 @@ the live value in degrees, a 0–180° gauge and a sparkline. The definitions ar
 </div>
 <div class="tabbed-block">
 <div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">physiotrack</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pt</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointAnglePlotter</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pysen2sem</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">s2s</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointAnglePlotter</span>
 </span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="n">pose</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Person</span><span class="p">()</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="n">pose</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Person</span><span class="p">()</span>
 </span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="n">plotter</span> <span class="o">=</span> <span class="n">JointAnglePlotter</span><span class="p">(</span><span class="n">rom</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mf">30.0</span><span class="p">)</span>   <span class="c1"># 8 joints + clinical ROM</span>
 </span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
 </span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="n">cap</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">VideoCapture</span><span class="p">(</span><span class="s2">"in.mp4"</span><span class="p">)</span>
@@ -2964,7 +2964,7 @@ the live value in degrees, a 0–180° gauge and a sparkline. The definitions ar
 <hr />
 <h2 id="face-signals">Face signals<a class="headerlink" href="#face-signals" title="Permanent link">&para;</a></h2>
 <p>Facial geometry measured from face landmarks, and the per-face signals built on it.
-The landmarks come from <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceLandmarks&lt;/span&gt;" href="../../api/face/#physiotrack.FaceLandmarks"><code>FaceLandmarks</code></a> (the 478-point
+The landmarks come from <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceLandmarks&lt;/span&gt;" href="../../api/face/#pysen2sem.FaceLandmarks"><code>FaceLandmarks</code></a> (the 478-point
 <code>"FACEMESH"</code>) or from a COCO-WholeBody pose model, whose ids 23–90 are a 68-point face.
 The two layouts number their points differently, so the layout is read from the
 keypoints; plain dicts must name it (<code>layout="FACEMESH"</code> or <code>"WHOLEBODY"</code>).</p>
@@ -2978,32 +2978,32 @@ keypoints; plain dicts must name it (<code>layout="FACEMESH"</code> or <code>"WH
 </thead>
 <tbody>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;eye_aspect_ratio&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.eye_aspect_ratio"><code>eye_aspect_ratio</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;eye_aspect_ratio&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.eye_aspect_ratio"><code>eye_aspect_ratio</code></a></td>
 <td>lid opening over eye width per eye (Soukupová &amp; Čech 2016); ≈ 0.25–0.35 open, → 0 closed</td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;mouth_aspect_ratio&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.mouth_aspect_ratio"><code>mouth_aspect_ratio</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;mouth_aspect_ratio&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.mouth_aspect_ratio"><code>mouth_aspect_ratio</code></a></td>
 <td>inner-lip gap at the midline over mouth-corner width, built like the EAR; 0 with the lips closed</td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;iris_position&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.iris_position"><code>iris_position</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;iris_position&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.iris_position"><code>iris_position</code></a></td>
 <td>iris centre within each eye, in eye widths (FACEMESH only)</td>
 </tr>
 </tbody>
 </table>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">physiotrack</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pt</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pysen2sem</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">s2s</span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">faces</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">FaceLandmarks</span><span class="p">()(</span><span class="n">frame</span><span class="p">,</span> <span class="n">pt</span><span class="o">.</span><span class="n">Face</span><span class="p">()(</span><span class="n">frame</span><span class="p">))</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="n">pt</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">eye_aspect_ratio</span><span class="p">(</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>      <span class="c1"># {'left': 0.29, 'right': 0.31, 'mean': 0.30}</span>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="n">pt</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">mouth_aspect_ratio</span><span class="p">(</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>    <span class="c1"># 0.08</span>
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="n">pt</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">iris_position</span><span class="p">(</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>         <span class="c1"># {'x': 0.52, 'y': -0.03, ...}</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">faces</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">FaceLandmarks</span><span class="p">()(</span><span class="n">frame</span><span class="p">,</span> <span class="n">s2s</span><span class="o">.</span><span class="n">Face</span><span class="p">()(</span><span class="n">frame</span><span class="p">))</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">eye_aspect_ratio</span><span class="p">(</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>      <span class="c1"># {'left': 0.29, 'right': 0.31, 'mean': 0.30}</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">mouth_aspect_ratio</span><span class="p">(</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>    <span class="c1"># 0.08</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">iris_position</span><span class="p">(</span><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>         <span class="c1"># {'x': 0.52, 'y': -0.03, ...}</span>
 </span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>
 </span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="c1"># The same eye measure from a WholeBody pose, no face model needed:</span>
-</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="n">person</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Custom</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">pt</span><span class="o">.</span><span class="n">Models</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">ViTPose</span><span class="o">.</span><span class="n">WholeBody</span><span class="o">.</span><span class="n">b_wholebody</span><span class="p">)(</span><span class="n">frame</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="n">pt</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">eye_aspect_ratio</span><span class="p">(</span><span class="n">person</span><span class="p">)</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="n">person</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Custom</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">s2s</span><span class="o">.</span><span class="n">Models</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">ViTPose</span><span class="o">.</span><span class="n">WholeBody</span><span class="o">.</span><span class="n">b_wholebody</span><span class="p">)(</span><span class="n">frame</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">eye_aspect_ratio</span><span class="p">(</span><span class="n">person</span><span class="p">)</span>
 </span></code></pre></div>
 <h3 id="over-a-video">Over a video<a class="headerlink" href="#over-a-video" title="Permanent link">&para;</a></h3>
-<p>These read the faces of a <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Video&lt;/span&gt;" href="../../api/video/#physiotrack.Video"><code>Video</code></a> run — <code>FrameResult.faces</code> — and
+<p>These read the faces of a <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Video&lt;/span&gt;" href="../../api/video/#pysen2sem.Video"><code>Video</code></a> run — <code>FrameResult.faces</code> — and
 follow a face by its <code>id</code>, the track id of the subject it belongs to (see
 <a href="../face/#faces-in-a-video">Faces in a video</a>). Every processed frame counts: a frame in
 which the face is absent, or has no face mesh, is a gap that interrupts a blink, a
@@ -3018,34 +3018,34 @@ gaps. Times are the frame timestamps; a record without one is rejected.</p>
 </thead>
 <tbody>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;face_feature_sequence&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.face_feature_sequence"><code>face_feature_sequence</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;face_feature_sequence&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.face_feature_sequence"><code>face_feature_sequence</code></a></td>
 <td>DataFrame, one row per face per frame: box, head pose, EAR, MAR, iris, expression, gaze, quality, skin fraction</td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;detect_blinks&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.detect_blinks"><code>detect_blinks</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;detect_blinks&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.detect_blinks"><code>detect_blinks</code></a></td>
 <td>DataFrame of blinks: <code>start</code>, <code>end</code>, <code>duration</code>, <code>min_ear</code></td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;blink_rate&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.blink_rate"><code>blink_rate</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;blink_rate&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.blink_rate"><code>blink_rate</code></a></td>
 <td>blinks per minute over the time the face was present</td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;mouth_movement&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.mouth_movement"><code>mouth_movement</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;mouth_movement&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.mouth_movement"><code>mouth_movement</code></a></td>
 <td>DataFrame: <code>time</code>, <code>mar</code>, <code>mar_movement</code>, <code>mar_velocity</code></td>
 </tr>
 <tr>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;face_window_summary&lt;/span&gt;" href="../../api/signals/face/#physiotrack.signals.face_window_summary"><code>face_window_summary</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;face_window_summary&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.face_window_summary"><code>face_window_summary</code></a></td>
 <td>DataFrame, per face per frame: mean / std / min / max of each measure over the last <code>window</code> seconds, blinks in the window, dominant expression</td>
 </tr>
 </tbody>
 </table>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">results</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">Video</span><span class="p">(</span><span class="s2">"clip.mp4"</span><span class="p">,</span> <span class="n">detector</span><span class="o">=</span><span class="n">pt</span><span class="o">.</span><span class="n">Face</span><span class="p">(),</span> <span class="n">tracker</span><span class="o">=</span><span class="n">pt</span><span class="o">.</span><span class="n">Tracker</span><span class="p">(),</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>                   <span class="n">face_stages</span><span class="o">=</span><span class="p">[</span><span class="n">pt</span><span class="o">.</span><span class="n">FaceLandmarks</span><span class="p">(),</span> <span class="n">pt</span><span class="o">.</span><span class="n">FaceExpression</span><span class="p">()])</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">results</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">Video</span><span class="p">(</span><span class="s2">"clip.mp4"</span><span class="p">,</span> <span class="n">detector</span><span class="o">=</span><span class="n">s2s</span><span class="o">.</span><span class="n">Face</span><span class="p">(),</span> <span class="n">tracker</span><span class="o">=</span><span class="n">s2s</span><span class="o">.</span><span class="n">Tracker</span><span class="p">(),</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>                   <span class="n">face_stages</span><span class="o">=</span><span class="p">[</span><span class="n">s2s</span><span class="o">.</span><span class="n">FaceLandmarks</span><span class="p">(),</span> <span class="n">s2s</span><span class="o">.</span><span class="n">FaceExpression</span><span class="p">()])</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 </span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">blinks</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">detect_blinks</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="n">rate</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">blink_rate</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="n">motion</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">mouth_movement</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="n">windows</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">face_window_summary</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="n">blinks</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">detect_blinks</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="n">rate</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">blink_rate</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="n">motion</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">mouth_movement</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="n">windows</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">face_window_summary</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
 </span></code></pre></div>
 <ul>
 <li><strong>Blinks.</strong> At least <code>min_closed_frames</code> (3) consecutive frames with mean EAR below
@@ -3074,22 +3074,22 @@ implementation (<code>tests/test_motion.py</code>).</p>
 <hr />
 <h2 id="filters-normalization">Filters &amp; Normalization<a class="headerlink" href="#filters-normalization" title="Permanent link">&para;</a></h2>
 <p>DSP helpers for pre- and post-processing extracted signals. The band-pass used throughout the
-rPPG pipeline is <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bandpass_filter&lt;/span&gt;" href="../../api/signals/filters/#physiotrack.signals.bandpass_filter"><code>bandpass_filter</code></a>: a Butterworth IIR
+rPPG pipeline is <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bandpass_filter&lt;/span&gt;" href="../../api/signals/filters/#pysen2sem.signals.bandpass_filter"><code>bandpass_filter</code></a>: a Butterworth IIR
 design taking the two cutoffs in Hz, applied <strong>zero-phase</strong> (<code>sosfiltfilt</code>) so that pulse-peak
 timing — and therefore every R-R interval and HRV index derived from it — is preserved. It
 raises rather than returning a phase-distorted result if the segment is too short to filter
 zero-phase.</p>
-<p>Also available: <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;highpass_filter&lt;/span&gt;" href="../../api/signals/filters/#physiotrack.signals.highpass_filter"><code>highpass_filter</code></a> /
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;lowpass_filter&lt;/span&gt;" href="../../api/signals/filters/#physiotrack.signals.lowpass_filter"><code>lowpass_filter</code></a> for one-sided bands, and
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;notch_filter&lt;/span&gt;" href="../../api/signals/filters/#physiotrack.signals.notch_filter"><code>notch_filter</code></a> to remove mains hum.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">bandpass_filter</span><span class="p">,</span> <span class="n">z_score_normalize</span>
+<p>Also available: <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;highpass_filter&lt;/span&gt;" href="../../api/signals/filters/#pysen2sem.signals.highpass_filter"><code>highpass_filter</code></a> /
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;lowpass_filter&lt;/span&gt;" href="../../api/signals/filters/#pysen2sem.signals.lowpass_filter"><code>lowpass_filter</code></a> for one-sided bands, and
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;notch_filter&lt;/span&gt;" href="../../api/signals/filters/#pysen2sem.signals.notch_filter"><code>notch_filter</code></a> to remove mains hum.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">bandpass_filter</span><span class="p">,</span> <span class="n">z_score_normalize</span>
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">clean</span> <span class="o">=</span> <span class="n">bandpass_filter</span><span class="p">(</span><span class="n">bvp</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="n">fs</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>      <span class="c1"># keep the 45–240 bpm heart-rate band</span>
 </span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">z</span> <span class="o">=</span> <span class="n">z_score_normalize</span><span class="p">(</span><span class="n">motion_df</span><span class="p">[</span><span class="s2">"9_x"</span><span class="p">])</span>             <span class="c1"># standardize a motion series (mean 0, std 1)</span>
 </span></code></pre></div>
-<p>The normalizers (<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;min_max_normalize&lt;/span&gt;" href="../../api/signals/normalize/#physiotrack.signals.min_max_normalize"><code>min_max_normalize</code></a>,
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;z_score_normalize&lt;/span&gt;" href="../../api/signals/normalize/#physiotrack.signals.z_score_normalize"><code>z_score_normalize</code></a>,
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;robust_scale_normalize&lt;/span&gt;" href="../../api/signals/normalize/#physiotrack.signals.robust_scale_normalize"><code>robust_scale_normalize</code></a>,
+<p>The normalizers (<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;min_max_normalize&lt;/span&gt;" href="../../api/signals/normalize/#pysen2sem.signals.min_max_normalize"><code>min_max_normalize</code></a>,
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;z_score_normalize&lt;/span&gt;" href="../../api/signals/normalize/#pysen2sem.signals.z_score_normalize"><code>z_score_normalize</code></a>,
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;robust_scale_normalize&lt;/span&gt;" href="../../api/signals/normalize/#pysen2sem.signals.robust_scale_normalize"><code>robust_scale_normalize</code></a>,
 <code>max_abs_normalize</code>, and more) operate on a pandas <code>Series</code> and each handle constant / zero-
 variance input gracefully. See the <a href="../../api/signals/filters/">Filters</a> and
 <a href="../../api/signals/normalize/">Normalization</a> API pages for the full list and parameters.</p>
@@ -3097,7 +3097,7 @@ variance input gracefully. See the <a href="../../api/signals/filters/">Filters<
 <h2 id="signal-metrics">Signal metrics<a class="headerlink" href="#signal-metrics" title="Permanent link">&para;</a></h2>
 <p>Compare two 1-D signals (e.g. a video-estimated wrist trajectory against a reference). All
 metrics first trim the inputs to a common length via
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;align_signals&lt;/span&gt;" href="../../api/signals/evaluate/#physiotrack.signals.align_signals"><code>align_signals</code></a>.</p>
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;align_signals&lt;/span&gt;" href="../../api/signals/evaluate/#pysen2sem.signals.align_signals"><code>align_signals</code></a>.</p>
 <table>
 <thead>
 <tr>
@@ -3109,42 +3109,42 @@ metrics first trim the inputs to a common length via
 <tbody>
 <tr>
 <td>Phase Locking Value</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_plv&lt;/span&gt;" href="../../api/signals/evaluate/#physiotrack.signals.compute_plv"><code>compute_plv</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_plv&lt;/span&gt;" href="../../api/signals/evaluate/#pysen2sem.signals.compute_plv"><code>compute_plv</code></a></td>
 <td><code>[0, 1]</code>, 1 = phase-locked</td>
 </tr>
 <tr>
 <td>Phase synchrony</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;phase_synchrony&lt;/span&gt;" href="../../api/signals/evaluate/#physiotrack.signals.phase_synchrony"><code>phase_synchrony</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;phase_synchrony&lt;/span&gt;" href="../../api/signals/evaluate/#pysen2sem.signals.phase_synchrony"><code>phase_synchrony</code></a></td>
 <td><code>[0, 1]</code>, mean abs. phase agreement</td>
 </tr>
 <tr>
 <td>Pearson correlation</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;calculate_pearson_correlation&lt;/span&gt;" href="../../api/signals/evaluate/#physiotrack.signals.calculate_pearson_correlation"><code>calculate_pearson_correlation</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;calculate_pearson_correlation&lt;/span&gt;" href="../../api/signals/evaluate/#pysen2sem.signals.calculate_pearson_correlation"><code>calculate_pearson_correlation</code></a></td>
 <td><code>[-1, 1]</code> (NaN for constant input)</td>
 </tr>
 <tr>
 <td>Normalized cross-corr.</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;normalized_cross_correlation&lt;/span&gt;" href="../../api/signals/evaluate/#physiotrack.signals.normalized_cross_correlation"><code>normalized_cross_correlation</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;normalized_cross_correlation&lt;/span&gt;" href="../../api/signals/evaluate/#pysen2sem.signals.normalized_cross_correlation"><code>normalized_cross_correlation</code></a></td>
 <td><code>[-1, 1]</code> at zero lag</td>
 </tr>
 <tr>
 <td>RMSE</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_rmse&lt;/span&gt;" href="../../api/signals/evaluate/#physiotrack.signals.compute_rmse"><code>compute_rmse</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;compute_rmse&lt;/span&gt;" href="../../api/signals/evaluate/#pysen2sem.signals.compute_rmse"><code>compute_rmse</code></a></td>
 <td><code>&gt;= 0</code>, same units as inputs</td>
 </tr>
 <tr>
 <td>DTW distance</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;calculate_dtw_distance&lt;/span&gt;" href="../../api/signals/evaluate/#physiotrack.signals.calculate_dtw_distance"><code>calculate_dtw_distance</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;calculate_dtw_distance&lt;/span&gt;" href="../../api/signals/evaluate/#pysen2sem.signals.calculate_dtw_distance"><code>calculate_dtw_distance</code></a></td>
 <td><code>&gt;= 0</code>, robust to time shifts</td>
 </tr>
 <tr>
 <td>Event synchronization</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;event_synchronization&lt;/span&gt;" href="../../api/signals/evaluate/#physiotrack.signals.event_synchronization"><code>event_synchronization</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;event_synchronization&lt;/span&gt;" href="../../api/signals/evaluate/#pysen2sem.signals.event_synchronization"><code>event_synchronization</code></a></td>
 <td><code>[0, 1]</code>, matched-peak fraction</td>
 </tr>
 </tbody>
 </table>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack.signals</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    <span class="n">calculate_pearson_correlation</span><span class="p">,</span> <span class="n">calculate_dtw_distance</span><span class="p">,</span>
 </span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    <span class="n">compute_rmse</span><span class="p">,</span> <span class="n">compute_plv</span><span class="p">,</span>
 </span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">)</span>
@@ -3249,7 +3249,7 @@ metrics first trim the inputs to a common length via
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Physiotrack
+      Copyright &copy; 2025–2026 Tharindu Ekanayake and the PySen2Sem contributors · Multimodal Sensing Lab, University of Oulu
     </div>
   
   
@@ -3265,7 +3265,7 @@ metrics first trim the inputs to a common length via
       
       
     
-    <a href="https://github.com/tharindu326/physiotrack" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+    <a href="https://github.com/Multimodal-Sensing-Lab/pysen2sem" target="_blank" rel="noopener" title="github.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
     </a>
   
@@ -3276,7 +3276,7 @@ metrics first trim the inputs to a common length via
       
       
     
-    <a href="https://pypi.org/project/physiotrack/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
+    <a href="https://pypi.org/project/pysen2sem/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
     </a>
   
@@ -3298,7 +3298,7 @@ metrics first trim the inputs to a common length via
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

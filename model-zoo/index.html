@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Physiotrack — a Python toolkit for contactless human understanding from RGB video: detection, 2D/3D pose, segmentation, depth, face analysis, multi-object tracking, and physiological/motion signals (rPPG, joint angles, ROM).">
+        <meta name="description" content="PySen2Sem (formerly Physiotrack): an open-source Python framework that turns sensor data about people into interpretable information for intelligent systems. Released for RGB video: detection, 2D/3D pose, segmentation, depth, face analysis, multi-object tracking, and physiological/motion signals (rPPG, joint angles, ROM).">
       
       
-        <meta name="author" content="Tharindu Ekanayake">
+        <meta name="author" content="Multimodal Sensing Lab, University of Oulu">
       
       
-        <link rel="canonical" href="https://tharindu326.github.io/physiotrack/model-zoo/">
+        <link rel="canonical" href="https://multimodal-sensing-lab.github.io/pysen2sem/model-zoo/">
       
       
         <link rel="prev" href="../guides/signals/">
@@ -25,11 +25,11 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
-        <title>Model Zoo - Physiotrack</title>
+        <title>Model Zoo - PySen2Sem (formerly Physiotrack)</title>
       
     
     
@@ -100,7 +100,7 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href=".." title="Physiotrack" class="md-header__button md-logo" aria-label="Physiotrack" data-md-component="logo">
+    <a href=".." title="PySen2Sem (formerly Physiotrack)" class="md-header__button md-logo" aria-label="PySen2Sem (formerly Physiotrack)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 1c0 2.7 1.56 5.16 4 6.32V22h2v-7h2v7h2V7.31C17.44 6.16 19 3.7 19 1h-2a5 5 0 0 1-5 5 5 5 0 0 1-5-5m5 0c-1.11 0-2 .89-2 2s.89 2 2 2 2-.89 2-2-.89-2-2-2"/></svg>
@@ -114,7 +114,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            Physiotrack
+            PySen2Sem (formerly Physiotrack)
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -217,13 +217,13 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/tharindu326/physiotrack" title="Go to repository" class="md-source" data-md-component="source">
+        <a href="https://github.com/Multimodal-Sensing-Lab/pysen2sem" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    tharindu326/physiotrack
+    Multimodal-Sensing-Lab/pysen2sem
   </div>
 </a>
       </div>
@@ -370,23 +370,23 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href=".." title="Physiotrack" class="md-nav__button md-logo" aria-label="Physiotrack" data-md-component="logo">
+    <a href=".." title="PySen2Sem (formerly Physiotrack)" class="md-nav__button md-logo" aria-label="PySen2Sem (formerly Physiotrack)" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 1c0 2.7 1.56 5.16 4 6.32V22h2v-7h2v7h2V7.31C17.44 6.16 19 3.7 19 1h-2a5 5 0 0 1-5 5 5 5 0 0 1-5-5m5 0c-1.11 0-2 .89-2 2s.89 2 2 2 2-.89 2-2-.89-2-2-2"/></svg>
 
     </a>
-    Physiotrack
+    PySen2Sem (formerly Physiotrack)
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/tharindu326/physiotrack" title="Go to repository" class="md-source" data-md-component="source">
+      <a href="https://github.com/Multimodal-Sensing-Lab/pysen2sem" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
-    tharindu326/physiotrack
+    Multimodal-Sensing-Lab/pysen2sem
   </div>
 </a>
     </div>
@@ -2272,8 +2272,8 @@
 
 
 <h1 id="model-zoo">Model Zoo<a class="headerlink" href="#model-zoo" title="Permanent link">&para;</a></h1>
-<p>Physiotrack ships a single, discoverable registry of every pretrained checkpoint
-it can download and run — <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Models&lt;/span&gt;" href="../api/models/#physiotrack.Models"><code>Models</code></a>. This page lists every
+<p>PySen2Sem ships a single, discoverable registry of every pretrained checkpoint
+it can download and run — <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Models&lt;/span&gt;" href="../api/models/#pysen2sem.Models"><code>Models</code></a>. This page lists every
 registered model, grouped by task, with the exact access path, weight filename,
 and where the weights come from.</p>
 <h2 id="the-registry-addressing-scheme">The registry addressing scheme<a class="headerlink" href="#the-registry-addressing-scheme" title="Permanent link">&para;</a></h2>
@@ -2293,7 +2293,7 @@ and where the weights come from.</p>
 </ul>
 <div class="admonition info">
 <p class="admonition-title"><code>.value</code> is the weight filename</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack</span><span class="w"> </span><span class="kn">import</span> <span class="n">Models</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem</span><span class="w"> </span><span class="kn">import</span> <span class="n">Models</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">m</span> <span class="o">=</span> <span class="n">Models</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">ViTPose</span><span class="o">.</span><span class="n">WholeBody</span><span class="o">.</span><span class="n">s_wholebody</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>    <span class="c1"># 's_wholebody'</span>
@@ -2312,9 +2312,9 @@ and where the weights come from.</p>
 
   &lt;span class=&quot;doc doc-labels&quot;&gt;
       &lt;small class=&quot;doc doc-label doc-label-staticmethod&quot;&gt;&lt;code&gt;staticmethod&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../api/models/#physiotrack.Models.resolve"><code>Models.resolve</code></a> to get its local path, fetching it
+  &lt;/span&gt;" href="../api/models/#pysen2sem.Models.resolve"><code>Models.resolve</code></a> to get its local path, fetching it
 only if it is not already cached (the high-level predictors do this for you):</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">physiotrack</span><span class="w"> </span><span class="kn">import</span> <span class="n">Models</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem</span><span class="w"> </span><span class="kn">import</span> <span class="n">Models</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">path</span> <span class="o">=</span> <span class="n">Models</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">Models</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Sapiens</span><span class="o">.</span><span class="n">WholeBody</span><span class="o">.</span><span class="n">B03_TS_COCOHB</span><span class="p">)</span>
 </span></code></pre></div>
@@ -2325,7 +2325,7 @@ predictor and backend loader agrees on one location. Use
 
   &lt;span class=&quot;doc doc-labels&quot;&gt;
       &lt;small class=&quot;doc doc-label doc-label-staticmethod&quot;&gt;&lt;code&gt;staticmethod&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../api/models/#physiotrack.Models.download_model"><code>download_model</code></a> directly only to force a fetch
+  &lt;/span&gt;" href="../api/models/#pysen2sem.Models.download_model"><code>download_model</code></a> directly only to force a fetch
 into a specific directory.</p>
 <h3 id="where-weights-are-cached">Where weights are cached<a class="headerlink" href="#where-weights-are-cached" title="Permanent link">&para;</a></h3>
 <p>Checkpoints are cached <strong>outside</strong> the installed package. Writing multi-gigabyte files
@@ -2340,38 +2340,38 @@ caching, and stops two environments sharing one download.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>$PHYSIOTRACK_HOME</code> set</td>
-<td><code>$PHYSIOTRACK_HOME/weights</code></td>
+<td><code>$PYSEN2SEM_HOME</code> set</td>
+<td><code>$PYSEN2SEM_HOME/weights</code></td>
 </tr>
 <tr>
 <td><code>$XDG_CACHE_HOME</code> set</td>
-<td><code>$XDG_CACHE_HOME/physiotrack/weights</code></td>
+<td><code>$XDG_CACHE_HOME/pysen2sem/weights</code></td>
 </tr>
 <tr>
 <td>Linux (default)</td>
-<td><code>~/.cache/physiotrack/weights</code></td>
+<td><code>~/.cache/pysen2sem/weights</code></td>
 </tr>
 <tr>
 <td>macOS</td>
-<td><code>~/Library/Caches/physiotrack/weights</code></td>
+<td><code>~/Library/Caches/pysen2sem/weights</code></td>
 </tr>
 <tr>
 <td>Windows</td>
-<td><code>%LOCALAPPDATA%\physiotrack\weights</code></td>
+<td><code>%LOCALAPPDATA%\pysen2sem\weights</code></td>
 </tr>
 </tbody>
 </table>
-<p>Set <code>PHYSIOTRACK_HOME</code> to share one cache between environments, images, or CI jobs:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PHYSIOTRACK_HOME</span><span class="o">=</span>/shared/physiotrack
+<p>Set <code>PYSEN2SEM_HOME</code> to share one cache between environments, images, or CI jobs:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PYSEN2SEM_HOME</span><span class="o">=</span>/shared/pysen2sem
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Upgrading from before 1.1</p>
 <p>Older releases downloaded into the package's <code>modules/model_data</code> directory.
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;migrate_weight_cache&lt;/span&gt;" href="../api/utils/#physiotrack.migrate_weight_cache"><code>migrate_weight_cache</code></a> moves existing
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;migrate_weight_cache&lt;/span&gt;" href="../api/utils/#pysen2sem.migrate_weight_cache"><code>migrate_weight_cache</code></a> moves existing
 checkpoints into the cache so they are not fetched again:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">physiotrack</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">physiotrack</span><span class="o">.</span><span class="n">migrate_weight_cache</span><span class="p">(</span><span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># preview</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">physiotrack</span><span class="o">.</span><span class="n">migrate_weight_cache</span><span class="p">()</span>               <span class="c1"># move them</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pysen2sem</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">pysen2sem</span><span class="o">.</span><span class="n">migrate_weight_cache</span><span class="p">(</span><span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># preview</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">pysen2sem</span><span class="o">.</span><span class="n">migrate_weight_cache</span><span class="p">()</span>               <span class="c1"># move them</span>
 </span></code></pre></div>
 </div>
 <p>Where a checkpoint comes from depends on the backend:</p>
@@ -2390,7 +2390,7 @@ checkpoints into the cache so they are not fetched again:</p>
 <td><code>download_model</code> returns <code>None</code> — ultralytics fetches stock weights itself</td>
 </tr>
 <tr>
-<td><strong><code>tharindu326/physiotrack</code></strong> (Hugging Face)</td>
+<td><strong><code>Multimodal-Sensing-Lab/pysen2sem</code></strong> (Hugging Face)</td>
 <td>Detection FACE / VRFACE / VR / VRSTUDENT, RT-DETR VRSTUDENT, Segmentation VRHEAD, DDH, Face Orientation, Canonicalizer (3DPCNet), DepthAnythingV2, ZipDepth, SegFace</td>
 <td>Project-hosted checkpoints</td>
 </tr>
@@ -2413,20 +2413,20 @@ algorithmic (weight-free) canonicalization path and is never downloaded.</p>
 </div>
 <h2 id="how-to-use-a-model">How to use a model<a class="headerlink" href="#how-to-use-a-model" title="Permanent link">&para;</a></h2>
 <p>Hand a registry member to a predictor. The two most common patterns:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">physiotrack</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pt</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pysen2sem</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">s2s</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Detection — a specific person-detector variant</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">det</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">Detection</span><span class="o">.</span><span class="n">Custom</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">Models</span><span class="o">.</span><span class="n">Detection</span><span class="o">.</span><span class="n">YOLO</span><span class="o">.</span><span class="n">PERSON</span><span class="o">.</span><span class="n">l_person</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">det</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">Detection</span><span class="o">.</span><span class="n">Custom</span><span class="p">(</span><span class="n">s2s</span><span class="o">.</span><span class="n">Models</span><span class="o">.</span><span class="n">Detection</span><span class="o">.</span><span class="n">YOLO</span><span class="o">.</span><span class="n">PERSON</span><span class="o">.</span><span class="n">l_person</span><span class="p">)</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">result</span> <span class="o">=</span> <span class="n">det</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># Pose — the huge whole-body ViTPose checkpoint</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">pose</span> <span class="o">=</span> <span class="n">pt</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Custom</span><span class="p">(</span><span class="n">pt</span><span class="o">.</span><span class="n">Models</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">ViTPose</span><span class="o">.</span><span class="n">WholeBody</span><span class="o">.</span><span class="n">h_wholebody</span><span class="p">)</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">pose</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">Custom</span><span class="p">(</span><span class="n">s2s</span><span class="o">.</span><span class="n">Models</span><span class="o">.</span><span class="n">Pose</span><span class="o">.</span><span class="n">ViTPose</span><span class="o">.</span><span class="n">WholeBody</span><span class="o">.</span><span class="n">h_wholebody</span><span class="p">)</span>
 </span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">result</span> <span class="o">=</span> <span class="n">pose</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Presets vs. <code>Custom</code></p>
-<p>Every task exposes named presets (e.g. <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Detection&lt;/span&gt;" href="../api/detection/#physiotrack.Detection"><code>Detection.Person</code></a>,
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Pose&lt;/span&gt;" href="../api/pose/#physiotrack.Pose"><code>Pose.Person</code></a>) that pin a sensible default model, plus a
+<p>Every task exposes named presets (e.g. <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Detection&lt;/span&gt;" href="../api/detection/#pysen2sem.Detection"><code>Detection.Person</code></a>,
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Pose&lt;/span&gt;" href="../api/pose/#pysen2sem.Pose"><code>Pose.Person</code></a>) that pin a sensible default model, plus a
 <code>Custom</code> preset that takes any validated registry member for that task. Passing
 a member from the wrong task raises a descriptive <code>ValueError</code> via the registry's
 <code>validate_*</code> guards.</p>
@@ -2631,7 +2631,7 @@ written above; the weight filename disambiguates them.</p>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Top-down backends need person boxes</p>
-<p>ViTPose and Sapiens are top-down: <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Pose&lt;/span&gt;" href="../api/pose/#physiotrack.Pose"><code>Pose</code></a> runs a person
+<p>ViTPose and Sapiens are top-down: <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Pose&lt;/span&gt;" href="../api/pose/#pysen2sem.Pose"><code>Pose</code></a> runs a person
 detector first (or accepts boxes you pass). YOLO-Pose is single-stage. AP
 figures above are the upstream Sapiens COCO-WholeBody scores encoded in the
 filenames.</p>
@@ -2678,7 +2678,7 @@ filenames.</p>
 </table>
 <h3 id="canonicalizer-3dpcnet">Canonicalizer (3DPCNet)<a class="headerlink" href="#canonicalizer-3dpcnet" title="Permanent link">&para;</a></h3>
 <p><code>Pose3D.Canonicalizer.Models</code> holds the pose-canonicalization checkpoints. See
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;PoseCanonicalizer&lt;/span&gt;" href="../api/pose-postprocessing/#physiotrack.PoseCanonicalizer"><code>PoseCanonicalizer</code></a> and the
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;PoseCanonicalizer&lt;/span&gt;" href="../api/pose-postprocessing/#pysen2sem.PoseCanonicalizer"><code>PoseCanonicalizer</code></a> and the
 <a href="../api/pose-postprocessing/">pose post-processing API</a>.</p>
 <table>
 <thead>
@@ -2722,7 +2722,7 @@ filenames.</p>
 </tr>
 </tbody>
 </table>
-<p><code>pt.CanonicalView</code> is a plain string enum of canonical viewpoints (not
+<p><code>s2s.CanonicalView</code> is a plain string enum of canonical viewpoints (not
 weights): <code>FRONT</code> (<code>"front"</code>), <code>BACK</code> (<code>"back"</code>), <code>LEFT_SIDE</code> (<code>"left_side"</code>),
 <code>RIGHT_SIDE</code> (<code>"right_side"</code>).</p>
 <hr />
@@ -2779,7 +2779,7 @@ map. See the <a href="../guides/depth/">Depth guide</a>.</p>
 
   &lt;span class=&quot;doc doc-labels&quot;&gt;
       &lt;small class=&quot;doc doc-label doc-label-staticmethod&quot;&gt;&lt;code&gt;staticmethod&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../api/models/#physiotrack.Models.get_depth_config"><code>get_depth_config</code></a>) supplies the
+  &lt;/span&gt;" href="../api/models/#pysen2sem.Models.get_depth_config"><code>get_depth_config</code></a>) supplies the
 architecture parameters used to build each DepthAnythingV2 encoder:</p>
 <table>
 <thead>
@@ -2813,7 +2813,7 @@ architecture parameters used to build each DepthAnythingV2 encoder:</p>
 
   &lt;span class=&quot;doc doc-labels&quot;&gt;
       &lt;small class=&quot;doc doc-label doc-label-staticmethod&quot;&gt;&lt;code&gt;staticmethod&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="../api/models/#physiotrack.Models.get_depth_config"><code>get_depth_config</code></a>) supplies the ZipDepth
+  &lt;/span&gt;" href="../api/models/#pysen2sem.Models.get_depth_config"><code>get_depth_config</code></a>) supplies the ZipDepth
 build settings. Both variants share the <code>base</code> architecture and differ only in
 the upsampling head (<code>upsample_unfold</code>):</p>
 <table>
@@ -2993,7 +2993,7 @@ the upsampling head (<code>upsample_unfold</code>):</p>
 MPIIFaceGaze) are licensed for non-commercial research only; see
 <code>THIRD_PARTY_LICENSES.md</code>.</p>
 <p><code>FaceLandmarks</code>, <code>FaceExpression</code> and <code>GazeEstimator</code> need the face extra
-(<code>pip install "physiotrack[face]"</code>).</p>
+(<code>pip install "pysen2sem[face]"</code>).</p>
 <hr />
 <h2 id="model-formats">Model formats<a class="headerlink" href="#model-formats" title="Permanent link">&para;</a></h2>
 <table>
@@ -3114,7 +3114,7 @@ MPIIFaceGaze) are licensed for non-commercial research only; see
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 Physiotrack
+      Copyright &copy; 2025–2026 Tharindu Ekanayake and the PySen2Sem contributors · Multimodal Sensing Lab, University of Oulu
     </div>
   
   
@@ -3130,7 +3130,7 @@ MPIIFaceGaze) are licensed for non-commercial research only; see
       
       
     
-    <a href="https://github.com/tharindu326/physiotrack" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+    <a href="https://github.com/Multimodal-Sensing-Lab/pysen2sem" target="_blank" rel="noopener" title="github.com" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
     </a>
   
@@ -3141,7 +3141,7 @@ MPIIFaceGaze) are licensed for non-commercial research only; see
       
       
     
-    <a href="https://pypi.org/project/physiotrack/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
+    <a href="https://pypi.org/project/pysen2sem/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
     </a>
   
@@ -3163,7 +3163,7 @@ MPIIFaceGaze) are licensed for non-commercial research only; see
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
