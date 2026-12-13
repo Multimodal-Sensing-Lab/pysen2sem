@@ -8,6 +8,15 @@ person appear to move in image coordinates.
 The implementation is deliberately a **2-D image-motion model**. It does not turn a
 single uncalibrated RGB video into metric 3-D camera pose.
 
+![Camera motion separated from head motion in two diagnostic clips](../images/camera_vs_head_motion.jpg)
+
+*One frame of each bundled diagnostic clip, with both plots enabled. Top: the camera
+moves and the person stays still. The background fit takes the motion (upper plot), and
+the tracked face stays close to zero after compensation (lower plot). Bottom: the camera
+is fixed and the head moves. The camera plot stays flat and the motion appears in the
+face track. Short residual spikes remain, and the README of the face tracking example
+quantifies them. The clips are computer-generated and show no real person.*
+
 ## Complete `Video` configuration
 
 ```python

@@ -319,3 +319,11 @@ pip install "pysen2sem[face]"
 python examples/face_analysis/analyze_image.py
 python examples/face_analysis/analyze_video.py --gaze
 ```
+
+![Face analysis stages on one frame of the tracking clip](../images/face_analysis_video.jpg)
+
+*One frame of the annotated video written by `analyze_video.py --gaze`: face boxes, the
+outline of the face mesh, the head orientation axes, the gaze direction (yellow arrow)
+and the expression category with its score. The small faces in the background receive
+low scores. This is a qualitative illustration on a computer-generated clip, not an
+accuracy result.*

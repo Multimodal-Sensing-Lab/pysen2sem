@@ -14,6 +14,7 @@
 
 [Why PySen2Sem](#why-pysen2sem) ·
 [Scope](#scope-and-direction) ·
+[Roadmap](#roadmap) ·
 [Architecture](#architecture) ·
 [Install](#installation) ·
 [Quick start](#quick-start) ·
@@ -57,6 +58,22 @@ operator-support systems.
 
 ## Why PySen2Sem?
 
+Intelligent systems converse with people fluently, and they still do not perceive the
+person they work with. An assistant cannot see that a learner is overloaded, or that a
+patient breathes faster while saying "I feel fine". We call this the *understanding gap*:
+the mismatch between what a system knows about a person and what that person needs from
+the interaction. The gap has three levels, and each level needs the one before it.
+
+| Level | Question | What goes wrong |
+|---|---|---|
+| **Observation** | What can we measure? | The measurement is missing, or it is unreliable |
+| **Interpretation** | What can we infer? | A good measurement still admits several explanations |
+| **Interaction** | What can we use it for? | The system has the information, and its response does not fit the person |
+
+Before this is a language problem, it is a measurement problem. PySen2Sem is our software
+for that part: it measures, and it turns the measurements into information that carries a
+meaning.
+
 Foundation models are good at labeling *what* they see. PySen2Sem is designed to help
 systems understand *what it means*. Raw video, audio or radio signals are large,
 difficult to interpret and private. A system that reasons about a person needs something
@@ -66,25 +83,45 @@ or movement patterns, and the states that can be inferred from them.
 The philosophy is simple: **"send meaning, not pixels"**, so downstream AI agents can
 reason about human *states* instead of processing raw sensor data. The framework is
 modular for the same reason. A sensor, a model or the system that reads the output can be
-replaced without changing the rest.
+replaced without changing the rest. A separate layer also measures at the rate that each
+signal needs. A few frames per second are enough to describe a scene, and they are not
+enough to measure a pulse.
+
+Three principles guide the development:
+
+- **Interpretable first.** We prefer components that a person can check. In our research
+  we also train black-box models on the same data, because they show the bound that an
+  interpretable component can be compared with.
+- **Tested, with the weak numbers published.** Components are validated against
+  references, and the documentation reports where they fail (see
+  [Scope & Limitations](#scope--limitations) and the
+  [face validation guide](https://multimodal-sensing-lab.github.io/pysen2sem/guides/face-validation/)).
+- **Two speeds.** Today the framework characterizes: heavy models, offline, to find out
+  what can be measured. A real-time path with lighter models is the second step, and it
+  has started with the first comparisons between CPU and GPU.
 
 ## Scope and direction
 
-PySen2Sem is under active development. The table separates what the repository contains
-today from what we are working on, so that nobody relies on a capability that is not
-there yet.
+PySen2Sem is under active development. It is organized as five stages behind one
+interface. The table separates what the repository contains today from what we are
+working on, so that nobody relies on a capability that is not there yet.
 
-| | Status | Content |
-|---|---|---|
-| **RGB video** | Released | Detection, multi-object tracking, 2D and 3D pose with viewpoint canonicalization, segmentation, monocular depth estimation, face analysis (head orientation, face mesh, expression, gaze, blinks), rPPG heart rate, HRV, respiration, joint angles and range of motion |
-| **Face analysis** | Released, being extended | Additional face stages and their validation on public benchmarks |
-| **Other sensing modalities** | Planned | Depth and thermal cameras, radio-frequency sensors (radar, Wi-Fi), wearables, audio |
-| **Analysis modules** | Planned | Machine learning on the extracted signals: supervised and unsupervised learning, clustering |
-| **Outputs for AI systems** | Planned | Structured results that language models and agents can read directly |
+<!-- --8<-- [start:stages] -->
+
+| Stage | What it does | Released | In development or planned |
+|---|---|---|---|
+| **1. Capture** | Reads the sensors | RGB video: files, RTSP streams, live cameras, single images | Depth and thermal cameras, LiDAR, radio-frequency sensors (radar, Wi-Fi), audio, wearables and other contact sensors, sensors that describe the room |
+| **2. Measure** | Extracts signals and cues with units, one time series per person | Detection, multi-object tracking, 2D and 3D pose with viewpoint canonicalization, segmentation, monocular depth estimation, face analysis (head orientation, face mesh, expression, gaze, blinks), camera motion, rPPG heart rate, HRV, respiration, joint angles and range of motion | Face dynamics, a quality index for every signal, measurements from the other sensors |
+| **3. Represent** | Describes the signals with features | Motion features and face signals | Handcrafted features, learned features and features of the measurement conditions, side by side |
+| **4. Learn** | Applies machine learning to the features | | Supervised and unsupervised learning, clustering, sensor fusion |
+| **5. Deliver** | Gives results to people and to AI systems | Annotated video and JSON time series | Structured outputs that language models and agents can read directly, each value with its quality |
+
+<!-- --8<-- [end:stages] -->
 
 Everything described in the rest of this README is released and works today on
-**monocular RGB video**. The planned rows describe the direction of the project and have
-no code in this repository yet.
+**monocular RGB video**. The entries of the last column describe the direction of the
+project and have no code in this repository yet. The [roadmap](#roadmap) lists them one by
+one, together with the publications of our group that they come from.
 
 > **Coming from Physiotrack?** The Python package is now imported as `pysen2sem`.
 > `import physiotrack` still works and shows a deprecation warning, the environment
@@ -105,6 +142,28 @@ no code in this repository yet.
 
 <sub>Contactless rPPG on an RGB face recording: one SegFace pass yields the face parsing and skin ROI that drive the live blood-volume-pulse signal and the derived heart rate (78.0 bpm at &minus;0.1 dB SNR here). Regenerate with <code>examples/evaluation/rppg_figure.py</code>.</sub>
 
+<br/><br/>
+
+<img src="docs/images/face_analysis_video.jpg" width="78%" alt="Face analysis stages on one frame of a video" />
+
+<sub>Face analysis in the <code>Video</code> pipeline: for each tracked face, the outline of the 478-point face mesh, the head orientation axes, the 3D gaze direction (yellow arrow) and the expression category with its score. The small faces in the background receive low scores. The categories describe the visible facial configuration, not what a person feels. Regenerate with <code>examples/face_analysis/analyze_video.py --gaze</code>.</sub>
+
+<br/><br/>
+
+<img src="docs/images/camera_vs_head_motion.jpg" width="78%" alt="Camera motion separated from head motion in two diagnostic clips" />
+
+<sub>Who is moving, the head or the camera? Top: the camera moves and the person stays still. The background fit takes the motion (upper plot), and the tracked face stays close to zero after compensation (lower plot). Bottom: the camera is fixed and the head moves. The camera plot stays flat and the motion appears in the face track. Short residual spikes remain, and the example README quantifies them. Regenerate with <code>examples/face_tracking/track_faces.py</code>.</sub>
+
+<br/><br/>
+
+<img src="docs/images/face_dynamics_preview.jpg" width="78%" alt="Development preview of face dynamics" />
+
+<sub><b>In development, not part of the released API:</b> face dynamics. For each tracked face, the preview shows eye opening, blinks, eye closure over time, head pose and movements of the face, measured without facial landmarks. It describes movements of the face and does not label emotions.</sub>
+
+<br/><br/>
+
+<sub>The people in these three figures are computer-generated (see <code>examples/*/data/MEDIA.yml</code>). No real person is shown.</sub>
+
 </div>
 
 ## Table of Contents
@@ -121,6 +180,7 @@ no code in this repository yet.
 - [Result Objects](#result-objects)
 - [Scope & Limitations](#scope--limitations)
 - [Project Layout](#project-layout)
+- [Roadmap](#roadmap)
 - [Citations](#citations)
 - [Contributing](#contributing)
 - [License](#license)
@@ -179,6 +239,7 @@ flowchart TB
         PPG["❤️ <b>rPPG → HR · HRV · RR</b> · physiological<br/>POS · CHROM · LGI · OMIT<br/><i>RR intervals · Lipponen-Tarvainen · Task-Force HRV</i>"]
         ANG["📐 <b>Joint angles &amp; ROM</b> · goniometry<br/>8 interior angles + clinical ROM<br/><i>flexion · extension · abd · add</i><br/><i>angle panel + ROM skeleton</i>"]
         MOT["🏃 <b>Motion features</b><br/>velocity · accel · trajectories<br/><i>centroids · filters · metrics</i>"]
+        CAMM["🎥 <b>Camera motion</b> · who is moving<br/>sparse optical flow · RANSAC background fit<br/><i>image shift · rotation · scale · compensated tracks</i>"]
         FORI["👁️ <b>Face analysis</b> · head · gaze · expression<br/>6DRepNet360 · ETH-XGaze · EmotiEffLib<br/><i>yaw/pitch/roll · 3D gaze · 8 expressions</i>"]
         FSIG["😉 <b>Face signals</b> · behavioral<br/>eye &amp; mouth aspect ratio · iris<br/><i>blinks · blink rate · mouth motion</i>"]
         RAD["🗺️ <b>Floor map / radar</b> · location<br/>4-corner homography<br/><i>bird's-eye trajectories</i>"]
@@ -214,6 +275,9 @@ flowchart TB
     FMESH --> FSIG
     FDET -.boxes.-> FSEG
     TRK --> RAD
+    CAP --> CAMM
+    DET -.boxes excluded.-> CAMM
+    TRK --> CAMM
     POSE --> ANG
     POSE --> MOT
     CAN -.canonical kinematics.-> ANG
@@ -231,6 +295,7 @@ flowchart TB
     PPG --> RES
     ANG --> RES
     MOT --> RES
+    CAMM --> RES
     FORI --> RES
     FSIG --> RES
     RAD --> RES
@@ -253,7 +318,7 @@ flowchart TB
     class I1,I2,I3,I4 input;
     class DET,TRK,SEG,DEP,FDET tools;
     class POSE,P3D,CAN,FSEG,FMESH human;
-    class PPG,ANG,MOT,FORI,FSIG,RAD signal;
+    class PPG,ANG,MOT,CAMM,FORI,FSIG,RAD signal;
     class RES,VID,JSON,RTP out;
     class CAP orch;
     class REG reg;
@@ -263,7 +328,7 @@ flowchart TB
 **🧰 Enabling tools** (detection, tracking, segmentation, depth, face detection) localize and parse the
 image; **🧍 human structure** (2D/3D pose, canonicalization, face parsing, face mesh) turns those
 into body-specific estimates; **📡 human-state signals** (rPPG HR/RR, **joint angles & clinical ROM**,
-motion, head orientation, gaze, expression, blinks, location) are the interpretable payload. Each box lists its backend
+motion, camera motion, head orientation, gaze, expression, blinks, location) are the interpretable payload. Each box lists its backend
 options/variants (italics = key options or output format), selected through the
 [`Models` registry](#model-registry). Solid arrows are per-frame data flow; dotted arrows show
 detection boxes feeding pose/segmentation, skin regions feeding rPPG, canonical pose feeding the
@@ -290,6 +355,7 @@ stream is used.
 | **Face signals** | Eye / mouth aspect ratio and iris position per frame; blinks, blink rate, mouth movement and windowed statistics per tracked face | Soukupová & Čech EAR, validated on MPEBlink and FELT / RAVDESS |
 | **Signals** | rPPG heart rate, HRV, respiration + motion features | POS, CHROM, LGI, OMIT; RR intervals; Lipponen-Tarvainen artefact correction; Task-Force HRV |
 | **Joint angles & ROM** | 8 anatomical joint angles + clinical range-of-motion (flexion/extension/abduction/adduction) as rows in the left-side angle panel, plus a clean full-room **skeleton canvas** | goniometry from pose |
+| **Camera motion** | Dominant motion of the image background per frame (shift, rotation, scale, equivalent yaw / pitch / roll) and the motion of each tracked face or object after removing it | Shi–Tomasi features, Lucas–Kanade optical flow, RANSAC partial-affine fit |
 | **Views** | Bird's-eye floor map, ego-video, depth & angle/ROM overlays | n/a |
 
 **Inputs:** monocular RGB video — files, RTSP streams, live cameras, or single images. **Hardware:** CPU or CUDA GPU (acceleration
@@ -315,6 +381,7 @@ python -m pip install -e .
 Everything else resolves from `pyproject.toml`. Optional extras:
 
 ```bash
+python -m pip install -e ".[face]"     # MediaPipe, ONNX Runtime, safetensors: face mesh, expression, gaze
 python -m pip install -e ".[test]"     # test suite + NeuroKit2 reference checks
 python -m pip install -e ".[docs]"     # MkDocs toolchain
 python -m pip install -e ".[pose3d]"   # smplx, for Pose3D mesh rendering
@@ -358,7 +425,7 @@ long as no `pysen2sem` directory exists next to it.
 
 > **Conda development:** `conda env create -f environment-dev.yml`, activate
 > `pysen2sem-dev`, install the appropriate PyTorch build, then run
-> `python -m pip install -e ".[test,docs]"`. PyTorch stays a separate step because
+> `python -m pip install -e ".[test,face,docs]"`. PyTorch stays a separate step because
 > CPU/CUDA/ROCm selection is machine-specific.
 
 > **Video codecs:** Automatic mode tries H.264 and falls back to MPEG-4 with a warning.
@@ -369,7 +436,7 @@ long as no `pysen2sem` directory exists next to it.
 ### Testing
 
 ```bash
-pip install -e ".[test]"
+pip install -e ".[test,face]"
 pytest
 ```
 
@@ -377,7 +444,8 @@ The suite validates the biomedical DSP against closed-form definitions and synth
 with known ground truth, and cross-checks the HRV, artefact-correction and pulse-peak paths
 against NeuroKit2 as an independent reference implementation. It must pass with **zero
 skips**: `neurokit2` is part of the `test` extra precisely so those cross-checks cannot skip
-silently and leave the strongest correctness claim unverified.
+silently and leave the strongest correctness claim unverified. The `face` extra is needed
+as well, because two tests run the face mesh on real weights.
 
 ---
 
@@ -447,6 +515,7 @@ pysen2sem ─┬─ Detection.Person() / .VR() / .VRStudent() / .Custom()
 
 pysen2sem.signals ─┬─ compute (plotter-free, use directly):
                    │    joint_angles() · compute_rom_angles() · motion features · respiration_from_motion()
+                   │    camera motion: CameraMotionEstimator · CameraMotionAnalyzer
                    │    rPPG: POS/CHROM/LGI/OMIT · HeartRateEstimator · bvp_to_hr · bvp_snr
                    │    pulse analysis: bvp_to_rri · correct_rr_artifacts · compute_hrv · respiration_from_pulse/rri
                    │    face: eye_aspect_ratio · mouth_aspect_ratio · iris_position ·
@@ -454,7 +523,8 @@ pysen2sem.signals ─┬─ compute (plotter-free, use directly):
                    │          face_feature_sequence · face_window_summary
                    │    filters · agreement metrics (Pearson, RMSE, DTW, hrv_errors, …)
                    └─ overlays (optional, wrap the compute above):
-                        JointAnglePlotter · RPPGPlotter · HeartRatePlotter · HRVPlotter · RespirationPlotter · KeypointMotionPlotter · RealTimePlotter
+                        JointAnglePlotter · RPPGPlotter · HeartRatePlotter · HRVPlotter · RespirationPlotter · KeypointMotionPlotter ·
+                        CameraMotionPlotter · TrackedMotionPlotter · RealTimePlotter
 pysen2sem.pose    ── keypoint name maps (COCO_WHOLEBODY_NAMES, HUMAN26M_NAMES)
 pysen2sem.face    ── drawing helpers (draw_axis, plot_pose_cube)
 ```
@@ -687,7 +757,8 @@ data = video.run(output_video="out.mp4", output_json="out.json")
 The `Video` orchestrator composes any subset of the pipeline. Besides `detector=`, `pose=` and
 `tracker=` it accepts `segmenter=`, `depth=`, `face=` and `face_stages=` (per-face analysis, with each
 face tied to its tracked person), `floor_map=` (radar view),
-`ego_video=`, `plot_keypoint=` (keypoint-motion plot), and the kinematics overlays
+`ego_video=`, `plot_keypoint=` (keypoint-motion plot), `camera_motion=True` (background motion and
+camera-compensated track motion, with the `plot_camera_motion=` and `plot_track_motion=` panels), and the kinematics overlays
 `plot_angles=True` (interior joint-angle panel, left), `rom=` (clinical ROM on a right-side skeleton
 panel — `True` for the default hip set or a list of movements), and `rom_render=False` (compute ROM
 without showing the skeleton panel). Overlay placement: the interior-angle panel sits on the **left**;
@@ -770,7 +841,7 @@ The pose canonicalizer maps an arbitrary-viewpoint 3D pose to a **viewpoint-inva
 | depth | `DepthResult` | `.depth`, `.normalized()`, `.plot(colormap=...)` |
 | track | `TrackResult` | `.instances`, `.ids`, `.boxes`, `.plot(frame)` |
 | 3D lift (`Pose3D`) | `Pose3DResult` | `.poses` `(N,17,3)`, `.by_name(joint)`, `.fps`, `.view`, indexable/iterable by frame |
-| `Video.run()` | `VideoResults` of `FrameResult` | per frame: `.meta`, `.vitals`, `.hr`, `.snr`, `.faces`, iterates its `Instance`s; `.to_json()` |
+| `Video.run()` | `VideoResults` of `FrameResult` | per frame: `.meta`, `.vitals`, `.hr`, `.snr`, `.faces`, `.motion`, iterates its `Instance`s; `.to_json()` |
 
 Each `Instance` exposes `.id`, `.box`, `.confidence`, `.cls` / `.cls_name`, `.keypoints`
 (a `Keypoints` collection with `.by_name()` / `.by_id()`), `.mask`, and — on faces —
@@ -842,7 +913,7 @@ src/pysen2sem/
 ├── depth/          # Depth estimation
 ├── face/           # Face detection + face stages (orientation, mesh, expression, gaze, quality)
 ├── trackers/       # OC-SORT, ByteTrack, StrongSORT, BoostTrack
-├── signals/        # rPPG (POS/CHROM/LGI/OMIT) + RR intervals/HRV/respiration, motion (joint angles, ROM), face (EAR, blinks), filters, plotting
+├── signals/        # rPPG (POS/CHROM/LGI/OMIT) + RR intervals/HRV/respiration, motion (joint angles, ROM, camera motion), face (EAR, blinks), filters, plotting
 ├── core/           # inference loop, radar/floor view, ego view, depth view
 ├── modules/        # Neural backends (ViTPose, Sapiens, YOLO, DepthAnythingV2, ZipDepth,
 │                   #   MotionBERT, DDHPose, 3DCPNet, 6DRepNet360, SegFace, EmotiEffLib, Gaze)
@@ -853,6 +924,118 @@ src/pysen2sem/
 See [`examples/`](examples/) for runnable scripts covering each subsystem, and the
 [API reference](https://multimodal-sensing-lab.github.io/pysen2sem/api/) for the full
 public API.
+
+---
+
+## Roadmap
+
+<!-- --8<-- [start:roadmap] -->
+
+This is our working list. It says what we want to integrate and where each item comes
+from. Most items are methods that our group has published, or released as a preprint,
+and that are not part of the framework yet. The order is not a schedule, and the list
+will change. Numbers in brackets point to the publications under the list.
+
+**Released**
+
+- [x] Pulse extraction from the face without supervision (OMIT) [1]
+- [x] Heart rate and respiration rate from rPPG and from body motion [2]
+- [x] 3D pose that does not depend on the camera viewpoint (3DPCNet) [3]
+- [x] Detectors and head orientation for people who wear a virtual reality headset [4]
+- [x] Face analysis stages, validated on public benchmarks
+  ([validation guide](https://multimodal-sensing-lab.github.io/pysen2sem/guides/face-validation/))
+- [x] Camera motion estimation and camera-compensated tracks
+  ([guide](https://multimodal-sensing-lab.github.io/pysen2sem/guides/camera-motion/))
+
+**RGB video, next steps**
+
+- [ ] Face dynamics: blinks, eye closure and movements of the face, measured without
+  facial landmarks (in development)
+- [ ] A quality index for every extracted signal, starting with respiration [5]
+- [ ] Tools to test rPPG on degraded video: compression, low light, occlusion and
+  network loss [6, 7, 8]
+- [ ] A real-time path with lighter models (started), a real-time rPPG acquisition
+  pipeline [9] and fast face alignment [10]
+- [ ] Benchmarks of the rPPG methods on public datasets, and a validation of heart rate
+  variability against a contact reference
+
+**More sensors**
+
+- [ ] Synchronized capture from several sensors [11]
+- [ ] Thermal cameras: respiration and the sweat response of the face [12], and fatigue
+  after exercise [13]
+- [ ] An evaluation with a null control for methods that select among candidate
+  estimates [14]
+- [ ] LiDAR and point clouds: activity recognition from point clouds alone [15], and the
+  APML losses for point cloud learning [16, 17, 18]
+- [ ] Depth cameras, next to the estimated depth that is released
+- [ ] Radar: activity, identification and breathing patterns [19, 20]
+- [ ] Wi-Fi channel state information: depth images [21] and 3D point clouds [22]
+- [ ] Contact sensors: PPG from wearables [23] and digital stethoscopes [24]
+- [ ] Audio
+- [ ] Sensors that describe the room, such as light, temperature and noise
+- [ ] Loaders for public multimodal datasets, starting with OMuSense-23 [20]
+
+**Features and learning**
+
+- [ ] Handcrafted cardiorespiratory features next to learned features [25]
+- [ ] Self-supervised fusion of physiological signals [26]
+- [ ] Sensor fusion that is tested with missing sensors [27]
+- [ ] Label-efficient pretraining for contactless cardiorespiratory sensing [28]
+- [ ] Feature selection with several objectives [29]
+- [ ] Baseline modules for supervised learning, unsupervised learning and clustering
+
+**Outputs**
+
+- [ ] Quality and confidence with every delivered value
+- [ ] Structured outputs that language models and AI agents read directly
+- [ ] Deployment on edge devices, with attention to energy use and to models that can be
+  inspected [30]
+
+Two surveys of our group give the background: non-contact multimodal monitoring of
+people indoors [31] and contactless vital sign monitoring with vision, radio and their
+fusion [32]. Ideas and contributions are welcome in the
+[issue tracker](https://github.com/Multimodal-Sensing-Lab/pysen2sem/issues).
+
+<details markdown="1">
+<summary><b>Publications behind the list</b></summary>
+
+1. C. Álvarez Casado and M. Bordallo López. [Face2PPG: An unsupervised pipeline for blood volume pulse extraction from faces](https://ieeexplore.ieee.org/document/10227326). IEEE Journal of Biomedical and Health Informatics, 2023.
+2. N. Nguyen, C. Álvarez Casado, L. Nguyen, et al. Comparative analysis of rPPG and motion-based approaches for heart and respiration rate estimation from videos. SCIA 2025.
+3. T. Ekanayake, C. Álvarez Casado and M. Bordallo López. 3DPCNet: Pose canonicalization for robust viewpoint-invariant 3D kinematic analysis from monocular RGB cameras. ICASSP 2026.
+4. T. Ekanayake, C. Álvarez Casado, N. Nguyen, et al. [Evaluating the accuracy and reliability of camera-based physiological and motion signal extraction techniques in virtual reality training environments](https://link.springer.com/chapter/10.1007/978-3-031-95911-0_31). SCIA 2025.
+5. N. Nguyen, C. Álvarez Casado, L. Nguyen, et al. Quality-aware framework for video-derived respiratory signals. ETFA 2026.
+6. N. Nguyen, L. Nguyen, H. Li, et al. [Evaluation of video-based rPPG in challenging environments: Artifact mitigation and network resilience](https://www.sciencedirect.com/science/article/pii/S0010482524009582). Computers in Biology and Medicine, 2024.
+7. N. Nguyen, C. Álvarez Casado, O. Silvén and M. Bordallo López. Non-contact heart rate measurement from deteriorated videos. ETFA 2023.
+8. C. Álvarez Casado, L. Nguyen, O. Silvén and M. Bordallo López. Assessing the feasibility of remote photoplethysmography through videocalls: A study of network and computing constraints. SCIA 2023.
+9. C. Álvarez Casado, S. Sharifipour, M. Lage Cañellas, et al. [Design, implementation and evaluation of a real-time remote photoplethysmography (rPPG) acquisition system for non-invasive vital sign monitoring](https://arxiv.org/abs/2508.18787). Preprint, arXiv:2508.18787, 2025.
+10. C. Álvarez Casado and M. Bordallo López. [Real-time face alignment: evaluation methods, training strategies and implementation optimization](https://link.springer.com/article/10.1007/s11554-021-01107-w). Journal of Real-Time Image Processing, 2021.
+11. C. Álvarez Casado, P. Räsänen, L. N. Nguyen, et al. [A distributed framework for remote multimodal biosignal acquisition and analysis](https://doi.org/10.1007/978-3-031-59091-7_9). Digital Health and Wireless Solutions, Springer, 2024.
+12. C. Álvarez Casado, M. Rahman, S. Sharifipour, et al. Thermal imaging for contactless cardiorespiratory and sudomotor response monitoring. ETFA 2026.
+13. M. Lage Cañellas, C. Álvarez Casado, L. Nguyen and M. Bordallo López. Estimating exercise-induced fatigue from thermal facial images. ICASSP 2024.
+14. M. R. Rahman, N. Nguyen, S. Sharifipour, et al. [Oracle headroom without signal: null-calibrated evaluation of candidate selection for thermal heart rate estimation](https://arxiv.org/abs/2610.02561). Preprint, arXiv:2610.02561, 2026.
+15. S. Sharifipour, C. Álvarez Casado, L. Nguyen, et al. [LiDAR-based human activity recognition through Laplacian spectral analysis](https://ieeexplore.ieee.org/abstract/document/11462769). ICASSP 2026.
+16. S. Sharifipour, C. Álvarez Casado, M. Sabokrou and M. Bordallo López. APML: Adaptive probabilistic matching loss for robust 3D point cloud reconstruction. NeurIPS 2025.
+17. S. Sharifipour, C. Álvarez Casado, M. Lage Cañellas, et al. t-APML: A motion-gated loss for dynamic 3D point cloud generation tasks. ICIP 2026.
+18. S. Sharifipour, C. Álvarez Casado, M. Lage Cañellas and M. Bordallo López. [From theory to throughput: CUDA-optimized APML for large-batch 3D learning](https://arxiv.org/abs/2512.19743). Preprint, arXiv:2512.19743, 2025.
+19. L. Nguyen, C. Álvarez Casado, O. Silvén and M. Bordallo López. Identification, activity, and biometric classification using radar-based sensing. ETFA 2022.
+20. M. Lage Cañellas, L. Nguyen, A. Mukherjee, et al. [OMuSense-23: A multimodal dataset for contactless breathing pattern recognition and biometric analysis](https://ieeexplore.ieee.org/document/11643405/). IEEE Internet of Things Journal, 2026. Dataset: [doi:10.5281/zenodo.12705176](https://doi.org/10.5281/zenodo.12705176).
+21. C. Álvarez Casado, M. Lage Cañellas, J. Mustaniemi, et al. [CSI2Depth: Spatio-temporal depth images from Wi-Fi CSI data via transformer networks and conditional GANs](https://link.springer.com/chapter/10.1007/978-3-031-95911-0_26). SCIA 2025.
+22. T. Määttä, S. Sharifipour, M. Bordallo López and C. Álvarez Casado. [Spatio-temporal 3D point clouds from Wi-Fi-CSI data via transformer networks](https://doi.org/10.1109/JCS64661.2025.10880635). IEEE JC&S 2025.
+23. E. Dark, U. Saleem, A. Lämsä, et al. Heart rate estimation from noisy PPGs using 1D/2D conversion and transfer learning. UbiComp/ISWC 2022 Adjunct.
+24. C. Álvarez Casado, M. Lage Cañellas, M. Pedone, et al. Respiratory disease classification and biometric analysis using biosignals from digital stethoscopes. EUSIPCO 2024.
+25. M. Lage Cañellas, C. Álvarez Casado, M. Malin, et al. [Fusion of handcrafted and deep-learned cardiorespiratory features for breathing pattern classification](https://eusipco2025.org/wp-content/uploads/pdfs/0001627.pdf). EUSIPCO 2025.
+26. M. Lage Cañellas, C. Álvarez Casado, L. Nguyen and M. Bordallo López. [A self-supervised multimodal framework for 1D physiological data fusion in remote health monitoring](https://www.sciencedirect.com/science/article/pii/S1566253525004701). Information Fusion, 2025.
+27. Y. Luo, C. Álvarez Casado, X. Wu, et al. [Learning multimodal sensor fusion with JEPA representations for breathing activity and pose recognition](https://arxiv.org/abs/2610.15891). Preprint, arXiv:2610.15891, 2026.
+28. C. Álvarez Casado, N. Nguyen, M. R. Rahman, et al. [Phenomenon-Graph JEPA: label-efficient representation learning for contactless cardiorespiratory sensing](https://arxiv.org/abs/2609.32928). Preprint, arXiv:2609.32928, 2026.
+29. L. N. Nguyen, C. Álvarez Casado, M. Lage Cañellas, et al. Multi-objective feature selection in remote health monitoring applications. ETFA 2026.
+30. C. Álvarez Casado, M. Safarpour, L. Nguyen, et al. Beyond black boxes: Trustworthy and energy-efficient IoT systems for remote health monitoring. ICNSC 2025.
+31. L. N. Nguyen, P. Susarla, A. Mukherjee, et al. [Non-contact multimodal indoor human monitoring systems: A survey](https://www.sciencedirect.com/science/article/pii/S1566253524002355). Information Fusion, 2024.
+32. Z. Li, X. Wu, C. Álvarez Casado, et al. [A comprehensive survey on contactless vital sign monitoring using vision-based, radio-based, and fusion approaches](https://www.sciencedirect.com/science/article/pii/S0925231226002742). Neurocomputing, 2026.
+
+</details>
+
+<!-- --8<-- [end:roadmap] -->
 
 ---
 

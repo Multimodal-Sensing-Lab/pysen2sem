@@ -51,6 +51,13 @@ for face in faces:
 faces.save("faces.png")                           # boxes, head axes, mesh, gaze, labels
 ```
 
+![Face stages on a synthetic two-person image](../images/face_analysis_image.jpg)
+
+*The saved overlay for the bundled two-person image (cropped): face boxes, the outline
+of the face mesh, the head orientation axes, the gaze direction (yellow arrow) and the
+expression category with its score. The image is computer-generated and shows no real
+person. Regenerate it with `examples/face_analysis/analyze_image.py`.*
+
 ## Available presets
 
 ### Face detectors
