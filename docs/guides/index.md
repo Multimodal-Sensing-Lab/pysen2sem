@@ -56,11 +56,12 @@ cached.
 
     [:octicons-arrow-right-24: Depth guide](depth.md)
 
-- :material-face-recognition:{ .lg .middle } **Face & Head Orientation**
+- :material-face-recognition:{ .lg .middle } **Face Analysis**
 
     ---
 
-    Face detection, VR-face crops, and 6-DoF yaw/pitch/roll head pose.
+    Face detection, VR-face crops, and per-face stages: head orientation, face mesh,
+    expression, gaze, quality and blinks.
 
     [:octicons-arrow-right-24: Face guide](face.md) ·
     [Runnable examples](face-examples.md) ·
@@ -73,6 +74,14 @@ cached.
     Persistent multi-object ids across frames from any detector.
 
     [:octicons-arrow-right-24: Tracking guide](tracking.md)
+
+- :material-camera:{ .lg .middle } **Camera Motion**
+
+    ---
+
+    Separate dominant background movement from tracked face/object trajectories.
+
+    [:octicons-arrow-right-24: Camera-motion guide](camera-motion.md)
 
 - :material-video:{ .lg .middle } **Video Pipeline**
 

@@ -90,11 +90,12 @@ All are keyword-only constructor arguments; see the full
 | Group | Arguments | What it controls |
 | --- | --- | --- |
 | Models | `detector`, `pose`, `segmenter`, `tracker`, `face`, `face_stages`, `depth`, `ego_video` | Which predictors run; `None` skips a stage. `detector` / `segmenter` accept a list. |
-| Source / output | `source`, `output_dir`, `fps` | Input (file / RTSP / camera index), output directory, target processing frame rate (subsampling). |
+| Source / output | `source`, `output_dir`, `output_codec`, `fps` | Input (file / RTSP / camera index), output directory, video FourCC (`"mp4v"`, `"avc1"`, or automatic fallback), target processing frame rate (subsampling). |
 | Geometry | `resize`, `rotate`, `orient` | `resize=(w, h)`; `rotate` = 90° CW; `orient` = explicit `0/90/180/270` fix for phone clips. |
 | Radar / floor map | `floor_map`, `floor_map_background`, `floor_map_rotation` | Four `(x, y)` floor corners enable the top-down radar view (needs `tracker` + `pose`). |
 | Depth view | `depth_colormap` | Matplotlib colormap for the depth panel (`"inferno"`, `"viridis"`, `"jet"`, …). |
 | Motion plot | `plot_keypoint`, `plot_keypoint_name` | COCO keypoint id to plot as a live signal panel (needs `pose`). |
+| Camera-compensated tracking | `camera_motion`, camera calibration and stationary thresholds, `foreground_parallax_compensation`, `track_residual_deadband_px`, camera/track plot options | Export raw background/track motion and optional auditable foreground adjustments; plot camera pixels/angles and selected track trajectories in either right-side stack. |
 | Kinematics | `plot_angles`, `angle_joints`, `rom`, `rom_render` | Live joint-angle panel and clinical range-of-motion overlays / skeleton canvas (need `pose`). |
 | Vitals | `rppg`, `hrv`, `respiration`, `respiration_source`, `rppg_method`, `rppg_roi`, `rppg_window_sec` | Contactless heart rate / HRV (rPPG) and respiration panels + `vitals` JSON. See below. |
 | Runtime | `batch_size`, `verbose`, `show_fps`, `show` | Frames per batch, logging, FPS stats, live OpenCV preview window. |
@@ -194,7 +195,9 @@ segmentation reuses these face boxes instead of detecting faces again.
 [`run`][pysen2sem.Video.run] processes the whole source and returns a
 [`VideoResults`][pysen2sem.VideoResults], a typed sequence with one
 [`FrameResult`][pysen2sem.FrameResult] per processed frame. It optionally writes an
-annotated MP4 (H.264 when available, otherwise MPEG-4) and a JSON dump.
+annotated MP4 using the configured `output_codec` and a JSON dump. The default
+automatic mode tries H.264 and then MPEG-4; set `output_codec="mp4v"` to skip the H.264
+probe on machines without that encoder.
 
 ```python
 results = video.run(
@@ -216,6 +219,60 @@ Its serialized dictionary always has `frame_id` (int), `timestamp` (float second
 | `track_box` | a tracker is attached and has a locked box | The tracked subject box `[x1, y1, x2, y2]`. |
 | `faces` | a face source (`face=` or a face `detector`) is attached | The frame's faces as a `task="face"` result: each face's `id`, `box` and the fields its face stages added. Face meshes are included with `include_arrays=True`. |
 | `vitals` | rPPG / HRV / respiration are on | `hr`, `snr`, `hrv`, `respiration`. |
+| `motion` | `camera_motion=True`, `plot_camera_motion=True`, or `plot_track_motion=True` | Robust background transform, optional equivalent camera angles, plus observed, camera-predicted and residual motion for each tracked box. |
+
+### Camera-compensated tracked motion
+
+Set `camera_motion=True` to estimate the dominant background image transform from one
+processed frame to the next. Detection boxes are excluded from the sparse optical-flow
+fit. For every persistent tracked box, `motion.tracks` separates observed box-centre
+displacement into the displacement predicted by that transform and a residual:
+
+```python
+video = s2s.Video(
+    source="clip.mp4",
+    detector=face_detector,
+    tracker=tracker,
+    camera_motion=True,
+    camera_horizontal_fov_degrees=60.0,  # use the actual lens HFOV
+    # Optional policies; all are disabled by default.
+    camera_stationary_translation_threshold_px=1.0,
+    camera_stationary_rotation_threshold_degrees=0.05,
+    camera_stationary_scale_threshold=0.001,
+    foreground_parallax_compensation=True,
+    track_residual_deadband_px=0.75,
+    plot_camera_motion=True,      # dx/dy pixels + equivalent yaw/pitch/roll
+    camera_motion_position="bottom_right",
+    plot_track_motion=True,       # temporal normalized residual X/Y
+    track_motion_ids=[1, 4],      # omit to select the first three IDs
+    track_motion_signal="delta",  # or "cumulative" (the API default)
+    track_motion_position="bottom_right",
+    output_codec="mp4v",         # skip a failed H.264 probe when unavailable
+)
+results = video.run("motion.mp4", "motion.json")
+
+camera = results[20].motion["camera"]
+for track in results[20].motion["tracks"]:
+    print(track["track_id"], track["residual_delta_normalized"])
+```
+
+The partial-affine background model captures image translation, in-plane rotation and
+uniform scale. Roll is derived from that image rotation. With focal length or horizontal
+field of view, X/Y displacement is also expressed as equivalent pure-rotation
+yaw/pitch. Translation and parallax are not separable in this model, so those angles
+are visualization signals—not recovered physical camera pose.
+
+Stationary thresholds can turn a reliable near-zero fit into an exact identity rather
+than integrating compression/flow drift. The opt-in foreground-parallax heuristic can
+remove the aligned part of a tracked residual during strong camera translation, and a
+residual deadband can suppress known detector jitter. `motion.tracks` retains the raw
+affine residual and every adjustment. True subject motion aligned with the camera is
+monocularly ambiguous and may be removed, so the API leaves these policies disabled by
+default. See the dedicated
+[camera-motion guide](camera-motion.md) for equations, sign conventions, JSON/CSV
+fields, overlay placement, and codec troubleshooting, and the
+[face-tracking example](face-examples.md#camera-compensated-face-motion) for the
+runnable workflow.
 
 You can also pass a `progress_callback(frame_id, total_frames, pose_results)` to
 `run()` for live progress reporting.

@@ -38,8 +38,10 @@ main.py
 !.releaserc.json
 # test fixtures (small reference data checked by the test suite)
 !tests/data/*.json
-# The short, synthetic tracking clip is an intentional example input.
+# The short, synthetic tracking clips are intentional example inputs.
 !examples/face_tracking/data/students_face_tracking.mp4
+!examples/face_tracking/data/static_person_camera_moved.mp4
+!examples/face_tracking/data/static_camera_person_head_motion.mp4
 
 # data / arrays
 *.npz

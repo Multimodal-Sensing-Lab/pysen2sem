@@ -16,9 +16,10 @@ The camera pipeline is the released core
 
 Today PySen2Sem turns ordinary monocular RGB video into interpretable human-state
 signals: person and face **detection**, 2D and 3D **pose**, instance and face-part
-**segmentation**, monocular **depth**, **head orientation / gaze**, multi-object
-**tracking**, and physiological / motion **signals** (rPPG heart rate, joint angles,
-clinical range-of-motion). Every subsystem works standalone through the same
+**segmentation**, monocular **depth**, **face analysis** (head orientation, face mesh,
+expression, gaze, blinks), multi-object **tracking**, **camera motion**, and
+physiological / motion **signals** (rPPG heart rate, joint angles, clinical
+range-of-motion). Every subsystem works standalone through the same
 `.predict()` call, and the [`Video`][pysen2sem.Video] orchestrator wires them into
 an end-to-end pipeline.
 
@@ -116,11 +117,12 @@ Every predictor follows the same four-step rhythm — **configure the model →
 
     [:octicons-arrow-right-24: Depth guide](guides/depth.md)
 
--   :material-face-recognition:{ .lg .middle } **Face & Orientation**
+-   :material-face-recognition:{ .lg .middle } **Face analysis**
 
     ---
 
-    Face detection plus 3D head orientation (yaw / pitch / roll) via 6DRepNet360.
+    Face detection, then per-face stages: head orientation, 478-point face mesh,
+    expression, 3D gaze, quality and blinks.
 
     [:octicons-arrow-right-24: Face guide](guides/face.md)
 
@@ -131,6 +133,14 @@ Every predictor follows the same four-step rhythm — **configure the model →
     Persistent IDs across frames — OC-SORT · ByteTrack · StrongSORT · BoostTrack.
 
     [:octicons-arrow-right-24: Tracking guide](guides/tracking.md)
+
+-   :material-camera:{ .lg .middle } **Camera motion**
+
+    ---
+
+    Motion of the image background, and tracks with the camera motion removed.
+
+    [:octicons-arrow-right-24: Camera-motion guide](guides/camera-motion.md)
 
 -   :material-movie-play:{ .lg .middle } **Video pipeline**
 
@@ -154,16 +164,14 @@ Every predictor follows the same four-step rhythm — **configure the model →
 
 ## Scope and direction
 
-PySen2Sem is under active development. This table separates what is released from what
-we are working on.
+PySen2Sem is under active development. It is organized as five stages behind one
+interface. This table separates what is released from what we are working on.
 
-| | Status | Content |
-|---|---|---|
-| **RGB video** | Released | Everything documented on this site |
-| **Face analysis** | Released, being extended | Additional face stages and their validation on public benchmarks |
-| **Other sensing modalities** | Planned | Depth and thermal cameras, radio-frequency sensors (radar, Wi-Fi), wearables, audio |
-| **Analysis modules** | Planned | Machine learning on the extracted signals: supervised and unsupervised learning, clustering |
-| **Outputs for AI systems** | Planned | Structured results that language models and agents can read directly |
+--8<-- "README.md:stages"
+
+Everything documented on this site is released and works on monocular RGB video. The
+[roadmap](roadmap.md) lists the planned entries one by one, together with the
+publications of our group that they come from.
 
 !!! note "Coming from Physiotrack?"
     The Python package is now imported as `pysen2sem`. `import physiotrack` still works
@@ -184,6 +192,27 @@ wrist-motion plot, and colorized monocular depth.*
 
 *Contactless rPPG: a single SegFace pass yields the face parsing and skin ROI that
 drive the live blood-volume-pulse signal and the derived heart rate.*
+
+![Face analysis stages on one frame of a video](images/face_analysis_video.jpg)
+
+*Face analysis in the `Video` pipeline: for each tracked face, the outline of the
+478-point face mesh, the head orientation axes, the 3D gaze direction (yellow arrow) and
+the expression category with its score. See the [face guide](guides/face.md).*
+
+![Camera motion separated from head motion in two diagnostic clips](images/camera_vs_head_motion.jpg)
+
+*Who is moving, the head or the camera? Top: the camera moves and the person stays
+still. Bottom: the camera is fixed and the head moves. See the
+[camera-motion guide](guides/camera-motion.md).*
+
+![Development preview of face dynamics](images/face_dynamics_preview.jpg)
+
+**In development, not part of the released API.** *Face dynamics: for each tracked
+face, the preview shows eye opening, blinks, eye closure over time, head pose and
+movements of the face, measured without facial landmarks. It describes movements of the
+face and does not label emotions.*
+
+The people in these three figures are computer-generated. No real person is shown.
 
 ---
 
@@ -206,3 +235,4 @@ drive the live blood-volume-pulse signal and the derived heart rate.*
 - **Task guides:** the [Guides](guides/index.md) section teaches each subsystem.
 - **Every symbol:** the [API Reference](api/index.md) is generated from source.
 - **Weights & presets:** browse the [Model Zoo](model-zoo.md).
+- **What comes next:** the [Roadmap](roadmap.md).

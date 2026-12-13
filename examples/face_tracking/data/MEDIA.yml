@@ -1,14 +1,8 @@
-schema_version: 1
+schema_version: 2
 provenance:
   media_type: synthetic video
   generation_tool: Google Gemini
-  visual_generation_model:
-    name: Nano Banana 2
-    official_name: Gemini 3.1 Flash Image
-    model_id: gemini-3.1-flash-image
-    scope: people and scene imagery
-  video_generation_model: not recorded
-  generation_date: "2026-08-13"
+  model_and_date_details: see individual media entries
   confirmed_by: project contributor
   people_and_faces:
     entirely_computer_generated: true
@@ -38,6 +32,13 @@ media:
   - file: students_face_tracking.mp4
     scene: two students at a library table
     origin: generated through Google Gemini and supplied by project contributor
+    generation_date: "2026-08-13"
+    visual_generation_model:
+      name: Nano Banana 2
+      official_name: Gemini 3.1 Flash Image
+      model_id: gemini-3.1-flash-image
+      scope: people and scene imagery
+    video_generation_model: not recorded
     original_filename: POV_scene_of_students_work_1.mp4
     sha256: eb2c29968ae723447a35b8f76cead3cc25b20ea418a99a6480b03dc46abd83fa
     ground_truth_annotations: false
@@ -46,10 +47,53 @@ media:
     fps: 24
     frames: 240
     duration_seconds: 10.0
+  - file: static_person_camera_moved.mp4
+    scene: seated central person intended static while the POV camera moves
+    diagnostic_intent:
+      subject_motion: static except natural blinking
+      camera_motion_sequence:
+        - horizontal left and return to centre
+        - horizontal right and return to centre
+        - vertical up and down
+        - diagonal top-left
+        - diagonal top-right
+      primary_challenge: foreground/background depth parallax under camera translation
+    origin: generated through Google Gemini and supplied by project contributor
+    generation_date: not recorded
+    visual_generation_model: not recorded
+    video_generation_model: not recorded
+    sha256: 8f0675b1813454ac88841d9b93b99d34a8af41222452eb022d96a387dc3f0036
+    ground_truth_annotations: false
+    width: 1280
+    height: 720
+    fps: 24
+    frames: 240
+    duration_seconds: 10.005
+  - file: static_camera_person_head_motion.mp4
+    scene: fixed classroom camera with a seated central person moving the head
+    diagnostic_intent:
+      camera_motion: static
+      subject_motion_axes:
+        - pitch
+        - yaw
+        - roll
+      primary_challenge: preserve foreground motion while suppressing background jitter
+    origin: generated through Google Gemini and supplied by project contributor
+    generation_date: not recorded
+    visual_generation_model: not recorded
+    video_generation_model: not recorded
+    sha256: d75db1d70c671b14271c4d3b77d0f790c72664c4e80d1a458253994dab5c86d1
+    ground_truth_annotations: false
+    width: 1280
+    height: 720
+    fps: 24
+    frames: 240
+    duration_seconds: 10.005
 redistribution_review_required: false
 note: >-
-  This is an unlabelled didactic example, not benchmark data. The provenance and
+  These are unlabelled diagnostic examples, not benchmark ground truth. The provenance and
   synthetic-person statements are declarations supplied by the project contributor.
-  Nano Banana 2 is an image model, so no unrecorded video-animation model is
-  attributed to it. SynthID was not independently checked with the Gemini
+  Nano Banana 2 is an image model, so no unrecorded video-animation model or model for
+  the two newer clips is attributed to it. Scenario labels record prompt intent rather
+  than measured motion. SynthID was not independently checked with the Gemini
   verification tool when this manifest was written.

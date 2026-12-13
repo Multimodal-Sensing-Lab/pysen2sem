@@ -83,7 +83,11 @@ markdown_extensions:
       line_spans: __span
       pygments_lang_class: true
   - pymdownx.inlinehilite
-  - pymdownx.snippets
+  # The roadmap page and the stage table are read from README.md, so there is one
+  # copy of each. check_paths makes the strict build fail if a snippet is missing.
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
   - pymdownx.superfences:
       custom_fences:
         # Without this, ```mermaid blocks render as plain code, so the docs site
@@ -105,6 +109,8 @@ markdown_extensions:
   - pymdownx.keys
   - pymdownx.mark
   - pymdownx.tilde
+  - pymdownx.tasklist:
+      custom_checkbox: true
   - pymdownx.arithmatex:
       generic: true
 
@@ -172,9 +178,11 @@ nav:
       - Face Detection & Tracking Examples: guides/face-examples.md
       - Face Detection & Tracking Validation: guides/face-validation.md
       - Tracking: guides/tracking.md
+      - Camera Motion & Compensated Tracks: guides/camera-motion.md
       - Video Pipeline: guides/video.md
       - Signals (rPPG · Motion · ROM): guides/signals.md
   - Model Zoo: model-zoo.md
+  - Roadmap: roadmap.md
   - API Reference:
       - api/index.md
       - Predictors:

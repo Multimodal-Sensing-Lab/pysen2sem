@@ -174,6 +174,11 @@ Installing the FFmpeg command-line program does not automatically change the cod
 compiled into `opencv-python`; use an OpenCV build appropriate for the platform when
 you require a specific encoder.
 
+Some FFmpeg backends print low-level H.264 errors such as `Could not find a valid
+device` during that probe even though the subsequent `mp4v` fallback succeeds. To skip
+the probe, construct the pipeline with `Video(..., output_codec="mp4v")`. Use
+`output_codec="avc1"` to require H.264, or `output_codec="auto"`/`None` for fallback.
+
 Annotated outputs never copy source audio.
 
 ## Common problems

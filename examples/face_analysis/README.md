@@ -30,12 +30,19 @@ The script prints each face's head pose, expression, image quality, eye aspect r
 mouth aspect ratio, iris position and gaze, and saves the annotated image and the
 `Result` JSON (with the face meshes) to `results/`.
 
+![Face stages on the bundled two-person image](../../docs/images/face_analysis_image.jpg)
+
 ## A video
 
 ```bash
 python examples/face_analysis/analyze_video.py
 python examples/face_analysis/analyze_video.py --input path/to/clip.mp4 --device cuda --gaze
 ```
+
+`--device cuda` moves the expression stage to the GPU as well, and that stage needs
+`onnxruntime-gpu`. With the default `onnxruntime` build, run the script on the CPU.
+
+![Face stages on one frame of the bundled clip](../../docs/images/face_analysis_video.jpg)
 
 `Video` detects and tracks the faces and runs the stages on every frame
 (`face_stages=[...]`). The script then uses the face signals on the returned

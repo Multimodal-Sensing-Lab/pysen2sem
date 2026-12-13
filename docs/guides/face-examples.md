@@ -7,7 +7,7 @@ what did it return, and how can those results be inspected outside Python?
 | Example | Input | Main outputs |
 | --- | --- | --- |
 | [`examples/face_detection`](https://github.com/Multimodal-Sensing-Lab/pysen2sem/tree/main/examples/face_detection) | four scene images | annotated PNGs, per-image JSON, `summary.csv`, `run.json` |
-| [`examples/face_tracking`](https://github.com/Multimodal-Sensing-Lab/pysen2sem/tree/main/examples/face_tracking) | one 10-second clip | annotated MP4, per-frame JSON, track CSV |
+| [`examples/face_tracking`](https://github.com/Multimodal-Sensing-Lab/pysen2sem/tree/main/examples/face_tracking) | three 10-second clips | annotated motion MP4, per-frame JSON, track and motion CSVs |
 | [`examples/face_analysis`](https://github.com/Multimodal-Sensing-Lab/pysen2sem/tree/main/examples/face_analysis) | the selfie image and the clip | every face stage on an image; per-face blinks and mouth motion over the video |
 
 The generated `results/` directories are ignored by Git. Run the scripts locally,
@@ -16,8 +16,10 @@ inference run.
 
 !!! info "Synthetic example assets"
     The contributor confirms that the bundled visuals were generated through Google
-    Gemini on August 13, 2026, with their people and scene imagery created using Nano
-    Banana 2 (Gemini 3.1 Flash Image). They depict no real living people and are
+    Gemini. The original assets were generated on August 13, 2026, with their people
+    and scene imagery created using Nano Banana 2 (Gemini 3.1 Flash Image); exact
+    model/date details for two newer motion-diagnostic clips were not recorded. They
+    depict no real living people and are
     included for research, evaluation, testing, and documentation. The media is
     dedicated under CC0 1.0 Universal for any copyright and related rights held by
     the contributor; code and documentation remain GPL-3.0-or-later.
@@ -135,6 +137,11 @@ Add `--show` only when a desktop window is available:
 ```bash
 python examples/face_tracking/track_faces.py --device cuda
 python examples/face_tracking/track_faces.py --input path/to/video.mp4 --show
+python examples/face_tracking/track_faces.py --motion-overlay-position bottom_right
+python examples/face_tracking/track_faces.py --track-motion-signal cumulative
+python examples/face_tracking/track_faces.py --camera-horizontal-fov 68 --codec mp4v
+python examples/face_tracking/track_faces.py --strict-affine-compensation \
+  --output-dir examples/face_tracking/results/strict_affine
 ```
 
 This is **tracking by detection**, and it is plain composition of two predictors
@@ -144,15 +151,37 @@ through the core [`Video`][pysen2sem.Video] pipeline — the same pattern as
 ```python
 detector = s2s.Face(model=..., conf=..., iou=..., device=...)
 tracker  = s2s.Tracker(s2s.TrackerConfig(tracker_type="ocsort", classes=[0]))
-video    = s2s.Video(source=..., detector=detector, tracker=tracker, output_dir=...)
+video    = s2s.Video(
+    source=...,
+    detector=detector,
+    tracker=tracker,
+    output_dir=...,
+    output_codec="mp4v",
+    camera_motion=True,
+    camera_horizontal_fov_degrees=70.0,
+    camera_stationary_translation_threshold_px=1.0,
+    camera_stationary_rotation_threshold_degrees=0.05,
+    camera_stationary_scale_threshold=0.001,
+    foreground_parallax_compensation=True,
+    track_residual_deadband_px=0.75,
+    plot_camera_motion=True,
+    camera_motion_position="bottom_right",
+    plot_track_motion=True,
+    track_motion_signal="delta",
+    track_motion_position="bottom_right",
+)
 results  = video.run(output_video, output_json)
 ```
 
 `Video` runs the face detector per frame, feeds the boxes to the stateful tracker,
-draws IDs and trails, writes the annotated video (H.264 when available, MPEG-4
-otherwise), and returns one [`FrameResult`][pysen2sem.FrameResult] per frame whose
-instances carry persistent track `id`s (`task="track"`). The script then derives a
-per-track CSV from those results in a few lines.
+estimates the dominant background image transform, and separates each tracked
+face-centre displacement into camera-predicted and residual components. It draws IDs,
+trails, a normalized per-frame residual-face-motion plot, and a camera-motion plot
+containing background X/Y pixels plus equivalent yaw/pitch/roll. Both panels use the
+bottom-right stack by default. It writes the annotated video with `mp4v` by default and returns one
+[`FrameResult`][pysen2sem.FrameResult] per frame whose instances carry persistent
+track `id`s (`task="track"`). The script then derives track and motion CSVs from those
+results.
 
 The face count and active-track count can differ. A new detector box may need a few
 frames before a tracker reports it, and a tracker may temporarily retain an object
@@ -162,9 +191,11 @@ through a missed detection.
 
 | Output | Contents |
 | --- | --- |
-| `*_tracked.mp4` | boxes, temporary IDs, and trails; source audio is not copied |
-| `*_result.json` | the serialized [`VideoResults`][pysen2sem.VideoResults] — one record per frame with `frame_id`, `timestamp`, and tracked `instances` |
+| `*_tracked_motion.mp4` | boxes, temporary IDs, trails, adjusted per-frame face ΔX/ΔY (or cumulative trajectory), and camera pixel/angle plots; source audio is not copied |
+| `*_motion_result.json` | serialized [`VideoResults`][pysen2sem.VideoResults] with tracked `instances` and `motion` per frame |
 | `*_tracks.csv` | one row per active track per frame: time, ID, box, confidence and class |
+| `*_camera_motion.csv` | one row per frame: fit validity, background X/Y, image rotation/scale, equivalent yaw/pitch/roll, calibration metadata and feature/inlier counts |
+| `*_face_motion.csv` | one row per tracked face per frame: observed and affine-camera motion, raw affine residual, effective camera/parallax/noise adjustments, method, and final residual signals |
 
 One JSON frame record has this shape:
 
@@ -175,13 +206,91 @@ One JSON frame record has this shape:
   "task": "track",
   "instances": [
     {"box": [100.0, 120.0, 180.0, 220.0], "confidence": 0.94, "cls": 0, "id": 1}
-  ]
+  ],
+  "motion": {
+    "camera": {
+      "valid": true,
+      "dx_px": 2.1,
+      "dy_px": -0.8,
+      "scale": 1.001,
+      "yaw_degrees": -0.11,
+      "pitch_degrees": -0.04,
+      "roll_degrees": -0.12,
+      "angle_method": "horizontal_fov_degrees"
+    },
+    "tracks": [{
+      "track_id": 1,
+      "camera_delta_px": [2.1, -0.8],
+      "raw_residual_delta_px": [0.8, 0.3],
+      "stationary_adjustment_px": [0.0, 0.0],
+      "parallax_adjustment_px": [0.3, 0.1],
+      "compensation_method": "affine+aligned_parallax",
+      "residual_delta_px": [0.5, 0.2]
+    }]
+  }
 }
 ```
 
 This is the same per-frame schema every `Video` pipeline produces (see the
 [Video guide](video.md)), so the output feeds any tooling that already consumes
 PySen2Sem results.
+
+### Camera-compensated face motion
+
+For the previous centre $p_{t-1}$, current centre $p_t$, and robust background affine
+transform $A_t$, the strict residual is $p_t - A_t p_{t-1}$. The JSON and CSV retain
+that `raw_residual_delta_px` plus the observed delta, affine prediction, any aligned
+parallax/noise adjustment, the effective attributed camera component, and the final
+residual. This makes the example's heuristic auditable. Normalized X uses image width;
+normalized Y uses image height. A separate residual log-scale signal compares face-box
+size change with the global affine zoom.
+
+The example plots per-frame final ΔX/ΔY by default so a short error does not integrate
+into a permanently shifted trajectory. Use `--track-motion-signal cumulative` when an
+adjusted position trace is preferred. Both forms remain in CSV/JSON regardless of the
+overlay choice.
+
+The runnable example classifies reliable sub-pixel background drift as stationary,
+uses a detector-noise deadband, and can attribute aligned foreground residual to depth
+parallax during strong camera translation. Run `--strict-affine-compensation` to
+disable all three. The library API keeps them disabled by default.
+
+The foreground adjustment can remove genuine subject motion parallel to the camera,
+because that motion and depth parallax are ambiguous in monocular video. It remains a
+2-D heuristic, not calibrated 3-D displacement or a biometric measurement. Raw fields
+are deliberately retained for analyses where the ambiguity matters.
+
+The camera panel's upper axis is direct image motion in pixels/frame. Its lower axis is
+in degrees: roll is the opposite of apparent background rotation, while yaw/pitch use
+the focal length derived from `--camera-horizontal-fov`. The bundled clips' default
+70° field of view is explicitly assumed because the synthetic sources are uncalibrated.
+Camera translation and parallax can mimic yaw/pitch, so these values are equivalent
+image-motion angles, not recovered 3-D camera pose. Replace 70° with your lens's actual
+field of view, or use `camera_focal_length_px=(fx, fy)` in the library API.
+
+For the full equations, sign conventions, validity rules, panel-position arguments,
+and H.264 troubleshooting, see
+[Camera Motion and Compensated Tracks](camera-motion.md).
+
+### Opposite motion diagnostics
+
+Two bundled clips exercise complementary cases:
+
+```bash
+python examples/face_tracking/track_faces.py --model n_face \
+  --input examples/face_tracking/data/static_person_camera_moved.mp4
+python examples/face_tracking/track_faces.py --model n_face \
+  --input examples/face_tracking/data/static_camera_person_head_motion.mp4
+```
+
+The first intends a still central subject while the camera moves left/right,
+up/down, and diagonally. The second intends a fixed camera while the subject makes
+clear pitch/yaw/roll head movements. The generation intent is useful for regression
+inspection, but neither clip contains measured camera or head-pose ground truth; small
+synthetic shimmer and geometrically inconsistent motion can occur. The
+[example README](https://github.com/Multimodal-Sensing-Lab/pysen2sem/tree/main/examples/face_tracking#motion-diagnostic-clips)
+records the full sequence, strict-versus-adjusted reference measurements, and media
+provenance.
 
 !!! warning "A track ID is not identity recognition"
     An ID is a temporary association inside one tracker run. It can change after a
@@ -210,3 +319,11 @@ pip install "pysen2sem[face]"
 python examples/face_analysis/analyze_image.py
 python examples/face_analysis/analyze_video.py --gaze
 ```
+
+![Face analysis stages on one frame of the tracking clip](../images/face_analysis_video.jpg)
+
+*One frame of the annotated video written by `analyze_video.py --gaze`: face boxes, the
+outline of the face mesh, the head orientation axes, the gaze direction (yellow arrow)
+and the expression category with its score. The small faces in the background receive
+low scores. This is a qualitative illustration on a computer-generated clip, not an
+accuracy result.*

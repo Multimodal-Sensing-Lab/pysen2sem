@@ -16,6 +16,7 @@ Import from the subsystem namespace:
 ```python
 from pysen2sem.signals import (
     POS, HeartRateEstimator, FaceSkinExtractor, bvp_to_hr,   # rPPG
+    CameraMotionEstimator, CameraMotionAnalyzer,             # camera / tracks
     joint_angles, compute_rom_angles, extract_keypoints_sequence,  # motion / ROM
     bandpass_filter, z_score_normalize, compute_plv,          # DSP / metrics
 )
@@ -33,6 +34,7 @@ from pysen2sem.signals import (
 | HRV | [`compute_hrv`][pysen2sem.signals.compute_hrv], [`hrv_time`][pysen2sem.signals.hrv_time], `hrv_frequency`, `hrv_nonlinear` | RMSSD/SDNN/pNN50/SD1/SD2/LF-HF | [Heart-Rate Variability](#heart-rate-variability-hrv) |
 | Respiration | [`respiration_from_pulse`][pysen2sem.signals.respiration_from_pulse], [`respiration_from_motion`][pysen2sem.signals.respiration_from_motion] | breaths/min | [Respiration](#respiration) |
 | HRV / respiration overlays | [`HRVPlotter`][pysen2sem.signals.HRVPlotter], [`RespirationPlotter`][pysen2sem.signals.RespirationPlotter] | on-frame panels | [HRV](#heart-rate-variability-hrv) · [Respiration](#respiration) |
+| Camera / compensated tracks | [`CameraMotionEstimator`][pysen2sem.signals.CameraMotionEstimator], [`CameraMotionAnalyzer`][pysen2sem.signals.CameraMotionAnalyzer] | background pixels/angles and per-track residuals | [Camera-motion guide](camera-motion.md) |
 | Keypoint sequences | [`extract_keypoints_sequence`][pysen2sem.signals.extract_keypoints_sequence], centroids | pandas DataFrames | [Motion, Joint Angles & ROM](#motion-features-joint-angles-rom) |
 | Motion features | [`compute_all_motion_features`][pysen2sem.signals.compute_all_motion_features] | velocity / accel / angles | [Motion, Joint Angles & ROM](#motion-features-joint-angles-rom) |
 | Joint angles | [`joint_angles`][pysen2sem.signals.joint_angles], [`compute_all_joint_angles`][pysen2sem.signals.compute_all_joint_angles] | angles (see the [units note](#warning-degrees-vs-radians)) | [Motion, Joint Angles & ROM](#motion-features-joint-angles-rom) |
