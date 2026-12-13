@@ -2,162 +2,170 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/model-zoo/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://multimodal-sensing-lab.github.io/pysen2sem/roadmap/</loc>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/core/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/depth/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/detection/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/face/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/models/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/pose-postprocessing/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/pose/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/pose3d/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/results/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/segmentation/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/tracking/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/utils/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/video/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/signals/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/signals/evaluate/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/signals/face/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/signals/filters/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/signals/motion/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/signals/normalize/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/signals/plotting/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/api/signals/rppg/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/getting-started/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/getting-started/concepts/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/getting-started/installation/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/getting-started/quickstart/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
+    </url>
+    <url>
+         <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/camera-motion/</loc>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/depth/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/detection/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/face-examples/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/face-validation/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/face/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/pose/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/pose3d/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/segmentation/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/signals/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/tracking/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
     <url>
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/video/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-13</lastmod>
     </url>
 </urlset>

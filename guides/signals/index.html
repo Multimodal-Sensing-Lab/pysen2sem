@@ -325,6 +325,25 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="../../roadmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
     
     
       <li class="md-tabs__item">
@@ -597,6 +616,8 @@
       
         
           
+        
+      
         
       
         
@@ -917,6 +938,34 @@
     
   
     Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera Motion & Compensated Tracks
   
 
     
@@ -1308,6 +1357,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -1346,7 +1422,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1368,14 +1444,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1421,10 +1497,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
@@ -1442,8 +1518,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1865,7 +1941,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1887,14 +1963,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_10" id="__nav_5_10_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_10" id="__nav_6_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_10">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2411,9 +2487,10 @@ wrappers you can drop onto any video frame.</p>
 <p>Import from the subsystem namespace:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">POS</span><span class="p">,</span> <span class="n">HeartRateEstimator</span><span class="p">,</span> <span class="n">FaceSkinExtractor</span><span class="p">,</span> <span class="n">bvp_to_hr</span><span class="p">,</span>   <span class="c1"># rPPG</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">joint_angles</span><span class="p">,</span> <span class="n">compute_rom_angles</span><span class="p">,</span> <span class="n">extract_keypoints_sequence</span><span class="p">,</span>  <span class="c1"># motion / ROM</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">bandpass_filter</span><span class="p">,</span> <span class="n">z_score_normalize</span><span class="p">,</span> <span class="n">compute_plv</span><span class="p">,</span>          <span class="c1"># DSP / metrics</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">CameraMotionEstimator</span><span class="p">,</span> <span class="n">CameraMotionAnalyzer</span><span class="p">,</span>             <span class="c1"># camera / tracks</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">joint_angles</span><span class="p">,</span> <span class="n">compute_rom_angles</span><span class="p">,</span> <span class="n">extract_keypoints_sequence</span><span class="p">,</span>  <span class="c1"># motion / ROM</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">bandpass_filter</span><span class="p">,</span> <span class="n">z_score_normalize</span><span class="p">,</span> <span class="n">compute_plv</span><span class="p">,</span>          <span class="c1"># DSP / metrics</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
 </span></code></pre></div>
 <h2 id="what-the-subsystem-provides">What the subsystem provides<a class="headerlink" href="#what-the-subsystem-provides" title="Permanent link">&para;</a></h2>
 <table>
@@ -2473,6 +2550,12 @@ wrappers you can drop onto any video frame.</p>
 <td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HRVPlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.HRVPlotter"><code>HRVPlotter</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;RespirationPlotter&lt;/span&gt;" href="../../api/signals/plotting/#pysen2sem.signals.RespirationPlotter"><code>RespirationPlotter</code></a></td>
 <td>on-frame panels</td>
 <td><a href="#heart-rate-variability-hrv">HRV</a> · <a href="#respiration">Respiration</a></td>
+</tr>
+<tr>
+<td>Camera / compensated tracks</td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;CameraMotionEstimator&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.CameraMotionEstimator"><code>CameraMotionEstimator</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;CameraMotionAnalyzer&lt;/span&gt;" href="../../api/signals/motion/#pysen2sem.signals.CameraMotionAnalyzer"><code>CameraMotionAnalyzer</code></a></td>
+<td>background pixels/angles and per-track residuals</td>
+<td><a href="../camera-motion/">Camera-motion guide</a></td>
 </tr>
 <tr>
 <td>Keypoint sequences</td>

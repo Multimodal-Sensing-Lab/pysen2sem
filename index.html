@@ -323,6 +323,25 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="roadmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
     
     
       <li class="md-tabs__item">
@@ -732,6 +751,8 @@
       
         
       
+        
+      
     
     
     
@@ -1045,6 +1066,34 @@
   
   
     <li class="md-nav__item">
+      <a href="guides/camera-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera Motion & Compensated Tracks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="guides/video/" class="md-nav__link">
         
   
@@ -1134,6 +1183,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -1172,7 +1248,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1194,14 +1270,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1247,10 +1323,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
@@ -1268,8 +1344,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1691,7 +1767,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_10" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1713,14 +1789,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_10" id="__nav_5_10_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_10" id="__nav_6_10_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_10">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2072,9 +2148,10 @@ The camera pipeline is the released core
 (see <a href="#scope-and-direction">Scope and direction</a>).</p>
 <p>Today PySen2Sem turns ordinary monocular RGB video into interpretable human-state
 signals: person and face <strong>detection</strong>, 2D and 3D <strong>pose</strong>, instance and face-part
-<strong>segmentation</strong>, monocular <strong>depth</strong>, <strong>head orientation / gaze</strong>, multi-object
-<strong>tracking</strong>, and physiological / motion <strong>signals</strong> (rPPG heart rate, joint angles,
-clinical range-of-motion). Every subsystem works standalone through the same
+<strong>segmentation</strong>, monocular <strong>depth</strong>, <strong>face analysis</strong> (head orientation, face mesh,
+expression, gaze, blinks), multi-object <strong>tracking</strong>, <strong>camera motion</strong>, and
+physiological / motion <strong>signals</strong> (rPPG heart rate, joint angles, clinical
+range-of-motion). Every subsystem works standalone through the same
 <code>.predict()</code> call, and the <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Video&lt;/span&gt;" href="api/video/#pysen2sem.Video"><code>Video</code></a> orchestrator wires them into
 an end-to-end pipeline.</p>
 <p><a href="https://youtu.be/DFVYfZCk3t4"><img alt="PySen2Sem multi-task inference" src="images/vr_human_analysis.jpg" /></a></p>
@@ -2147,9 +2224,10 @@ for PyTorch/CUDA setup and the optional video codec.</p>
 <p><a href="guides/depth/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Depth guide</a></p>
 </li>
 <li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 11.75A1.25 1.25 0 0 0 7.75 13 1.25 1.25 0 0 0 9 14.25 1.25 1.25 0 0 0 10.25 13 1.25 1.25 0 0 0 9 11.75m6 0A1.25 1.25 0 0 0 13.75 13 1.25 1.25 0 0 0 15 14.25 1.25 1.25 0 0 0 16.25 13 1.25 1.25 0 0 0 15 11.75M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18a8 8 0 0 1-8-8 4 4 0 0 1 0-.86 10.05 10.05 0 0 0 5.26-5.37A9.99 9.99 0 0 0 17.42 10c.76 0 1.51-.09 2.25-.26 1.25 4.26-1.17 8.69-5.41 9.93-.76.22-1.5.33-2.26.33M0 2a2 2 0 0 1 2-2h4v2H2v4H0zm24 20a2 2 0 0 1-2 2h-4v-2h4v-4h2zM2 24a2 2 0 0 1-2-2v-4h2v4h4v2zM22 0a2 2 0 0 1 2 2v4h-2V2h-4V0z"/></svg></span> <strong>Face &amp; Orientation</strong></p>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 11.75A1.25 1.25 0 0 0 7.75 13 1.25 1.25 0 0 0 9 14.25 1.25 1.25 0 0 0 10.25 13 1.25 1.25 0 0 0 9 11.75m6 0A1.25 1.25 0 0 0 13.75 13 1.25 1.25 0 0 0 15 14.25 1.25 1.25 0 0 0 16.25 13 1.25 1.25 0 0 0 15 11.75M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18a8 8 0 0 1-8-8 4 4 0 0 1 0-.86 10.05 10.05 0 0 0 5.26-5.37A9.99 9.99 0 0 0 17.42 10c.76 0 1.51-.09 2.25-.26 1.25 4.26-1.17 8.69-5.41 9.93-.76.22-1.5.33-2.26.33M0 2a2 2 0 0 1 2-2h4v2H2v4H0zm24 20a2 2 0 0 1-2 2h-4v-2h4v-4h2zM2 24a2 2 0 0 1-2-2v-4h2v4h4v2zM22 0a2 2 0 0 1 2 2v4h-2V2h-4V0z"/></svg></span> <strong>Face analysis</strong></p>
 <hr />
-<p>Face detection plus 3D head orientation (yaw / pitch / roll) via 6DRepNet360.</p>
+<p>Face detection, then per-face stages: head orientation, 478-point face mesh,
+expression, 3D gaze, quality and blinks.</p>
 <p><a href="guides/face/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Face guide</a></p>
 </li>
 <li>
@@ -2157,6 +2235,12 @@ for PyTorch/CUDA setup and the optional video codec.</p>
 <hr />
 <p>Persistent IDs across frames — OC-SORT · ByteTrack · StrongSORT · BoostTrack.</p>
 <p><a href="guides/tracking/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Tracking guide</a></p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m8 3a5 5 0 0 0-5 5 5 5 0 0 0 5 5 5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 2a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3"/></svg></span> <strong>Camera motion</strong></p>
+<hr />
+<p>Motion of the image background, and tracks with the camera motion removed.</p>
+<p><a href="guides/camera-motion/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"/></svg></span> Camera-motion guide</a></p>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 4v9.81c-.88-.51-1.9-.81-3-.81-3.31 0-6 2.69-6 6 0 .34.04.67.09 1H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1l2 4h3L8 4h2l2 4h3l-2-4h2l2 4h3l-2-4zm-5 18 5-3-5-3z"/></svg></span> <strong>Video pipeline</strong></p>
@@ -2174,44 +2258,53 @@ for PyTorch/CUDA setup and the optional video codec.</p>
 </div>
 <hr />
 <h2 id="scope-and-direction">Scope and direction<a class="headerlink" href="#scope-and-direction" title="Permanent link">&para;</a></h2>
-<p>PySen2Sem is under active development. This table separates what is released from what
-we are working on.</p>
+<p>PySen2Sem is under active development. It is organized as five stages behind one
+interface. This table separates what is released from what we are working on.</p>
 <table>
 <thead>
 <tr>
-<th></th>
-<th>Status</th>
-<th>Content</th>
+<th>Stage</th>
+<th>What it does</th>
+<th>Released</th>
+<th>In development or planned</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>RGB video</strong></td>
-<td>Released</td>
-<td>Everything documented on this site</td>
+<td><strong>1. Capture</strong></td>
+<td>Reads the sensors</td>
+<td>RGB video: files, RTSP streams, live cameras, single images</td>
+<td>Depth and thermal cameras, LiDAR, radio-frequency sensors (radar, Wi-Fi), audio, wearables and other contact sensors, sensors that describe the room</td>
 </tr>
 <tr>
-<td><strong>Face analysis</strong></td>
-<td>Released, being extended</td>
-<td>Additional face stages and their validation on public benchmarks</td>
+<td><strong>2. Measure</strong></td>
+<td>Extracts signals and cues with units, one time series per person</td>
+<td>Detection, multi-object tracking, 2D and 3D pose with viewpoint canonicalization, segmentation, monocular depth estimation, face analysis (head orientation, face mesh, expression, gaze, blinks), camera motion, rPPG heart rate, HRV, respiration, joint angles and range of motion</td>
+<td>Face dynamics, a quality index for every signal, measurements from the other sensors</td>
 </tr>
 <tr>
-<td><strong>Other sensing modalities</strong></td>
-<td>Planned</td>
-<td>Depth and thermal cameras, radio-frequency sensors (radar, Wi-Fi), wearables, audio</td>
+<td><strong>3. Represent</strong></td>
+<td>Describes the signals with features</td>
+<td>Motion features and face signals</td>
+<td>Handcrafted features, learned features and features of the measurement conditions, side by side</td>
 </tr>
 <tr>
-<td><strong>Analysis modules</strong></td>
-<td>Planned</td>
-<td>Machine learning on the extracted signals: supervised and unsupervised learning, clustering</td>
+<td><strong>4. Learn</strong></td>
+<td>Applies machine learning to the features</td>
+<td></td>
+<td>Supervised and unsupervised learning, clustering, sensor fusion</td>
 </tr>
 <tr>
-<td><strong>Outputs for AI systems</strong></td>
-<td>Planned</td>
-<td>Structured results that language models and agents can read directly</td>
+<td><strong>5. Deliver</strong></td>
+<td>Gives results to people and to AI systems</td>
+<td>Annotated video and JSON time series</td>
+<td>Structured outputs that language models and agents can read directly, each value with its quality</td>
 </tr>
 </tbody>
 </table>
+<p>Everything documented on this site is released and works on monocular RGB video. The
+<a href="roadmap/">roadmap</a> lists the planned entries one by one, together with the
+publications of our group that they come from.</p>
 <div class="admonition note">
 <p class="admonition-title">Coming from Physiotrack?</p>
 <p>The Python package is now imported as <code>pysen2sem</code>. <code>import physiotrack</code> still works
@@ -2227,6 +2320,20 @@ wrist-motion plot, and colorized monocular depth.</em></p>
 <p><img alt="Contactless rPPG heart-rate overlay" src="images/rppg_heartrate_overlay.png" /></p>
 <p><em>Contactless rPPG: a single SegFace pass yields the face parsing and skin ROI that
 drive the live blood-volume-pulse signal and the derived heart rate.</em></p>
+<p><img alt="Face analysis stages on one frame of a video" src="images/face_analysis_video.jpg" /></p>
+<p><em>Face analysis in the <code>Video</code> pipeline: for each tracked face, the outline of the
+478-point face mesh, the head orientation axes, the 3D gaze direction (yellow arrow) and
+the expression category with its score. See the <a href="guides/face/">face guide</a>.</em></p>
+<p><img alt="Camera motion separated from head motion in two diagnostic clips" src="images/camera_vs_head_motion.jpg" /></p>
+<p><em>Who is moving, the head or the camera? Top: the camera moves and the person stays
+still. Bottom: the camera is fixed and the head moves. See the
+<a href="guides/camera-motion/">camera-motion guide</a>.</em></p>
+<p><img alt="Development preview of face dynamics" src="images/face_dynamics_preview.jpg" /></p>
+<p><strong>In development, not part of the released API.</strong> <em>Face dynamics: for each tracked
+face, the preview shows eye opening, blinks, eye closure over time, head pose and
+movements of the face, measured without facial landmarks. It describes movements of the
+face and does not label emotions.</em></p>
+<p>The people in these three figures are computer-generated. No real person is shown.</p>
 <hr />
 <div class="admonition info">
 <p class="admonition-title">Inputs &amp; hardware</p>
@@ -2249,6 +2356,7 @@ Signal Analysis (CMVS), University of Oulu.</p>
 <li><strong>Task guides:</strong> the <a href="guides/">Guides</a> section teaches each subsystem.</li>
 <li><strong>Every symbol:</strong> the <a href="api/">API Reference</a> is generated from source.</li>
 <li><strong>Weights &amp; presets:</strong> browse the <a href="model-zoo/">Model Zoo</a>.</li>
+<li><strong>What comes next:</strong> the <a href="roadmap/">Roadmap</a>.</li>
 </ul>
 
 
