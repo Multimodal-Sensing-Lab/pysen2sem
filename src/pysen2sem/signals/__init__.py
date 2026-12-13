@@ -206,6 +206,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from .plotting import (
+        CameraMotionPlotter,
         HRVPlotter,
         HeartRatePlotter,
         JointAnglePlotter,
@@ -213,6 +214,14 @@ if TYPE_CHECKING:
         RPPGPlotter,
         RealTimePlotter,
         RespirationPlotter,
+        TrackedMotionPlotter,
+    )
+    from .motion.camera import (
+        CameraMotion,
+        CameraMotionAnalyzer,
+        CameraMotionEstimator,
+        CameraMotionFrame,
+        TrackMotion,
     )
     from .ppg.skin import FaceParsing, FaceSkinExtractor
 
@@ -225,6 +234,14 @@ _LAZY_ATTRS = {
     "RPPGPlotter": ".plotting",
     "HRVPlotter": ".plotting",
     "RespirationPlotter": ".plotting",
+    "CameraMotionPlotter": ".plotting",
+    "TrackedMotionPlotter": ".plotting",
+    # camera/background motion and tracked-object residuals (OpenCV)
+    "CameraMotion": ".motion.camera",
+    "CameraMotionAnalyzer": ".motion.camera",
+    "CameraMotionEstimator": ".motion.camera",
+    "CameraMotionFrame": ".motion.camera",
+    "TrackMotion": ".motion.camera",
     # SegFace skin/face parsing (torch)
     "FaceSkinExtractor": ".ppg.skin",
     "FaceParsing": ".ppg.skin",

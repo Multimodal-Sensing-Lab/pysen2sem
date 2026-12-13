@@ -196,10 +196,14 @@ class TestEveryPanelFollowsTheProtocol:
         from pysen2sem.core.rom_skeleton_view import ROMSkeletonView
         from pysen2sem.signals.plotting._estimator_panel import EstimatorPanel
         from pysen2sem.signals.plotting.angle_plotter import JointAnglePlotter
+        from pysen2sem.signals.plotting.camera_motion_plotter import CameraMotionPlotter
         from pysen2sem.signals.plotting.keypoint_plotter import KeypointMotionPlotter
+        from pysen2sem.signals.plotting.tracked_motion_plotter import TrackedMotionPlotter
 
         classes = [DepthView, EgoVideoView, RadarView, ROMSkeletonView,
-                   EstimatorPanel, JointAnglePlotter, KeypointMotionPlotter]
+                   EstimatorPanel, JointAnglePlotter, CameraMotionPlotter,
+                   KeypointMotionPlotter,
+                   TrackedMotionPlotter]
         for cls in classes:
             assert issubclass(cls, PanelMixin), f"{cls.__name__} is not a PanelMixin"
             assert "attach_to_frame" not in vars(cls), \

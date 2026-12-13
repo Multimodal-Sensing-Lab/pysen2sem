@@ -74,6 +74,14 @@ cached.
 
     [:octicons-arrow-right-24: Tracking guide](tracking.md)
 
+- :material-camera:{ .lg .middle } **Camera Motion**
+
+    ---
+
+    Separate dominant background movement from tracked face/object trajectories.
+
+    [:octicons-arrow-right-24: Camera-motion guide](camera-motion.md)
+
 - :material-video:{ .lg .middle } **Video Pipeline**
 
     ---

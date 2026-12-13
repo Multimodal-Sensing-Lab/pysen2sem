@@ -27,6 +27,14 @@ waveforms, joint angles, and keypoint motion. See the [Signals guide](../../guid
 
 ::: pysen2sem.signals.KeypointMotionPlotter
 
+## CameraMotionPlotter
+
+::: pysen2sem.signals.CameraMotionPlotter
+
+## TrackedMotionPlotter
+
+::: pysen2sem.signals.TrackedMotionPlotter
+
 ## RealTimePlotter
 
 ::: pysen2sem.signals.RealTimePlotter

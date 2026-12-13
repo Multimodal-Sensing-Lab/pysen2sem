@@ -361,9 +361,10 @@ long as no `pysen2sem` directory exists next to it.
 > `python -m pip install -e ".[test,docs]"`. PyTorch stays a separate step because
 > CPU/CUDA/ROCm selection is machine-specific.
 
-> **Video codecs:** The `Video` pipeline tries H.264 first and falls back to MPEG-4 with a
-> warning. If neither encoder is available, install an OpenCV build with the codecs your
-> platform requires. See the [complete installation guide](https://multimodal-sensing-lab.github.io/pysen2sem/getting-started/installation/).
+> **Video codecs:** Automatic mode tries H.264 and falls back to MPEG-4 with a warning.
+> Pass `output_codec="mp4v"` to `Video(...)` to skip a noisy H.264 probe on systems
+> without that encoder. If neither encoder is available, install an OpenCV build with
+> the codecs your platform requires. See the [complete installation guide](https://multimodal-sensing-lab.github.io/pysen2sem/getting-started/installation/).
 
 ### Testing
 
@@ -411,9 +412,12 @@ python examples/face_analysis/analyze_video.py
 python examples/vr_detection/detect_vr_people.py
 ```
 
-They save annotated images/video plus CSV and JSON records. The
+They save annotated images/video plus CSV and JSON records. Face tracking includes
+opposite moving-camera and moving-head synthetic diagnostics, with raw affine and
+auditable stationary/parallax/noise-adjusted motion signals. The
 [face examples guide](https://multimodal-sensing-lab.github.io/pysen2sem/guides/face-examples/)
-explains the face outputs, while the
+and [camera-motion guide](https://multimodal-sensing-lab.github.io/pysen2sem/guides/camera-motion/)
+explain those outputs, while the
 [detection guide](https://multimodal-sensing-lab.github.io/pysen2sem/guides/detection/)
 distinguishes VR-head, VR-person, and generic-person boxes.
 

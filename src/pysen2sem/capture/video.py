@@ -27,6 +27,8 @@ from ..results import (FrameResult, Instance, Result, ResultMeta,
 
 logger = get_logger(__name__)
 
+_MOTION_PANEL_POSITIONS = ("top_right", "bottom_right")
+
 
 class Video:
     """High-level orchestrator that runs the full inference pipeline over a video.
@@ -38,7 +40,8 @@ class Video:
     frame, builds the requested side panels (keypoint-motion plot, joint-angle /
     ROM grids, ROM skeleton canvas, top-down radar view, depth view, ego-video
     view), writes an annotated output video, and returns / saves the per-frame
-    results as structured data.
+    results as structured data. Optional camera-motion panels show background pixel /
+    equivalent-angle signals and camera-compensated tracked-object trajectories.
 
     You attach models by passing already-constructed predictor instances to the
     constructor (``detector``, ``pose``, ``tracker`` ...); any left as ``None`` are
@@ -102,6 +105,7 @@ class Video:
                  depth=None,
                  ego_video: Optional[Union[str, Path]] = None,
                  output_dir: Optional[Union[str, Path]] = None,
+                 output_codec: Optional[str] = None,
                  fps: Optional[int] = None,
                  resize: Optional[Tuple[int, int]] = None,
                  rotate: bool = False,
@@ -112,6 +116,20 @@ class Video:
                  depth_colormap: str = 'inferno',
                  plot_keypoint: Optional[int] = None,
                  plot_keypoint_name: Optional[str] = None,
+                 camera_motion: bool = False,
+                 camera_focal_length_px: Optional[Union[float, Tuple[float, float]]] = None,
+                 camera_horizontal_fov_degrees: Optional[float] = None,
+                 camera_stationary_translation_threshold_px: float = 0.0,
+                 camera_stationary_rotation_threshold_degrees: float = 0.0,
+                 camera_stationary_scale_threshold: float = 0.0,
+                 foreground_parallax_compensation: bool = False,
+                 track_residual_deadband_px: float = 0.0,
+                 plot_camera_motion: bool = False,
+                 camera_motion_position: str = "top_right",
+                 plot_track_motion: bool = False,
+                 track_motion_ids: Optional[List[int]] = None,
+                 track_motion_signal: str = "cumulative",
+                 track_motion_position: str = "top_right",
                  plot_angles: bool = False,
                  angle_joints: Optional[List[str]] = None,
                  rom=None,
@@ -173,6 +191,10 @@ class Video:
                 overlay as a synchronized side view. Defaults to ``None``.
             output_dir (str | Path, optional): Directory for outputs; created if
                 missing. Defaults to ``None`` (uses the current working directory).
+            output_codec (str, optional): FourCC used for annotated videos, for
+                example ``"mp4v"`` or ``"avc1"``. ``None`` or ``"auto"`` tries
+                H.264 and falls back to MPEG-4. Choose ``"mp4v"`` to avoid probing an
+                unavailable H.264 backend. Defaults to ``None``.
             fps (int, optional): Target processing frame rate. Frames are subsampled
                 so roughly this many frames per source-second are processed and the
                 output video is written at this rate. Defaults to ``None`` (process
@@ -209,6 +231,52 @@ class Video:
                 (no motion plot).
             plot_keypoint_name (str, optional): Display label for the motion plot.
                 Defaults to ``None`` (falls back to ``"keypoint_<id>"``).
+            camera_motion (bool): If ``True``, estimate background camera translation,
+                roll and zoom from optical flow and add camera-compensated per-track
+                box-centre signals to each frame's ``motion`` output. Moving-object
+                detection boxes are excluded from the background fit. Defaults to
+                ``False``.
+            camera_focal_length_px (float | tuple[float, float], optional): Effective
+                focal length in pixels used to express image-centre translation as
+                equivalent camera yaw/pitch. A scalar means ``fx = fy``. Mutually
+                exclusive with ``camera_horizontal_fov_degrees``. Defaults to ``None``.
+            camera_horizontal_fov_degrees (float, optional): Horizontal field of view
+                used to derive focal length (square pixels are assumed) for equivalent
+                camera yaw/pitch. Mutually exclusive with ``camera_focal_length_px``.
+                Defaults to ``None``; without either calibration, roll remains available
+                but yaw/pitch are omitted.
+            camera_stationary_translation_threshold_px (float): Maximum sub-pixel image
+                translation classified as a reliable stationary-camera estimate when
+                rotation and scale are also below their thresholds. ``0`` disables the
+                stationary deadband by default.
+            camera_stationary_rotation_threshold_degrees (float): Maximum image rotation
+                classified as stationary. Defaults to ``0``.
+            camera_stationary_scale_threshold (float): Maximum absolute ``scale - 1``
+                classified as stationary. Defaults to ``0``.
+            foreground_parallax_compensation (bool): If ``True``, strong
+                translation-dominant camera motion may absorb the aligned part of a
+                tracked foreground residual caused by depth parallax. The raw affine
+                residual remains exported for auditing. This is opt-in because true
+                subject motion aligned with the camera is monocularly ambiguous.
+                Defaults to ``False``.
+            track_residual_deadband_px (float): Set final per-track residual magnitudes
+                at or below this detector/noise floor to zero while retaining the raw
+                residual. Defaults to ``0`` (disabled).
+            plot_camera_motion (bool): If ``True``, enable ``camera_motion`` and overlay
+                recent background X/Y pixel displacement and equivalent yaw/pitch/roll
+                angles. Defaults to ``False``.
+            camera_motion_position (str): Right-side corner for the camera-motion panel,
+                ``"top_right"`` or ``"bottom_right"``. Defaults to ``"top_right"``.
+            plot_track_motion (bool): If ``True``, enable ``camera_motion`` and overlay
+                recent camera-compensated X/Y trajectories for tracked boxes. Requires
+                ``tracker``. Defaults to ``False``.
+            track_motion_ids (list[int], optional): Persistent track IDs to show in the
+                motion panel. Defaults to ``None`` (the first three observed IDs).
+            track_motion_signal (str): ``"cumulative"`` plots the adjusted track
+                trajectory; ``"delta"`` plots adjusted inter-frame displacement.
+                Defaults to ``"cumulative"``.
+            track_motion_position (str): Right-side corner for the tracked-motion panel,
+                ``"top_right"`` or ``"bottom_right"``. Defaults to ``"top_right"``.
             plot_angles (bool): If ``True``, overlay a live joint-angle panel
                 (interior joint angles) on the left. Ignored with a warning if no
                 pose estimator is provided. Defaults to ``False``.
@@ -352,11 +420,29 @@ class Video:
         self.verbose = verbose
         self.show_fps = show_fps
         self.show_output = show
+        self.output_codec = output_codec
         self.required_fps = fps
         self.frame_resize = resize
         self.frame_rotate = rotate
         self.floor_map = floor_map
         self.batch_size = max(1, batch_size)  # Ensure batch size is at least 1
+
+        for option, position in (
+            ("camera_motion_position", camera_motion_position),
+            ("track_motion_position", track_motion_position),
+        ):
+            if position not in _MOTION_PANEL_POSITIONS:
+                raise ValueError(
+                    f"{option} must be one of {_MOTION_PANEL_POSITIONS}, got {position!r}"
+                )
+        self.camera_motion_position = camera_motion_position
+        self.track_motion_position = track_motion_position
+        if track_motion_signal not in ("cumulative", "delta"):
+            raise ValueError(
+                "track_motion_signal must be 'cumulative' or 'delta', got "
+                f"{track_motion_signal!r}"
+            )
+        self.track_motion_signal = track_motion_signal
 
         # Get screen size for display if show_output is enabled
         self.screen_width = None
@@ -439,6 +525,50 @@ class Video:
         if self._rotation:
             logger.info(f"[orientation] rotating frames {self._rotation} deg (orient).")
         self._open_source(source)
+
+        # Camera/background motion and tracked-object residual trajectories.  This is
+        # initialized after _open_source so the plotter uses the source frame rate.
+        # Imports stay local because OpenCV/matplotlib should not be loaded for users
+        # who do not request motion analysis.
+        self.camera_motion_analyzer = None
+        self.camera_motion_plotter = None
+        self.track_motion_plotter = None
+        if camera_motion or plot_camera_motion or plot_track_motion:
+            from pysen2sem.signals import CameraMotionAnalyzer, CameraMotionEstimator
+            estimator = CameraMotionEstimator(
+                focal_length_px=camera_focal_length_px,
+                horizontal_fov_degrees=camera_horizontal_fov_degrees,
+                stationary_translation_threshold_px=(
+                    camera_stationary_translation_threshold_px
+                ),
+                stationary_rotation_threshold_degrees=(
+                    camera_stationary_rotation_threshold_degrees
+                ),
+                stationary_scale_threshold=camera_stationary_scale_threshold,
+            )
+            self.camera_motion_analyzer = CameraMotionAnalyzer(
+                estimator,
+                foreground_parallax_compensation=foreground_parallax_compensation,
+                residual_deadband_px=track_residual_deadband_px,
+            )
+        if plot_camera_motion:
+            from pysen2sem.signals import CameraMotionPlotter
+            self.camera_motion_plotter = CameraMotionPlotter(fps=float(self.video_fps))
+        if plot_track_motion:
+            if self.tracker is None:
+                warnings.warn(
+                    "plot_track_motion=True requires a tracker, so the tracked-motion "
+                    "panel is disabled. Pass tracker=... to enable it.",
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
+            else:
+                from pysen2sem.signals import TrackedMotionPlotter
+                self.track_motion_plotter = TrackedMotionPlotter(
+                    track_ids=track_motion_ids,
+                    fps=float(self.video_fps),
+                    signal=track_motion_signal,
+                )
 
         rom_enabled = bool(rom) and rom is not False
         self.rom_movements = []
@@ -1089,10 +1219,10 @@ class Video:
         """Process the whole video and return per-frame results.
 
         Reads the source frame-by-frame (subsampling to ``fps`` if set), runs every
-        configured stage in batches -- detection, pose, tracking, segmentation, face
-        orientation, depth -- composites the enabled overlays and side panels, and
-        optionally writes an annotated video (H.264 when available, otherwise
-        MPEG-4 with a warning) and a JSON dump.
+        configured stage in batches -- detection, tracking, pose, segmentation, faces,
+        depth -- composites the enabled overlays and side panels, and
+        optionally writes an annotated video using ``output_codec`` (or H.264 with
+        MPEG-4 fallback when it is ``None``/``"auto"``) and a JSON dump.
         Blocks until the source is exhausted (or the user presses ``q`` when
         ``show=True``).
 
@@ -1137,11 +1267,23 @@ class Video:
             ```
 
         Note:
-            The writer tries H.264 (``avc1``) first and falls back to MPEG-4
-            (``mp4v``) with a warning. Its frame rate is ``fps`` when set,
-            otherwise the source fps.
+            With ``output_codec=None``/``"auto"``, the writer tries H.264 (``avc1``)
+            first and falls back to MPEG-4 (``mp4v``) with a warning. Set
+            ``output_codec="mp4v"`` to skip the H.264 probe. Its frame rate is ``fps``
+            when set, otherwise the source fps.
         """
-        
+
+        # A Video instance may be reused through batch_run; signals from one source
+        # must never leak into the next source's camera model or plotted trajectories.
+        if self.camera_motion_analyzer is not None:
+            self.camera_motion_analyzer.reset()
+        if self.camera_motion_plotter is not None:
+            self.camera_motion_plotter.clear()
+            self.camera_motion_plotter.fps = float(self.video_fps)
+        if self.track_motion_plotter is not None:
+            self.track_motion_plotter.clear()
+            self.track_motion_plotter.fps = float(self.video_fps)
+
         pbar = None
         if self.total_frames and self.verbose:
             pbar = tqdm(total=self.total_frames, desc=f'Processing {self.source_identifier}')
@@ -1162,8 +1304,12 @@ class Video:
             # Shared with the examples so there is one implementation of "open a writer
             # that actually works": OpenCV does not raise when an encoder is missing, it
             # just silently discards every frame.
-            out_writer = open_video_writer(output_video, effective_fps,
-                                           (output_width, output_height))
+            out_writer = open_video_writer(
+                output_video,
+                effective_fps,
+                (output_width, output_height),
+                codec=self.output_codec,
+            )
         
         all_detection_data = VideoResults()
         frame_count = 0
@@ -1345,7 +1491,35 @@ class Video:
                         zip(frames_after_seg, frame_batch_metadata, pose_results_batch,
                             online_targets_batch, depth_maps_batch)):
                     faces = faces_batch[idx] if faces_batch is not None else None
-                    
+
+                    # Estimate the background transform on the CLEAN frame and subtract
+                    # its predicted displacement from each tracked box centre.  Exclude
+                    # all raw detector boxes, not only confirmed tracks: a newly seen
+                    # moving subject should not become a "background" optical-flow
+                    # feature while the tracker is still confirming it.  Faces found by
+                    # the ``face=`` detector are excluded as well, so a face-only
+                    # pipeline (no person detector) does not fit the camera to a head.
+                    motion_frame = None
+                    if self.camera_motion_analyzer is not None:
+                        moving_boxes = [
+                            row[:4]
+                            for detector_rows in all_detections_batch[idx]
+                            for row in detector_rows
+                        ]
+                        if faces is not None and not self._faces_from_detector:
+                            moving_boxes.extend(faces.boxes)
+                        motion_frame = self.camera_motion_analyzer.update(
+                            frame_batch[idx],
+                            track_instances_batch[idx],
+                            timestamp=metadata['timestamp'],
+                            frame_index=metadata['frame_id'],
+                            exclude_boxes=moving_boxes,
+                        )
+                        if self.track_motion_plotter is not None:
+                            self.track_motion_plotter.update(motion_frame)
+                        if self.camera_motion_plotter is not None:
+                            self.camera_motion_plotter.update(motion_frame)
+
                     # Top-right stack (top -> bottom): motion plot, then the rPPG vitals
                     # panels, then motion-derived respiration. Update each panel's data
                     # first; attach_stack renders them once and handles the offsets.
@@ -1373,6 +1547,12 @@ class Video:
                                 list(self._resp_records), float(self.video_fps))
 
                     top_right = []
+                    if (self.track_motion_plotter is not None
+                            and self.track_motion_position == "top_right"):
+                        top_right.append(self.track_motion_plotter)
+                    if (self.camera_motion_plotter is not None
+                            and self.camera_motion_position == "top_right"):
+                        top_right.append(self.camera_motion_plotter)
                     if self.motion_plotter and self.pose_estimator is not None:
                         top_right.append(self.motion_plotter)
                     if self.rppg_estimator is not None:
@@ -1385,6 +1565,12 @@ class Video:
 
                     # Bottom-right stack (bottom -> up): radar, depth, ego video.
                     bottom_right = []
+                    if (self.track_motion_plotter is not None
+                            and self.track_motion_position == "bottom_right"):
+                        bottom_right.append(self.track_motion_plotter)
+                    if (self.camera_motion_plotter is not None
+                            and self.camera_motion_position == "bottom_right"):
+                        bottom_right.append(self.camera_motion_plotter)
                     if self.radar_view and self.tracker is not None and self.pose_estimator is not None:
                         self.radar_view.update(online_targets, pose_results)
                         bottom_right.append(self.radar_view)
@@ -1480,6 +1666,7 @@ class Video:
                         vitals=vitals,
                         faces=faces,
                         track_box=track_box,
+                        motion=(motion_frame.to_dict() if motion_frame is not None else None),
                     ))
                     
                     if out_writer:

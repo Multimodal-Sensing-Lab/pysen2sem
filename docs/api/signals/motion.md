@@ -4,6 +4,25 @@ Turn keypoint results into motion signals: extract per-frame keypoint sequences,
 body/head/pelvic centroids, resample, and compute joint angles and range-of-motion
 (ROM). See the [Signals guide](../../guides/signals.md).
 
+## Camera and camera-compensated tracked-object motion
+
+::: pysen2sem.signals.CameraMotionEstimator
+
+::: pysen2sem.signals.CameraMotionAnalyzer
+
+::: pysen2sem.signals.CameraMotion
+
+::: pysen2sem.signals.CameraMotionFrame
+
+::: pysen2sem.signals.TrackMotion
+
+::: pysen2sem.signals.CameraMotionPlotter
+
+::: pysen2sem.signals.TrackedMotionPlotter
+
+For the full model, sign conventions, camera-angle calibration, overlay placement,
+and CSV workflow, see [Camera Motion and Compensated Tracks](../../guides/camera-motion.md).
+
 ## Keypoint sequences & centroids
 
 ::: pysen2sem.signals.extract_keypoint_sequence_2d

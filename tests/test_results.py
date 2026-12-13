@@ -162,9 +162,14 @@ def test_frame_result_vitals_accessors():
 
 def test_frame_result_round_trips():
     original = _frame_result(frame_index=3, timestamp=0.1, vitals={"hr": 60.0})
+    original.motion = {
+        "camera": {"valid": True, "dx_px": 2.0, "dy_px": -1.0},
+        "tracks": [{"track_id": 7, "residual_delta_px": [0.5, 0.25]}],
+    }
     restored = s2s.FrameResult.from_dict(original.to_dict(), architecture="COCO")
     assert restored.meta.frame_index == 3
     assert restored.hr == 60.0
+    assert restored.motion == original.motion
     assert restored[0].keypoints.by_name("left_shoulder") is not None
 
 
@@ -409,6 +414,7 @@ def test_video_exports_tracked_instances_without_a_pose_estimator():
     assert tracked and all(len(inst.box) == 4 for inst in tracked)
     assert results[-1].result.task == "track"
     assert results[-1].faces is None
+    assert results[-1].motion is None        # camera motion is opt-in
 
 
 def test_video_gives_faces_the_track_id_of_their_person():
@@ -437,6 +443,86 @@ def test_video_rejects_ambiguous_or_missing_face_sources():
         s2s.Video(source=_CLIP, detector=_PersonDetector(), face_stages=[_quality_stage()])
     with pytest.raises(ValueError, match="mixed with other detectors"):
         s2s.Video(source=_CLIP, detector=[_FaceDetector(), _PersonDetector()])
+
+
+# --- Video: camera motion through the pipeline ---------------------------------------
+# The estimator itself is covered in test_camera_motion.py; these pin the Video wiring.
+
+def test_video_exports_camera_motion_with_the_tracked_subjects():
+    video = s2s.Video(source=_CLIP, detector=_PersonDetector(), tracker=_tracker(), fps=5,
+                      camera_motion=True, camera_horizontal_fov_degrees=60.0)
+    results = video.run()
+
+    assert video.source_identifier == "students_face_tracking"   # a Path source, not only str
+    assert all(frame.motion is not None for frame in results)
+    assert results[0].motion["camera"]["status"] == "initializing"
+    valid_camera = next(
+        frame.motion["camera"] for frame in results if frame.motion["camera"]["valid"])
+    assert valid_camera["yaw_degrees"] is not None
+    assert valid_camera["pitch_degrees"] is not None
+    assert valid_camera["angle_method"] == "horizontal_fov_degrees"
+
+    tracked_ids = {inst.id for frame in results for inst in frame if inst.id is not None}
+    motion_ids = {track["track_id"] for frame in results for track in frame.motion["tracks"]}
+    assert motion_ids and motion_ids <= tracked_ids
+    restored = s2s.FrameResult.from_dict(results[-1].to_dict())
+    assert restored.motion == results[-1].motion
+
+
+def test_camera_motion_options_are_validated_and_reach_the_analyzer():
+    video = s2s.Video(
+        source=_CLIP,
+        plot_camera_motion=True,
+        camera_horizontal_fov_degrees=60.0,
+        camera_stationary_translation_threshold_px=1.0,
+        camera_stationary_rotation_threshold_degrees=0.05,
+        camera_stationary_scale_threshold=0.001,
+        foreground_parallax_compensation=True,
+        track_residual_deadband_px=0.75,
+        camera_motion_position="bottom_right",
+        track_motion_signal="delta",
+        output_codec="mp4v",
+    )
+    try:
+        assert video.camera_motion_plotter is not None
+        analyzer = video.camera_motion_analyzer
+        assert analyzer.estimator.stationary_translation_threshold_px == 1.0
+        assert analyzer.estimator.stationary_rotation_threshold_degrees == 0.05
+        assert analyzer.estimator.stationary_scale_threshold == 0.001
+        assert analyzer.foreground_parallax_compensation
+        assert analyzer.residual_deadband_px == 0.75
+        assert video.camera_motion_position == "bottom_right"
+        assert video.track_motion_signal == "delta"
+        assert video.output_codec == "mp4v"
+    finally:
+        video.cap.release()
+
+    with pytest.raises(ValueError, match="track_motion_position"):
+        s2s.Video(source=_CLIP, track_motion_position="centre")
+    with pytest.raises(ValueError, match="track_motion_signal"):
+        s2s.Video(source=_CLIP, track_motion_signal="position")
+    with pytest.warns(RuntimeWarning, match="requires a tracker"):
+        untracked = s2s.Video(source=_CLIP, plot_track_motion=True)
+    assert untracked.track_motion_plotter is None
+    untracked.cap.release()
+
+
+def test_camera_motion_keeps_faces_of_the_face_stage_out_of_the_background_fit():
+    # Faces found through ``face=`` are foreground too, even with no person detector.
+    video = s2s.Video(source=_CLIP, face=_FaceDetector(), camera_motion=True, fps=5)
+    estimator = video.camera_motion_analyzer.estimator
+    excluded = []
+
+    def recording_update(frame, exclude_boxes=None, _update=estimator.update):
+        excluded.append(np.asarray(list(exclude_boxes), dtype=np.float32).reshape(-1, 4))
+        return _update(frame, exclude_boxes)
+
+    estimator.update = recording_update
+    results = video.run()
+
+    assert len(excluded) == len(results) > 1
+    assert all(np.array_equal(boxes, _FaceDetector.rows[:, :4]) for boxes in excluded)
+    assert all(frame.motion["tracks"] == [] for frame in results)   # no tracker, no tracks
 
 
 def test_every_detector_contributes_detections():

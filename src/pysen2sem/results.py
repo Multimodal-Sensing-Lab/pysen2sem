@@ -1581,10 +1581,10 @@ class FrameResult:
     """One frame of [`Video`][pysen2sem.Video] output.
 
     A frame carries more than the subjects in it: the physiological signals
-    (:attr:`vitals`) and the analysed faces are properties of the *frame*, not of any one
-    body instance. ``FrameResult`` wraps the per-frame [`Result`][pysen2sem.Result]
-    together with those extras, so :class:`Result` stays a general per-task container
-    rather than accumulating pipeline-specific fields.
+    (:attr:`vitals`), the analysed faces and the background/tracked motion are properties
+    of the *frame*, not of any one body instance. ``FrameResult`` wraps the per-frame
+    [`Result`][pysen2sem.Result] together with those extras, so :class:`Result` stays a
+    general per-task container rather than accumulating pipeline-specific fields.
 
     Attributes:
         result (Result): The subjects detected in this frame, with their keypoints.
@@ -1599,6 +1599,9 @@ class FrameResult:
             tracker ran. ``None`` when the Video has no face stages.
         track_box (list | None): The locked subject's box ``[x1, y1, x2, y2]`` when
             subject-lock tracking is enabled.
+        motion (dict | None): Global background-camera transform and per-track observed,
+            camera-predicted and residual image-plane motion signals. ``None`` when
+            camera-motion analysis was not requested.
 
     Example:
         ```python
@@ -1614,12 +1617,13 @@ class FrameResult:
             [`Video.run`][pysen2sem.Video.run] returns.
     """
 
-    __slots__ = ("result", "meta", "vitals", "faces", "track_box")
+    __slots__ = ("result", "meta", "vitals", "faces", "track_box", "motion")
 
     def __init__(self, *, result: Result, meta: Optional[ResultMeta] = None,
                  vitals: Optional[dict] = None,
                  faces: Optional[Result] = None,
-                 track_box: Optional[list] = None):
+                 track_box: Optional[list] = None,
+                 motion: Optional[dict] = None):
         """Construct a frame result (all fields keyword-only).
 
         Args:
@@ -1630,12 +1634,15 @@ class FrameResult:
             faces (Result, optional): The analysed faces (``task="face"``). Defaults to
                 ``None``.
             track_box (list, optional): Locked-subject box. Defaults to ``None``.
+            motion (dict, optional): Camera transform and camera-compensated per-track
+                motion signals. Defaults to ``None``.
         """
         self.result = result
         self.meta = meta if meta is not None else result.meta
         self.vitals = vitals
         self.faces = faces
         self.track_box = track_box
+        self.motion = motion
 
     # -- container protocol: behave like the instances in the frame ------------ #
     def __iter__(self):
@@ -1698,7 +1705,7 @@ class FrameResult:
         Returns:
             dict: ``frame_id``, ``timestamp``, ``task``, ``instances``, and whichever
                 of ``architecture``, ``track_box``, ``faces`` (a
-                [`Result.to_dict`][pysen2sem.Result.to_dict]) and ``vitals`` are
+                [`Result.to_dict`][pysen2sem.Result.to_dict]), ``vitals`` and ``motion`` are
                 present.
         """
         out: Dict[str, Any] = {
@@ -1716,6 +1723,8 @@ class FrameResult:
             out["faces"] = self.faces.to_dict(include_arrays=include_arrays)
         if self.vitals is not None:
             out["vitals"] = self.vitals
+        if self.motion is not None:
+            out["motion"] = self.motion
         return out
 
     @classmethod
@@ -1747,7 +1756,7 @@ class FrameResult:
         return cls(result=result, meta=meta, vitals=data.get("vitals"),
                    faces=(Result.from_dict(faces, orig_img=orig_img)
                           if faces is not None else None),
-                   track_box=data.get("track_box"))
+                   track_box=data.get("track_box"), motion=data.get("motion"))
 
     def __repr__(self) -> str:
         parts = [f"frame={self.meta.frame_index}", f"instances={len(self)}"]
@@ -1755,6 +1764,8 @@ class FrameResult:
             parts.append(f"faces={len(self.faces)}")
         if self.vitals:
             parts.append(f"vitals={sorted(self.vitals)}")
+        if self.motion:
+            parts.append("motion=True")
         return f"FrameResult({', '.join(parts)})"
 
 

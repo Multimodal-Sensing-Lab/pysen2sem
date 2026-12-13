@@ -172,6 +172,7 @@ nav:
       - Face Detection & Tracking Examples: guides/face-examples.md
       - Face Detection & Tracking Validation: guides/face-validation.md
       - Tracking: guides/tracking.md
+      - Camera Motion & Compensated Tracks: guides/camera-motion.md
       - Video Pipeline: guides/video.md
       - Signals (rPPG · Motion · ROM): guides/signals.md
   - Model Zoo: model-zoo.md
