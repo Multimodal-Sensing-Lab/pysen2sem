@@ -26,7 +26,8 @@ from pysen2sem.signals import (
 
 | Area | Key API | Output | Guide section |
 | --- | --- | --- | --- |
-| rPPG extraction | [`POS`][pysen2sem.signals.POS], `CHROM`, `LGI`, `OMIT` | BVP from an RGB skin trace `(3, N)` | [rPPG / Heart Rate](#rppg-heart-rate) |
+| rPPG extraction | [`POS`][pysen2sem.signals.POS], `CHROM`, `LGI`, `OMIT`, `GREEN`, `LAB` | BVP from an RGB skin trace `(3, N)` | [rPPG / Heart Rate](#rppg-heart-rate) |
+| Offline rPPG pipeline | [`Face2PPG`][pysen2sem.signals.Face2PPG], [`FaceNormalizer`][pysen2sem.signals.FaceNormalizer] | Pulse and heart rate of a whole recording from a geometrically normalized face | [Face2PPG](#offline-the-face2ppg-pipeline) |
 | Skin ROI | [`FaceSkinExtractor`][pysen2sem.signals.FaceSkinExtractor] | SegFace skin mask + canvases | [rPPG / Heart Rate](#rppg-heart-rate) |
 | HR / SNR | [`HeartRateEstimator`][pysen2sem.signals.HeartRateEstimator], [`bvp_to_hr`][pysen2sem.signals.bvp_to_hr], [`bvp_snr`][pysen2sem.signals.bvp_snr] | bpm, dB | [rPPG / Heart Rate](#rppg-heart-rate) |
 | HR / rPPG overlays | [`RPPGPlotter`][pysen2sem.signals.RPPGPlotter], [`HeartRatePlotter`][pysen2sem.signals.HeartRatePlotter] | on-frame panels | [rPPG / Heart Rate](#rppg-heart-rate) |
@@ -54,7 +55,7 @@ changes in facial skin, giving a **contactless heart rate** from ordinary RGB vi
 pipeline is:
 
 ```
-FaceSkinExtractor          RGB skin trace          POS / CHROM / LGI / OMIT      band-pass        bvp_to_hr
+FaceSkinExtractor          RGB skin trace          POS / CHROM / LGI / OMIT …    band-pass        bvp_to_hr
 (SegFace skin mask)  ──▶   mean (3, N)      ──▶    BVP candidate           ──▶  0.75–4 Hz  ──▶   Welch-PSD peak  ──▶  HR (bpm)
 ```
 
@@ -71,6 +72,12 @@ of shape `(3, N)` (rows ordered R, G, B). `.apply(trace)` returns the 1-D BVP.
 | CHROM | `CHROM` | Chrominance-based (de Haan & Jeanne) |
 | LGI | `LGI` | Local Group Invariance |
 | OMIT | `OMIT` | Orthogonal Matrix Image Transformation |
+| GREEN | [`GREEN`][pysen2sem.signals.GREEN] | The green channel alone (Verkruysse et al., 2008), the reference baseline |
+| LAB | [`LAB`][pysen2sem.signals.LAB] | The a* channel of the CIE L\*a\*b\* color space (Yang et al., 2016) |
+
+The six methods are compared on four public databases, with one protocol, in the
+[rPPG validation](../validation/rppg-heart-rate.md). The default of the framework is the method with
+the lowest error in that comparison.
 
 ### Low-level: one method on a skin trace
 
@@ -107,7 +114,7 @@ import cv2
 from pysen2sem.signals import FaceSkinExtractor, HeartRateEstimator
 
 fs = FaceSkinExtractor(device=0)                   # SegFace skin parsing
-est = HeartRateEstimator("POS", fps=30,            # POS / CHROM / LGI / OMIT
+est = HeartRateEstimator("POS", fps=30,            # POS / CHROM / LGI / OMIT / GREEN / LAB
                          hr_band=(0.75, 4.0), window_sec=10.0)
 
 cap = cv2.VideoCapture("face.mp4")
@@ -198,6 +205,109 @@ estimator** across both plotters and the rPPG is computed once per frame.
     reports the median HR over recent windows. A full standalone example (overlaying face
     parsing, skin ROI, the rPPG pulse, HR, HRV and respiration) lives in
     `examples/rppg_vitals.py`.
+
+### Offline: the Face2PPG pipeline
+
+[`Face2PPG`][pysen2sem.signals.Face2PPG] measures the pulse of one person over a whole
+recording. It follows the pipeline of the Face2PPG paper (Álvarez Casado and Bordallo
+López, IEEE JBHI, 2023) with a geometrically normalized face. The dynamic selection of
+face regions of the paper is not part of the framework yet.
+
+1. The face is detected on the first frame and then followed with its own face mesh. The
+   detector runs again only when the mesh is lost, because a detection at regular
+   intervals moves the measured region periodically and can appear as a line in the
+   spectrum.
+2. Each frame is warped to a face of fixed shape and size
+   ([`FaceNormalizer`][pysen2sem.signals.FaceNormalizer]). The warp uses a mesh of 126
+   triangles over 85 points: 68 landmarks, 6 cheek points and 11 forehead points. The
+   eyes and the inside of the mouth stay outside the mesh. After the warp each pixel
+   shows the same place of the face in every frame, also when the head turns or the
+   person talks.
+3. The mean color of the normalized face gives one R, G, B sample per frame.
+4. The chosen method converts the color trace to a pulse signal. The slow trend is
+   removed with the smoothness priors detrending of Tarvainen et al. (2002) and the
+   signal is limited to 0.75 to 4 Hz with a zero-phase filter.
+5. The heart rate is the peak of the Welch spectrum in windows of 10 s, every second.
+
+![A frame with the 85 points and the triangle mesh, the normalized face, and the normalized face with the fixed mesh.](../images/face2ppg_normalization.jpg)
+
+*Left: a frame with the 85 points and the triangle mesh. Middle: the normalized face,
+which is the region that is measured. Right: the normalized face with the fixed mesh. The
+person in the image is computer generated.*
+
+```python
+from pysen2sem.signals import Face2PPG, rgb_to_bvp, bvp_to_hr
+
+pipeline = Face2PPG("POS", device="cuda")    # POS, CHROM, LGI, OMIT, GREEN or LAB
+result = pipeline.run("face.mp4")
+
+result.mean_hr             # mean heart rate (bpm)
+result.hr, result.times    # heart rate per window (bpm) and window centers (s)
+result.bvp                 # pulse signal, one sample per frame
+result.rgb                 # (3, N) color trace of the normalized face, rows R, G, B
+result.valid               # frames in which the face was measured
+
+# A second method on the same trace, without reading the video again
+chrom = rgb_to_bvp(result.rgb, result.fps, "CHROM")
+hr_chrom, _ = bvp_to_hr(chrom, result.fps)
+```
+
+`run` also accepts any iterable of BGR frames together with `fps`. When the camera gives
+a time for every frame, push the frames one by one and pass the times, so that the color
+samples are put on an even time grid before the analysis. Dropped frames otherwise move
+the peak of the spectrum:
+
+```python
+pipeline.reset()
+for frame in frames:
+    pipeline.push(frame)
+result = pipeline.result(fps=30.0, times=frame_times)   # frame_times in seconds
+```
+
+[`rgb_to_bvp`][pysen2sem.signals.rgb_to_bvp] is the signal part alone, for a trace that
+was extracted elsewhere. The result also holds the color trace of each half of the face
+(`result.sides`) and, with `Face2PPG(grid=9)`, of a grid of cells (`result.grid`). These
+are the inputs of a selection of regions, which the framework does not do yet.
+
+The heart rate of a window is the highest peak of its spectrum. `Face2PPG(selection="lobes")`
+and `bvp_to_hr(..., selection="lobes")` choose it among the three strongest lobes with the
+estimates of the earlier windows, as the original evaluation code of Face2PPG did. The
+series is then smoother, and an estimate depends on the estimates before it. The
+[rPPG validation](../validation/rppg-heart-rate.md#selection-among-spectral-lobes)
+compares the two: the plain peak has the lower error on the databases on which the
+methods work, and it is the default.
+
+#### A trained network on the same face
+
+The six methods combine the mean color of the face with fixed rules.
+[`ContrastPhys`][pysen2sem.signals.ContrastPhys] runs a trained network on the pixels of
+the face instead: the 3D convolutional network of Contrast-Phys (Sun and Li, 2022). Its
+input is a crop of the face oval on a black background
+([`face_oval_crop`][pysen2sem.signals.face_oval_crop]), which `Face2PPG(crops=72)` stores
+for each frame:
+
+```python
+from pysen2sem.signals import ContrastPhys, Face2PPG, bvp_to_hr
+
+result = Face2PPG(crops=72, device="cuda").run("subject.mp4")
+model = ContrastPhys("contrastphys.pt", device="cuda")    # a weight file that you provide
+bvp = model.predict(result.crops, result.fps)             # needs at least 300 frames
+hr, times = bvp_to_hr(bvp, result.fps)
+```
+
+The project does not distribute weights for this network yet, and the network is not
+part of the [rPPG validation](../validation/rppg-heart-rate.md). The accuracy of a
+trained network depends on its training data, so validate a weight file on your own
+recordings before you rely on it. The six methods need no training, and POS stays the
+default.
+
+!!! note "Differences from the original Face2PPG code"
+    The landmarks come from the face mesh of the framework, reduced to the 68 points of
+    the original scheme. The original code used a detector of 68 landmarks. The mesh,
+    the fixed shape and the measured region are those of the original code. The
+    band-pass filter is zero-phase. All methods receive the unfiltered color trace and
+    the pulse is filtered afterwards. The original code filtered the color channels
+    before OMIT, and `rgb_to_bvp(..., "OMIT", filtering="pre")` reproduces that order.
 
 ---
 
@@ -499,7 +609,7 @@ reference = s2s.signals.detect_blinks(results, detection_id=1, method="threshold
   methods that read the mean EAR of the face. Both were scored on MPEBlink with the same
   protocol, and the default is the one with the better result (test split: F1 0.49
   against 0.29, see
-  [Face validation](face-validation.md#blink-detection-two-methods-on-the-same-protocol)).
+  [Face validation](../validation/face-analysis.md#blink-detection-two-methods-on-the-same-protocol)).
     - `method="adaptive"` (default). A blink is a short dip of the EAR below the
       open-eye level of the same face, which is the running 70 % quantile of the EAR
       over one second. A dip is a blink when it is at least `min_depth` (0.35) of that
@@ -534,7 +644,7 @@ reference = s2s.signals.detect_blinks(results, detection_id=1, method="threshold
     rule. The adaptive blink method is tested on synthetic blinks of wide and narrow
     eyes, at 15 to 120 frames per second, with gaps, long closures and changes of
     level. The accuracy of both methods on real video is in the
-    [face validation guide](face-validation.md#blink-detection-two-methods-on-the-same-protocol).
+    [face validation guide](../validation/face-analysis.md#blink-detection-two-methods-on-the-same-protocol).
 
 ---
 

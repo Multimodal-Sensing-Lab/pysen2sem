@@ -15,6 +15,7 @@ from scipy.signal import welch, detrend
 from scipy.stats import pearsonr
 
 from pysen2sem.signals.ppg.constants import HR_BAND, RPPG_METHODS
+from pysen2sem.signals.ppg.lobe_selection import select_lobe, spectral_lobes
 
 __all__ = ["bvp_to_hr", "bvp_snr", "hr_errors", "benchmark_rppg_methods"]
 
@@ -34,13 +35,29 @@ def _welch_psd(x, fps, nfft=2048):
     return freqs, power
 
 
+def _lobe_heart_rate(freqs_bpm, power, previous):
+    """Heart rate of one window with the selection among lobes (see ``select_lobe``)."""
+    if np.std(power) == 0:
+        # A flat spectrum has no lobe: hold the last estimate.
+        return previous[-1] if previous else float(freqs_bpm[int(np.argmax(power))])
+    lobes = spectral_lobes(power)[:3]
+    if not lobes:
+        return float(freqs_bpm[int(np.argmax(power))])
+    return select_lobe(previous, freqs_bpm[lobes], power[lobes])
+
+
 def bvp_to_hr(bvp, fps, win_sec=10.0, step_sec=1.0,
-              lo_hz=_LO_HZ, hi_hz=_HI_HZ, nfft=2048):
+              lo_hz=_LO_HZ, hi_hz=_HI_HZ, nfft=2048, *, selection="peak"):
     """Per-window heart rate (bpm) from a BVP signal.
 
     For each sliding window the HR is the frequency of the Welch-PSD peak inside
     ``[lo_hz, hi_hz]``, converted to beats per minute. If the signal is shorter
     than one window, a single window over the whole signal is used.
+
+    With ``selection="lobes"`` the heart rate of a window is chosen among the three
+    strongest lobes of its spectrum with the estimates of the earlier windows
+    ([`select_lobe`][pysen2sem.signals.select_lobe]). The series is then smoother, and
+    the estimate of a window is no longer independent of the windows before it.
 
     Args:
         bvp (np.ndarray): 1-D blood-volume-pulse signal (e.g. from
@@ -56,13 +73,22 @@ def bvp_to_hr(bvp, fps, win_sec=10.0, step_sec=1.0,
             (240 bpm).
         nfft (int, optional): FFT length for the Welch PSD (raised to at least the
             window length). Defaults to ``2048``.
+        selection (str, optional): ``"peak"`` takes the highest peak of each window.
+            ``"lobes"`` chooses among the strongest lobes with the previous estimates.
+            Keyword-only. Defaults to ``"peak"``, the main protocol of the rPPG
+            validation of the documentation.
 
     Returns:
         tuple[np.ndarray, np.ndarray]: ``(hr_bpm, times)`` where ``hr_bpm`` is the
             per-window heart rate in beats per minute and ``times`` are the
             window-centre timestamps in seconds. Both are empty arrays if the
             signal has fewer than 2 samples.
+
+    Raises:
+        ValueError: If ``selection`` is not ``"peak"`` or ``"lobes"``.
     """
+    if selection not in ("peak", "lobes"):
+        raise ValueError(f"selection must be 'peak' or 'lobes', got {selection!r}")
     bvp = np.asarray(bvp, dtype=float)
     n = len(bvp)
     if n < 2:
@@ -80,8 +106,10 @@ def bvp_to_hr(bvp, fps, win_sec=10.0, step_sec=1.0,
         band = (freqs >= lo_hz) & (freqs <= hi_hz)
         if not np.any(band):
             continue
-        f_peak = freqs[band][int(np.argmax(power[band]))]
-        hrs.append(f_peak * 60.0)
+        if selection == "lobes":
+            hrs.append(_lobe_heart_rate(freqs[band] * 60.0, power[band], hrs))
+        else:
+            hrs.append(freqs[band][int(np.argmax(power[band]))] * 60.0)
         times.append((st + w / 2.0) / fps)
     return np.array(hrs), np.array(times)
 
@@ -174,10 +202,10 @@ def benchmark_rppg_methods(rgb_trace, fps, ref_hr_bpm=None, hr_band=HR_BAND):
 
     Runs each method in
     [`RPPG_METHODS`][pysen2sem.signals.ppg.constants.RPPG_METHODS] (POS, CHROM, LGI,
-    OMIT) over the same RGB trace, band-passes each blood-volume pulse to ``hr_band``,
-    and scores the resulting heart rate and de~Haan SNR. Use this to justify the
-    default method choice on your own data. POS is the pysen2sem default as the most
-    motion- and illumination-robust of the four (Wang et al., 2017).
+    OMIT, GREEN, LAB) over the same RGB trace, band-passes each blood-volume pulse to
+    ``hr_band``, and scores the resulting heart rate and de~Haan SNR. Use this to check
+    the default method choice on your own data. POS is the pysen2sem default: it has the
+    lowest heart rate error of the six in the rPPG validation of the documentation.
 
     Args:
         rgb_trace (np.ndarray): RGB skin colour trace of shape ``(3, N)`` (rows R, G, B).
@@ -189,7 +217,7 @@ def benchmark_rppg_methods(rgb_trace, fps, ref_hr_bpm=None, hr_band=HR_BAND):
 
     Returns:
         dict: ``{method_name: {"hr": bpm, "snr": dB, "AE": bpm_or_nan}}`` for each of
-            POS / CHROM / LGI / OMIT.
+            POS / CHROM / LGI / OMIT / GREEN / LAB.
 
     Example:
         ```python

@@ -203,7 +203,7 @@ windows = s2s.signals.face_window_summary(results, window=5.0)   # per-face 5-s 
 See [Face signals](signals.md#face-signals) for the definitions. Blinks are detected
 with the adaptive method by default. The threshold rule of the thesis validation is
 `detect_blinks(..., method="threshold")`, and both are compared in
-[Face validation](face-validation.md#blink-detection-two-methods-on-the-same-protocol).
+[Face validation](../validation/face-analysis.md#blink-detection-two-methods-on-the-same-protocol).
 
 ### Facial regions
 
@@ -239,7 +239,7 @@ For the frame-level parsing and its colour overlay, use
   — every stage on an image, and a video run with per-face blinks and mouth movement.
 - [Face Detection & Tracking Examples](face-examples.md) — detection, CPU vs GPU,
   tracking, and their output schemas.
-- [Face Detection & Tracking Validation](face-validation.md) — datasets, manifests and
+- [Face Detection & Tracking Validation](../validation/face-analysis.md) — datasets, manifests and
   reporting boundaries.
 
 ## See also

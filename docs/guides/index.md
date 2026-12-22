@@ -65,7 +65,7 @@ cached.
 
     [:octicons-arrow-right-24: Face guide](face.md) ·
     [Runnable examples](face-examples.md) ·
-    [Validation](face-validation.md)
+    [Validation](../validation/face-analysis.md)
 
 - :material-vector-polyline:{ .lg .middle } **Tracking**
 
@@ -97,7 +97,8 @@ cached.
 
     Heart rate from skin pixels, joint angles, and range-of-motion features.
 
-    [:octicons-arrow-right-24: Signals guide](signals.md)
+    [:octicons-arrow-right-24: Signals guide](signals.md) ·
+    [rPPG validation](../validation/rppg-heart-rate.md)
 
 </div>
 

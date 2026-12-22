@@ -1,13 +1,45 @@
 # rPPG / Heart Rate
 
 Remote photoplethysmography: recover a blood-volume-pulse (BVP) signal and heart rate
-from an RGB skin trace. The four extraction methods take an RGB trace of shape
+from an RGB skin trace. The six extraction methods take an RGB trace of shape
 `(3, N)` (rows R, G, B). `HeartRateEstimator` is the high-level, streaming entry point;
-`FaceSkinExtractor` produces the skin ROI. See the [Signals guide](../../guides/signals.md).
+`FaceSkinExtractor` produces the skin ROI. `Face2PPG` is the offline pipeline for a whole
+recording. See the [Signals guide](../../guides/signals.md) and the
+[rPPG validation](../../validation/rppg-heart-rate.md).
 
 ## HeartRateEstimator
 
 ::: pysen2sem.signals.HeartRateEstimator
+
+## Face2PPG (offline pipeline)
+
+The pipeline of the Face2PPG paper with a geometrically normalized face. It reads a whole
+recording and returns the color trace, the pulse signal and the heart rate per window.
+
+::: pysen2sem.signals.Face2PPG
+
+::: pysen2sem.signals.Face2PPGResult
+
+::: pysen2sem.signals.rgb_to_bvp
+
+## Trained network
+
+A runner for the network of Contrast-Phys and its input. The project does not distribute
+weights for it yet.
+
+::: pysen2sem.signals.ContrastPhys
+
+::: pysen2sem.signals.face_oval_crop
+
+## Face normalization
+
+::: pysen2sem.signals.FaceNormalizer
+
+::: pysen2sem.signals.face_color_means
+
+::: pysen2sem.signals.landmarks68_from_mesh
+
+::: pysen2sem.signals.extend_landmarks
 
 ## Extraction methods
 
@@ -18,6 +50,10 @@ from an RGB skin trace. The four extraction methods take an RGB trace of shape
 ::: pysen2sem.signals.LGI
 
 ::: pysen2sem.signals.OMIT
+
+::: pysen2sem.signals.GREEN
+
+::: pysen2sem.signals.LAB
 
 ## Skin extraction
 
@@ -34,6 +70,10 @@ from an RGB skin trace. The four extraction methods take an RGB trace of shape
 ::: pysen2sem.signals.hr_errors
 
 ::: pysen2sem.signals.benchmark_rppg_methods
+
+::: pysen2sem.signals.select_lobe
+
+::: pysen2sem.signals.spectral_lobes
 
 ## RR intervals & artefact correction
 

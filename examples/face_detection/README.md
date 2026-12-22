@@ -68,7 +68,7 @@ The documentation keeps copies of two illustrative outputs in
 The bundled scenes are synthetic and have no annotated ground-truth boxes. They are
 useful for learning the API and qualitatively checking different scene types, but a
 reported count is not an accuracy result. See the
-[face validation guide](../../docs/guides/face-validation.md) before making detector
+[face validation guide](../../docs/validation/face-analysis.md) before making detector
 performance claims.
 
 ## Example Assets & Licensing
