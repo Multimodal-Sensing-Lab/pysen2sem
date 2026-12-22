@@ -46,6 +46,34 @@ def _lobe_heart_rate(freqs_bpm, power, previous):
     return select_lobe(previous, freqs_bpm[lobes], power[lobes])
 
 
+def _window_starts(count, fps, win_sec, step_sec):
+    """Start of each analysis window and the window length, in samples.
+
+    A signal shorter than one window gives a single window over the whole signal.
+    """
+    width = int(win_sec * fps)
+    step = max(1, int(step_sec * fps))
+    if count < width:
+        return [0], count
+    return range(0, count - width + 1, step), width
+
+
+def _heart_rate_series(pulses, fps, width, lo_hz, hi_hz, nfft, selection):
+    """Heart rate of each window from ``(start, pulse)`` pairs, one pulse per window."""
+    hrs, times = [], []
+    for start, pulse in pulses:
+        freqs, power = _welch_psd(pulse, fps, nfft)
+        band = (freqs >= lo_hz) & (freqs <= hi_hz)
+        if not np.any(band):
+            continue
+        if selection == "lobes":
+            hrs.append(_lobe_heart_rate(freqs[band] * 60.0, power[band], hrs))
+        else:
+            hrs.append(freqs[band][int(np.argmax(power[band]))] * 60.0)
+        times.append((start + width / 2.0) / fps)
+    return np.array(hrs), np.array(times)
+
+
 def bvp_to_hr(bvp, fps, win_sec=10.0, step_sec=1.0,
               lo_hz=_LO_HZ, hi_hz=_HI_HZ, nfft=2048, *, selection="peak"):
     """Per-window heart rate (bpm) from a BVP signal.
@@ -93,25 +121,9 @@ def bvp_to_hr(bvp, fps, win_sec=10.0, step_sec=1.0,
     n = len(bvp)
     if n < 2:
         return np.array([]), np.array([])
-    w = int(win_sec * fps)
-    step = max(1, int(step_sec * fps))
-    if n < w:
-        starts, w = [0], n
-    else:
-        starts = range(0, n - w + 1, step)
-
-    hrs, times = [], []
-    for st in starts:
-        freqs, power = _welch_psd(bvp[st:st + w], fps, nfft)
-        band = (freqs >= lo_hz) & (freqs <= hi_hz)
-        if not np.any(band):
-            continue
-        if selection == "lobes":
-            hrs.append(_lobe_heart_rate(freqs[band] * 60.0, power[band], hrs))
-        else:
-            hrs.append(freqs[band][int(np.argmax(power[band]))] * 60.0)
-        times.append((st + w / 2.0) / fps)
-    return np.array(hrs), np.array(times)
+    starts, w = _window_starts(n, fps, win_sec, step_sec)
+    return _heart_rate_series(((st, bvp[st:st + w]) for st in starts), fps, w,
+                              lo_hz, hi_hz, nfft, selection)
 
 
 def bvp_snr(bvp, fps, ref_hr_bpm, lo_hz=0.5, hi_hz=_HI_HZ, half_bw_hz=0.1, nfft=2048):

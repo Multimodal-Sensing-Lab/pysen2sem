@@ -30,6 +30,7 @@ __all__ = [
     "HRV_HF_BAND",
     "RPPG_METHODS",
     "DEFAULT_RPPG_METHOD",
+    "DETREND_CUTOFF",
 ]
 
 #: Heart-rate search / band-pass band in Hz -- ``(lo, hi)`` == 45-240 bpm.
@@ -51,7 +52,15 @@ HRV_HF_BAND = (0.15, 0.40)
 RPPG_METHODS = {"POS": POS, "CHROM": CHROM, "LGI": LGI, "OMIT": OMIT, "GREEN": GREEN, "LAB": LAB}
 
 #: Default rPPG method. POS (Wang et al. 2017) has the lowest heart rate error of the six
-#: methods in the validation of the documentation (validation/rppg-heart-rate.md): 1.6 bpm
+#: methods in the validation of the documentation (validation/rppg-heart-rate.md): 1.56 bpm
 #: mean absolute error over the 117 recordings of LGI-PPGI, PURE and UBFC-rPPG, against
-#: 1.9 (CHROM), 2.4 (LGI), 2.4 (OMIT), 3.6 (LAB) and 8.0 (GREEN).
+#: 1.88 (CHROM), 2.35 (LGI), 2.40 (OMIT), 3.59 (LAB) and 7.97 (GREEN).
 DEFAULT_RPPG_METHOD = "POS"
+
+#: Cutoff in Hz of the detrending of the offline rPPG pipeline: the frequency at which the
+#: smoothness priors detrending halves the amplitude (18 bpm). It does not depend on the
+#: length of the signal or on the frame rate, and it keeps 97.5 % of the amplitude at 45 bpm.
+#: In the validation of the documentation it gives the same heart rate error on whole
+#: recordings as a detrending that follows the length, and it keeps low heart rates when
+#: windows of 10 s are processed on their own.
+DETREND_CUTOFF = 0.3

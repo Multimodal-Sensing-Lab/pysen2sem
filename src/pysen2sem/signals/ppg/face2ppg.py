@@ -26,12 +26,16 @@ from typing import Optional
 import numpy as np
 
 from pysen2sem.signals.filters import bandpass_filter, detrend_advanced
-from pysen2sem.signals.ppg.constants import DEFAULT_RPPG_METHOD, HR_BAND, RPPG_METHODS
+from pysen2sem.signals.ppg.constants import (DEFAULT_RPPG_METHOD, DETREND_CUTOFF, HR_BAND,
+                                             RPPG_METHODS)
 from pysen2sem.signals.ppg.deep import face_oval_crop
 from pysen2sem.signals.ppg.face_normalization import FaceNormalizer, face_color_means
-from pysen2sem.signals.ppg.metrics import bvp_to_hr
+from pysen2sem.signals.ppg.metrics import _heart_rate_series, _window_starts, bvp_to_hr
 
-__all__ = ["Face2PPG", "Face2PPGResult", "rgb_to_bvp"]
+__all__ = ["Face2PPG", "Face2PPGResult", "rgb_to_bvp", "rgb_to_hr"]
+
+# Where the method and the filters are applied, see `rgb_to_hr`.
+_SCOPES = ("recording", "window")
 
 # Methods that still run on channels without their mean level. POS, CHROM, LGI and LAB
 # use the color level of the raw trace, so their channels cannot be filtered first.
@@ -54,13 +58,27 @@ def _fill_gaps(rgb):
     return filled
 
 
+def _smoothing_for_cutoff(cutoff, fps):
+    """Smoothing parameter of the smoothness priors detrending for a cutoff in Hz.
+
+    Away from the ends of the signal, the detrending with the smoothing parameter ``L``
+    is a zero-phase high-pass with the gain ``x / (1 + x)``,
+    ``x = (4 L sin(pi f / fps) ** 2) ** 2``. The gain is one half where ``x`` is one.
+    """
+    cutoff = float(cutoff)
+    if not 0.0 < cutoff < fps / 2.0:
+        raise ValueError(f"detrend_cutoff must be between 0 and fps / 2 = {fps / 2.0:g} Hz, "
+                         f"got {cutoff!r}")
+    return 1.0 / (4.0 * np.sin(np.pi * cutoff / fps) ** 2)
+
+
 def rgb_to_bvp(rgb, fps, method=DEFAULT_RPPG_METHOD, *, filtering="post", band=HR_BAND,
-               detrend_lambda=10):
+               detrend_cutoff=DETREND_CUTOFF, detrend_lambda=10):
     """Convert an RGB skin trace into a filtered blood volume pulse, as in Face2PPG.
 
     The method is applied to the whole trace. The slow trend is removed with the
-    smoothness priors detrending of Tarvainen et al., and the result is limited to the
-    heart rate band with a zero-phase Butterworth filter. Frames without a face (``nan``
+    smoothness priors detrending of Tarvainen et al., with a cutoff of 0.3 Hz, and the
+    result is limited to the heart rate band with a zero-phase Butterworth filter. Frames without a face (``nan``
     samples) take the value of the last frame that had one.
 
     Args:
@@ -75,11 +93,22 @@ def rgb_to_bvp(rgb, fps, method=DEFAULT_RPPG_METHOD, *, filtering="post", band=H
             that code and is accepted for OMIT and GREEN only, because POS, CHROM, LGI
             and LAB need the color level of the raw trace. Defaults to ``"post"``, which
             has the lower heart rate error for OMIT in the rPPG validation of the
-            documentation (2.4 against 10.7 bpm over LGI-PPGI, PURE and UBFC-rPPG).
+            documentation (2.4 against 10.8 bpm over LGI-PPGI, PURE and UBFC-rPPG).
         band (tuple[float, float], optional): Pass band in Hz. Defaults to
             [`HR_BAND`][pysen2sem.signals.ppg.constants.HR_BAND] (0.75 to 4.0 Hz).
-        detrend_lambda (float, optional): Regularization of the detrending, see
-            [`detrend_advanced`][pysen2sem.signals.detrend_advanced]. Defaults to ``10``.
+        detrend_cutoff (float | None, optional): Frequency in Hz at which the detrending
+            halves the amplitude. The smoothing parameter is set from this frequency and
+            ``fps``, so the detrending is the same for every length of trace and every
+            frame rate. ``None`` selects the rule of ``detrend_lambda``. Defaults to
+            [`DETREND_CUTOFF`][pysen2sem.signals.ppg.constants.DETREND_CUTOFF] (0.3 Hz).
+        detrend_lambda (float, optional): Used only when ``detrend_cutoff`` is ``None``.
+            The smoothing parameter of the detrending is then ``N / detrend_lambda``, as
+            in [`detrend_advanced`][pysen2sem.signals.detrend_advanced], and the cutoff
+            follows the length of the trace and the frame rate: the gain is one half
+            near ``sqrt(detrend_lambda * fps / T) / (2 pi)`` Hz for a trace of ``T``
+            seconds. With ``10`` this is 0.36 Hz for one minute at 30 Hz and 0.87 Hz
+            (52 beats per minute) for 10 s at 30 Hz, where low heart rates are
+            attenuated. Defaults to ``10``.
 
     Returns:
         np.ndarray: The pulse signal, 1-D of length ``N``.
@@ -87,7 +116,8 @@ def rgb_to_bvp(rgb, fps, method=DEFAULT_RPPG_METHOD, *, filtering="post", band=H
     Raises:
         ValueError: If ``method`` or ``filtering`` is unknown, if ``"pre"`` is asked for
             a method that needs the raw trace, if ``rgb`` does not have shape ``(3, N)``,
-            if it has no valid sample or if it is too short to filter.
+            if it has no valid sample, if it is too short to filter, or if
+            ``detrend_cutoff`` is not between 0 and ``fps / 2``.
 
     Example:
         ```python
@@ -109,15 +139,102 @@ def rgb_to_bvp(rgb, fps, method=DEFAULT_RPPG_METHOD, *, filtering="post", band=H
         raise ValueError(f"expected an RGB trace of shape (3, N), got {rgb.shape}")
     rgb = _fill_gaps(rgb)
     lo, hi = float(band[0]), float(band[1])
+    smoothing = None if detrend_cutoff is None else _smoothing_for_cutoff(detrend_cutoff, fps)
 
     def clean(signal):
-        return bandpass_filter(detrend_advanced(signal, detrend_lambda, "Tarvainen"), lo, hi, fps)
+        # detrend_advanced takes the smoothing parameter as N / divisor.
+        divisor = detrend_lambda if smoothing is None else len(signal) / smoothing
+        return bandpass_filter(detrend_advanced(signal, divisor, "Tarvainen"), lo, hi, fps)
 
     extractor = RPPG_METHODS[method](fps)
     if filtering == "pre":
         return np.asarray(extractor.apply(np.vstack([clean(channel) for channel in rgb])),
                           dtype=float).ravel()
     return clean(np.asarray(extractor.apply(rgb), dtype=float).ravel())
+
+
+def rgb_to_hr(rgb, fps, method=DEFAULT_RPPG_METHOD, *, scope="recording", filtering="post",
+              band=HR_BAND, detrend_cutoff=DETREND_CUTOFF, detrend_lambda=10, win_sec=10.0,
+              step_sec=1.0, nfft=2048, selection="peak"):
+    """Heart rate of each analysis window from an RGB skin trace.
+
+    The trace becomes a pulse with [`rgb_to_bvp`][pysen2sem.signals.rgb_to_bvp], and the
+    heart rate of each window is read from its spectrum as in
+    [`bvp_to_hr`][pysen2sem.signals.bvp_to_hr]. ``scope`` sets where the method and the
+    filters are applied:
+
+    - ``"recording"``: once, on the whole trace. The windows are cut from the filtered
+      pulse. This is the main protocol of the rPPG validation of the documentation.
+    - ``"window"``: on each window on its own. The raw window is converted by the method,
+      and the pulse of that window is detrended and filtered.
+
+    With the default detrending the two scopes have the same heart rate error in the
+    rPPG validation of the documentation, and the scope of the recording needs one
+    conversion instead of one for each window. With ``detrend_cutoff=None`` the cutoff
+    of the detrending follows the length of the signal that it receives, so a window of
+    10 s is detrended more strongly than a whole recording. In recordings with a heart
+    rate under 60 beats per minute a part of the windows is then read at twice the heart
+    rate (see the validation page).
+
+    Args:
+        rgb (np.ndarray): RGB skin color trace of shape ``(3, N)`` with rows R, G, B.
+        fps (float): Sampling rate of the trace in Hz.
+        method (str, optional): One of
+            [`RPPG_METHODS`][pysen2sem.signals.ppg.constants.RPPG_METHODS]. Defaults to
+            [`DEFAULT_RPPG_METHOD`][pysen2sem.signals.ppg.constants.DEFAULT_RPPG_METHOD].
+        scope (str, optional): ``"recording"`` or ``"window"``, see above. Defaults to
+            ``"recording"``.
+        filtering (str, optional): ``"post"`` or ``"pre"``, as in
+            [`rgb_to_bvp`][pysen2sem.signals.rgb_to_bvp]. Defaults to ``"post"``.
+        band (tuple[float, float], optional): Heart rate band in Hz. Defaults to
+            [`HR_BAND`][pysen2sem.signals.ppg.constants.HR_BAND].
+        detrend_cutoff (float | None, optional): Cutoff of the detrending in Hz, as in
+            [`rgb_to_bvp`][pysen2sem.signals.rgb_to_bvp]. Defaults to
+            [`DETREND_CUTOFF`][pysen2sem.signals.ppg.constants.DETREND_CUTOFF] (0.3 Hz).
+        detrend_lambda (float, optional): Used only when ``detrend_cutoff`` is ``None``,
+            as in [`rgb_to_bvp`][pysen2sem.signals.rgb_to_bvp]. Defaults to ``10``.
+        win_sec (float, optional): Length of the windows in seconds. Defaults to ``10.0``.
+        step_sec (float, optional): Step between windows in seconds. Defaults to ``1.0``.
+        nfft (int, optional): FFT length of the Welch spectrum. Defaults to ``2048``.
+        selection (str, optional): ``"peak"`` or ``"lobes"``, as in
+            [`bvp_to_hr`][pysen2sem.signals.bvp_to_hr]. Defaults to ``"peak"``.
+
+    Returns:
+        tuple[np.ndarray, np.ndarray]: ``(hr_bpm, times)``, the heart rate of each window
+            in beats per minute and the center of each window in seconds.
+
+    Raises:
+        ValueError: If ``scope``, ``selection``, ``method`` or ``filtering`` is unknown,
+            if ``rgb`` does not have shape ``(3, N)``, if it has no valid sample, if a
+            window is too short to filter, or if ``detrend_cutoff`` is not between 0 and
+            ``fps / 2``.
+
+    Example:
+        ```python
+        from pysen2sem.signals import rgb_to_hr
+        hr, times = rgb_to_hr(rgb_trace, fps=30.0, method="OMIT", scope="window")
+        ```
+    """
+    if scope not in _SCOPES:
+        raise ValueError(f"scope must be one of {_SCOPES}, got {scope!r}")
+    if selection not in ("peak", "lobes"):
+        raise ValueError(f"selection must be 'peak' or 'lobes', got {selection!r}")
+    lo, hi = float(band[0]), float(band[1])
+    options = dict(filtering=filtering, band=(lo, hi), detrend_lambda=detrend_lambda,
+                   detrend_cutoff=detrend_cutoff)
+    if scope == "recording":
+        return bvp_to_hr(rgb_to_bvp(rgb, fps, method, **options), fps, win_sec=win_sec,
+                         step_sec=step_sec, lo_hz=lo, hi_hz=hi, nfft=nfft, selection=selection)
+    rgb = np.asarray(rgb, dtype=float)
+    if rgb.ndim != 2 or rgb.shape[0] != 3:
+        raise ValueError(f"expected an RGB trace of shape (3, N), got {rgb.shape}")
+    # Gaps are bridged on the whole trace, so that a window that starts without a face
+    # takes the last sample before it.
+    rgb = _fill_gaps(rgb)
+    starts, width = _window_starts(rgb.shape[1], fps, win_sec, step_sec)
+    pulses = ((start, rgb_to_bvp(rgb[:, start:start + width], fps, method, **options))
+              for start in starts)
+    return _heart_rate_series(pulses, fps, width, lo, hi, nfft, selection)
 
 
 @dataclass
@@ -129,7 +246,8 @@ class Face2PPGResult:
         rgb (np.ndarray): Mean color of the normalized face, shape ``(3, N)``, rows R, G,
             B. Frames without a face are ``nan``.
         valid (np.ndarray): Boolean array of length ``N``, true where a face was found.
-        bvp (np.ndarray): Filtered pulse signal of length ``N``.
+        bvp (np.ndarray): Filtered pulse signal of length ``N``, converted and filtered
+            on the whole recording.
         hr (np.ndarray): Heart rate of each analysis window, in beats per minute.
         times (np.ndarray): Center of each analysis window, in seconds.
         method (str): The RGB to pulse method that was used.
@@ -173,6 +291,9 @@ class Face2PPG:
         window_sec (float): Length of the heart rate windows, in seconds.
         step_sec (float): Step between heart rate windows, in seconds.
         selection (str): How the heart rate of a window is read from its spectrum.
+        scope (str): Where the method and the filters are applied for the heart rate.
+        detrend_cutoff (float | None): Cutoff of the detrending in Hz. ``None`` means the
+            rule of the length, see [`rgb_to_bvp`][pysen2sem.signals.rgb_to_bvp].
 
     Example:
         ```python
@@ -195,7 +316,8 @@ class Face2PPG:
 
     def __init__(self, method=DEFAULT_RPPG_METHOD, *, device="cpu", detector=None,
                  landmarks=None, height=240, grid=None, window_sec=10.0, step_sec=1.0,
-                 selection="peak", crops=None, band=HR_BAND):
+                 selection="peak", scope="recording", detrend_cutoff=DETREND_CUTOFF,
+                 crops=None, band=HR_BAND):
         """Set up the pipeline.
 
         Args:
@@ -222,6 +344,19 @@ class Face2PPG:
                 spectrum, as in [`bvp_to_hr`][pysen2sem.signals.bvp_to_hr]: ``"peak"``
                 for the highest peak, ``"lobes"`` for the selection among lobes with
                 the previous estimates. Defaults to ``"peak"``.
+            scope (str, optional): Where the method and the filters are applied for the
+                heart rate, as in [`rgb_to_hr`][pysen2sem.signals.rgb_to_hr]:
+                ``"recording"`` for the whole trace, ``"window"`` for each window on its
+                own. The pulse signal of the result is always the one of the whole
+                recording. Defaults to ``"recording"``.
+            detrend_cutoff (float | None, optional): Frequency in Hz at which the
+                detrending halves the amplitude, as in
+                [`rgb_to_bvp`][pysen2sem.signals.rgb_to_bvp]. ``None`` selects a
+                detrending whose cutoff follows the length of the recording. It
+                attenuates low heart rates in clips shorter than about 30 s and at frame
+                rates over 30 Hz. Defaults to
+                [`DETREND_CUTOFF`][pysen2sem.signals.ppg.constants.DETREND_CUTOFF]
+                (0.3 Hz).
             crops (int, optional): Also store a crop of the face oval of each frame,
                 of ``crops x crops`` pixels, as
                 [`face_oval_crop`][pysen2sem.signals.face_oval_crop] makes it. It is
@@ -231,11 +366,18 @@ class Face2PPG:
                 [`HR_BAND`][pysen2sem.signals.ppg.constants.HR_BAND].
 
         Raises:
-            ValueError: If ``method`` or ``selection`` is unknown.
+            ValueError: If ``method``, ``selection`` or ``scope`` is unknown, or if
+                ``detrend_cutoff`` is not positive.
         """
         if selection not in ("peak", "lobes"):
             raise ValueError(f"selection must be 'peak' or 'lobes', got {selection!r}")
+        if scope not in _SCOPES:
+            raise ValueError(f"scope must be one of {_SCOPES}, got {scope!r}")
+        if detrend_cutoff is not None and not float(detrend_cutoff) > 0.0:
+            raise ValueError(f"detrend_cutoff must be positive, got {detrend_cutoff!r}")
         self.selection = selection
+        self.scope = scope
+        self.detrend_cutoff = None if detrend_cutoff is None else float(detrend_cutoff)
         method = str(method).upper()
         if method not in RPPG_METHODS:
             raise ValueError(f"Unknown rPPG method {method!r}. Choose from {list(RPPG_METHODS)}.")
@@ -359,9 +501,17 @@ class Face2PPG:
                 # that is nearest in time.
                 after = np.clip(np.searchsorted(times, even), 1, len(times) - 1)
                 crops = crops[after - ((even - times[after - 1]) < (times[after] - even))]
-        bvp = rgb_to_bvp(traces["face"], fps, self.method, band=self.band)
-        hr, centers = bvp_to_hr(bvp, fps, win_sec=self.window_sec, step_sec=self.step_sec,
-                                lo_hz=self.band[0], hi_hz=self.band[1], selection=self.selection)
+        bvp = rgb_to_bvp(traces["face"], fps, self.method, band=self.band,
+                         detrend_cutoff=self.detrend_cutoff)
+        if self.scope == "recording":
+            hr, centers = bvp_to_hr(bvp, fps, win_sec=self.window_sec, step_sec=self.step_sec,
+                                    lo_hz=self.band[0], hi_hz=self.band[1],
+                                    selection=self.selection)
+        else:
+            hr, centers = rgb_to_hr(traces["face"], fps, self.method, scope=self.scope,
+                                    band=self.band, detrend_cutoff=self.detrend_cutoff,
+                                    win_sec=self.window_sec, step_sec=self.step_sec,
+                                    selection=self.selection)
         return Face2PPGResult(fps=float(fps), rgb=traces["face"], valid=valid, bvp=bvp, hr=hr,
                               times=centers, method=self.method,
                               sides={"left": traces["left"], "right": traces["right"]}, grid=grid,
