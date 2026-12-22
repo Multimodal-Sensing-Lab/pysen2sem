@@ -371,6 +371,152 @@ class TestBlinks:
             face_window_summary(record[::-1])
 
 
+def _blinking(onsets, open_level=0.3, depth=0.6, duration=0.25, fps=30.0, seconds=8.0):
+    """An EAR series with one smooth dip of ``depth`` (fraction of the open level) per onset."""
+    t = np.arange(int(round(seconds * fps))) / fps
+    ear = np.full(t.size, float(open_level))
+    for onset in onsets:
+        phase = (t - onset) / duration
+        inside = (phase >= 0) & (phase <= 1)
+        ear[inside] -= open_level * depth * np.sin(np.pi * phase[inside]) ** 2
+    return ear
+
+
+class TestAdaptiveBlinks:
+    """``method="adaptive"``: dips below the open-eye level of the same face."""
+
+    ONSETS = (1.0, 2.5, 4.0, 6.2)
+
+    def test_finds_the_blinks_of_wide_and_narrow_eyes(self):
+        # Wide eyes never fall below 0.22 and narrow eyes never rise above it, so the
+        # fixed threshold finds no blink in either face. The dips are the same.
+        for open_level in (0.55, 0.30, 0.18):
+            run = _run(_blinking(self.ONSETS, open_level).tolist())
+            blinks = detect_blinks(run, method="adaptive")
+            assert len(blinks) == 4
+            # A dip starts where 30 % of it is travelled, shortly after its onset.
+            assert blinks.start.to_numpy() == pytest.approx(
+                np.array(self.ONSETS) + 0.035, abs=0.02)
+        assert len(detect_blinks(_run(_blinking(self.ONSETS, 0.55).tolist()))) == 0
+        assert len(detect_blinks(_run(_blinking(self.ONSETS, 0.18).tolist()))) == 0
+
+    def test_reports_times_depth_and_deepest_closure(self):
+        ear = _blinking(self.ONSETS, open_level=0.3, depth=0.6)
+        blinks = detect_blinks(_run(ear.tolist()), method="adaptive")
+        assert list(blinks.columns) == ["start", "end", "duration", "min_ear", "depth"]
+        assert (blinks.end - blinks.start).to_numpy() == pytest.approx(blinks.duration.to_numpy())
+        # The dip lasts 0.25 s from the open level and back; the part below the 30 %
+        # level is shorter.
+        assert blinks.duration.to_numpy() == pytest.approx([7 / 30] * 4)
+        assert blinks.min_ear.to_numpy() == pytest.approx([0.12] * 4, abs=0.005)
+        assert blinks.depth.to_numpy() == pytest.approx([0.6] * 4, abs=0.05)
+        # start is the first frame of the dip and end the first frame after it
+        for first, after in np.round(blinks[["start", "end"]].to_numpy() * 30).astype(int):
+            assert ear[first - 1] == pytest.approx(0.3) and ear[first] < 0.3
+            assert ear[after - 1] < 0.3 and ear[after] == pytest.approx(0.3)
+
+    def test_shallow_dips_are_not_blinks(self):
+        run = _run(_blinking(self.ONSETS, depth=0.2).tolist())
+        assert len(detect_blinks(run, method="adaptive")) == 0
+        assert len(detect_blinks(run, method="adaptive", min_depth=0.15)) == 4
+
+    def test_long_closures_and_level_changes_are_not_blinks(self):
+        closure = _blinking([2.0], duration=1.5)            # eyes shut for over a second
+        assert len(detect_blinks(_run(closure.tolist()), method="adaptive")) == 0
+        t = np.arange(240) / 30.0                           # the head turns: EAR halves in 4 s
+        drift = 0.4 - 0.2 * np.clip((t - 2.0) / 4.0, 0, 1)
+        assert len(detect_blinks(_run(drift.tolist()), method="adaptive")) == 0
+        # The eyes close and stay closed, or open and stay open: the EAR does not return.
+        for before, after in ((0.4, 0.1), (0.1, 0.4)):
+            step = np.where(t < 4.0, before, after)
+            assert len(detect_blinks(_run(step.tolist()), method="adaptive")) == 0
+        # A blink right after such a change is still found.
+        step = np.where(t < 2.0, 0.4, 0.25) * _blinking([5.0], open_level=1.0)
+        blinks = detect_blinks(_run(step.tolist()), method="adaptive")
+        assert blinks.start.round(1).tolist() == [5.0]
+
+    def test_a_gap_interrupts_a_blink(self):
+        ear = _blinking(self.ONSETS).tolist()
+        ear[33] = None                                      # no mesh inside the first dip
+        for i in range(124, 127):
+            ear[i] = ABSENT                                 # the face leaves during the third
+        blinks = detect_blinks(_run(ear), method="adaptive")
+        assert blinks.start.round(2).tolist() == [2.53, 6.23]
+
+    def test_a_dip_at_the_edge_of_the_record_is_not_confirmed(self):
+        # No frame before the first dip and none after the last: the eye is not seen
+        # open on that side, so the dip is not counted.
+        ear = _blinking((-0.1, 2.0, 7.9)).tolist()
+        assert detect_blinks(_run(ear), method="adaptive").start.round(2).tolist() == [2.03]
+
+    def test_blinks_are_in_time_order_and_never_share_a_frame(self, rng):
+        # Dips of different depths, some of them close together, with landmark noise.
+        onsets = np.sort(rng.uniform(0.5, 28.0, size=40))
+        t = np.arange(900) / 30.0
+        ear = np.full(t.size, 0.3)
+        for onset, depth in zip(onsets, rng.uniform(0.3, 0.9, size=40)):
+            phase = (t - onset) / 0.25
+            inside = (phase >= 0) & (phase <= 1)
+            ear[inside] -= 0.3 * depth * np.sin(np.pi * phase[inside]) ** 2
+        ear = np.clip(ear + rng.normal(0.0, 0.01, size=t.size), 0.01, None)
+        blinks = detect_blinks(_run(ear.tolist()), method="adaptive")
+        assert len(blinks) > 10
+        assert (blinks.start.to_numpy()[1:] >= blinks.end.to_numpy()[:-1] - 1e-9).all()
+
+    def test_does_not_depend_on_the_frame_rate(self):
+        counts, durations = [], []
+        for fps in (15.0, 25.0, 30.0, 60.0, 120.0):
+            ear = _blinking(self.ONSETS, fps=fps)
+            blinks = detect_blinks(_run(ear.tolist(), fps=fps), method="adaptive")
+            counts.append(len(blinks))
+            durations.append(blinks.duration.mean())
+        assert counts == [4] * 5
+        # From 25 fps the measured duration is stable. At 15 fps a dip of 0.25 s is four
+        # frames and the five-frame smoothing widens it.
+        assert max(durations[1:]) - min(durations[1:]) < 0.05
+        assert durations[0] < 0.35
+
+    def test_noise_on_the_open_eye_gives_no_blink(self, rng):
+        ear = 0.3 + rng.normal(0.0, 0.015, size=600)       # 5 % landmark noise, 20 s
+        assert len(detect_blinks(_run(ear.tolist()), method="adaptive")) == 0
+        ear = _blinking(self.ONSETS) + rng.normal(0.0, 0.01, size=240)
+        assert len(detect_blinks(_run(ear.tolist()), method="adaptive")) == 4
+
+    def test_rate_and_window_summary_take_the_method(self):
+        ear = _blinking(self.ONSETS, open_level=0.55)
+        run = _run(ear.tolist())
+        assert blink_rate(run) == 0.0
+        assert blink_rate(run, method="adaptive") == pytest.approx(4 / (8.0 / 60.0))
+        summary = face_window_summary(run, window=2.0, method="adaptive")
+        assert face_window_summary(run, window=2.0).blink_events.max() == 0
+        # Each blink is counted on the frame it ends, in every 2 s window that holds it.
+        ends = np.round(detect_blinks(run, method="adaptive").end.to_numpy() * 30).astype(int)
+        for end in ends:
+            assert summary.blink_events[end] - summary.blink_events[end - 1] == 1
+        assert summary.blink_events.max() == 2              # 1.0 s and 2.5 s share a window
+
+    def test_short_runs_give_no_blink(self):
+        assert detect_blinks(_run([O, C, O]), method="adaptive").empty
+        assert detect_blinks(_run([O]), method="adaptive").empty
+        assert list(detect_blinks(_run([O]), method="adaptive").columns)[-1] == "depth"
+
+    def test_parameters_are_validated(self):
+        run = _run(SCENARIO)
+        with pytest.raises(ValueError, match="method"):
+            detect_blinks(run, method="peaks")
+        with pytest.raises(ValueError, match="min_depth"):
+            detect_blinks(run, method="adaptive", min_depth=0)
+        with pytest.raises(ValueError, match="min_depth"):
+            blink_rate(run, method="adaptive", min_depth=1.0)
+        with pytest.raises(ValueError, match="method"):
+            face_window_summary(run, method="other")
+
+    def test_the_default_method_is_the_validated_threshold_rule(self):
+        run = _run(SCENARIO)
+        assert detect_blinks(run).equals(detect_blinks(run, method="threshold"))
+        assert list(detect_blinks(run).columns) == ["start", "end", "duration", "min_ear"]
+
+
 class TestMouthMovement:
     def test_matches_the_reference_definition(self):
         # |MAR_t - MAR_prev| and its backward rate; 0 on the first frame and after a gap.

@@ -52,7 +52,7 @@ python examples/face_analysis/analyze_video.py --input path/to/clip.mp4 --device
 | --- | --- |
 | `face_feature_sequence(results)` | one row per face per frame: box, head pose, EAR, MAR, iris, expression, gaze, quality |
 | `face_window_summary(results, window=5.0)` | per face per frame: mean / std / min / max over the last 5 s, blinks in the window, dominant expression |
-| `detect_blinks(results, detection_id=i)` | blink events with start, end, duration |
+| `detect_blinks(results, detection_id=i)` | blink events with start, end, duration (`method="adaptive"` needs no threshold per face) |
 | `blink_rate(results, detection_id=i)` | blinks per minute over the time the face was in view |
 | `mouth_movement(results, detection_id=i)` | mouth aspect ratio, its frame-to-frame change and speed |
 

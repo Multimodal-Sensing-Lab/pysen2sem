@@ -98,6 +98,7 @@ on your own data before relying on them.
 | Head orientation (`FaceOrientation`, 1.2x square crop) | AFLW, ground-truth face boxes, \|angles\| < 90° | overall MAE 12.9° (yaw 11.1°, pitch 13.7°, roll 13.8°) |
 | Face mesh (`FaceLandmarks`, 20 %-padded boxes) | 300-W, 51-point inter-ocular NME | NME 4.65 %, 98 % detected |
 | Blinks (`detect_blinks`, EAR 0.22, 3 frames) | MPEBlink test split, event temporal IoU ≥ 0.5 | precision 0.32, recall 0.26, F1 0.29; mean duration error 0.10 s |
+| Blinks (`detect_blinks`, `method="adaptive"`) | same split and protocol, [re-run with the library](#blink-detection-two-methods-on-the-same-protocol) | precision 0.66, recall 0.38, F1 0.49, mean duration error 0.06 s |
 | Mouth openness (`mouth_aspect_ratio`) | FELT reference for RAVDESS speech clips | Pearson r 0.93, MAE 0.033 |
 | Mouth movement (`mouth_movement`) | FELT / RAVDESS speech, paired frames | Pearson r 0.83, MAE 0.012 per frame |
 | Gaze (`GazeEstimator`, ETH-XGaze) | MPIIFaceGaze, all 37,667 samples | mean angular error 8.2° (median 7.7°) |
@@ -106,4 +107,52 @@ on your own data before relying on them.
 
 The blink results show the limits of a fixed EAR threshold on unconstrained video:
 treat blink counts from non-frontal or low-resolution faces as indicative only.
+
+### Blink detection: two methods on the same protocol
+
+`detect_blinks` has two methods that read the same eye aspect ratio. The threshold rule
+is the one validated in the thesis. The adaptive method reads a blink as a short dip
+below the open-eye level of the same face (see
+[Face signals](signals.md#face-signals)). Both were scored on MPEBlink 2.0 with the
+thesis protocol: every annotated person is initialized with the ground-truth face box,
+the mesh comes from `FaceLandmarks`, and a detected blink is correct when it overlaps an
+annotated blink with a temporal IoU of at least 0.5, one to one.
+
+| Split | Method | Precision | Recall | F1 | Duration error | Blink-rate error |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Validation (169 videos, 1,871 blinks) | threshold, 0.22 and 3 frames | 0.257 | 0.259 | 0.258 | 0.090 s | 10.7 / min |
+| Validation | adaptive, `min_depth=0.35` | 0.639 | 0.460 | 0.535 | 0.056 s | 6.8 / min |
+| Test (212 videos, 7,564 blinks) | threshold, 0.22 and 3 frames | 0.324 | 0.255 | 0.285 | 0.105 s | 10.5 / min |
+| Test | adaptive, `min_depth=0.35` | 0.664 | 0.382 | 0.485 | 0.057 s | 7.7 / min |
+
+This run used the released library on 22 December 2026. For the threshold rule it
+reproduces the thesis result (F1 0.285 here, 0.286 in the thesis). The settings of the
+adaptive method were chosen on the validation split only. Six settings of the method
+were scored on the test split while it was developed, with F1 between 0.48 and 0.50.
+
+The numbers also show what the adaptive method does not solve:
+
+- **Recall stays low.** It finds 38 % of the annotated blinks. For 12 % of the blinks
+  the face mesh is missing on more than half of their frames, so no method that reads
+  the mesh can find them.
+- **Small faces are harder.** The table below groups the test sequences by the width of
+  the eye in the image. The adaptive method is better in every group, and both methods
+  lose accuracy as the eye gets smaller.
+- **The frame rates are low.** The videos have 20 to 30 frames per second, so a typical
+  blink covers about six frames. The method is defined in seconds, and it was not
+  validated at 60 frames per second or more.
+- **A closure longer than 0.4 s is not a blink** for the adaptive method.
+
+| Eye width in the image | Sequences | Blinks | F1 threshold | F1 adaptive | Precision / recall adaptive |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| under 15 px | 166 | 1,531 | 0.21 | 0.37 | 0.54 / 0.28 |
+| 15 to 25 px | 226 | 3,255 | 0.27 | 0.44 | 0.60 / 0.34 |
+| 25 to 40 px | 139 | 1,300 | 0.34 | 0.53 | 0.73 / 0.42 |
+| 40 px or more | 118 | 1,448 | 0.35 | 0.66 | 0.83 / 0.55 |
+
+The 38 test sequences in which the mesh was never found (30 blinks) are not in this
+table. Of the 687 test sequences, the adaptive method found more correct blinks in 230,
+the threshold rule in 76, and both the same number in 381.
+
+The threshold rule stays the default, so existing results do not change.
 

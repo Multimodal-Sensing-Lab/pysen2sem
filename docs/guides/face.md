@@ -200,7 +200,9 @@ mouth = s2s.signals.mouth_movement(results, detection_id=1)
 windows = s2s.signals.face_window_summary(results, window=5.0)   # per-face 5-s stats
 ```
 
-See [Face signals](signals.md#face-signals) for the definitions.
+See [Face signals](signals.md#face-signals) for the definitions. For faces at an angle,
+small faces or several people in one video, `detect_blinks(..., method="adaptive")`
+finds more blinks with fewer false ones.
 
 ### Facial regions
 
