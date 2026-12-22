@@ -303,16 +303,21 @@ THESIS_BLINKS = [(4, 4 / 30), (35, 20 / 30), (45, 3 / 30), (55, 5 / 30)]  # (reo
 
 
 class TestBlinks:
+    """``method="threshold"``, the rule of the thesis validation, and what both methods share."""
+
     def test_matches_the_reference_implementation(self):
-        blinks = detect_blinks(_run(SCENARIO))
+        blinks = detect_blinks(_run(SCENARIO), method="threshold")
         assert (blinks.end * 30).round().astype(int).tolist() == [f for f, _ in THESIS_BLINKS]
         assert blinks.duration.tolist() == pytest.approx([d for _, d in THESIS_BLINKS])
         assert (blinks.min_ear == C).all()
+        assert blinks.depth.isna().all()            # the threshold rule measures no depth
 
     def test_rate_counts_the_frames_the_face_was_present(self):
         present = sum(e != ABSENT for e in SCENARIO)
-        assert blink_rate(_run(SCENARIO)) == pytest.approx(4 / (present / 30.0 / 60.0))
-        assert math.isnan(blink_rate(_run([0.3])))
+        rate = blink_rate(_run(SCENARIO), method="threshold")
+        assert rate == pytest.approx(4 / (present / 30.0 / 60.0))
+        for method in ("adaptive", "threshold"):
+            assert math.isnan(blink_rate(_run([0.3]), method=method))
 
     def test_agrees_with_an_independent_find_peaks_implementation(self, rng):
         from scipy.signal import find_peaks
@@ -327,7 +332,7 @@ class TestBlinks:
             # Oracle: closures are flat-topped peaks of -EAR; their plateau is the run.
             _, props = find_peaks(-ear, height=-0.22, plateau_size=1)
             expected = props["plateau_sizes"][props["plateau_sizes"] >= 3] / 30.0
-            got = detect_blinks(_run(ear.tolist()))
+            got = detect_blinks(_run(ear.tolist()), method="threshold")
             assert got.duration.to_numpy() == pytest.approx(expected)
 
     def test_subsampled_video_keeps_its_blinks(self):
@@ -335,25 +340,26 @@ class TestBlinks:
         # must not be mistaken for gaps.
         ear = [O] * 10 + [C] * 4 + [O] * 10 + [C] * 3 + [O] * 10
         times = np.array([i + i // 2 for i in range(len(ear))]) / 30.0
-        assert len(detect_blinks(_run(ear, times=times))) == 2
+        assert len(detect_blinks(_run(ear, times=times), method="threshold")) == 2
 
     def test_faces_are_followed_by_id(self):
         run = _run([O] * 5 + ([C] * 5 + [O] * 5) * 3, ids=(4, 9))
-        assert len(detect_blinks(run, detection_id=4)) == 3
-        assert len(detect_blinks(run, detection_id=9)) == 0
-        with pytest.raises(ValueError, match="pass detection_id"):
-            detect_blinks(run)
+        for method in ("adaptive", "threshold"):
+            assert len(detect_blinks(run, detection_id=4, method=method)) == 3
+            assert len(detect_blinks(run, detection_id=9, method=method)) == 0
+            with pytest.raises(ValueError, match="pass detection_id"):
+                detect_blinks(run, method=method)
 
     def test_iterators_are_accepted(self):
         run = _run(SCENARIO)
         assert blink_rate(iter(run)) == pytest.approx(blink_rate(run))
-        assert len(detect_blinks(frame for frame in run)) == 4
+        assert len(detect_blinks((frame for frame in run), method="threshold")) == 4
 
     def test_parameters_and_timestamps_are_validated(self):
-        with pytest.raises(ValueError, match="threshold"):
-            detect_blinks(_run(SCENARIO), threshold=0)
-        with pytest.raises(ValueError, match="min_closed_frames"):
-            blink_rate(_run(SCENARIO), min_closed_frames=0)
+        with pytest.raises(ValueError, match="threshold must be greater"):
+            detect_blinks(_run(SCENARIO), method="threshold", threshold=0)
+        with pytest.raises(ValueError, match="min_closed_frames must be"):
+            blink_rate(_run(SCENARIO), method="threshold", min_closed_frames=0)
         record = _run([O, C]).to_dict_list()
         record[1]["timestamp"] = None
         with pytest.raises(ValueError, match="no timestamp"):
@@ -392,13 +398,14 @@ class TestAdaptiveBlinks:
         # fixed threshold finds no blink in either face. The dips are the same.
         for open_level in (0.55, 0.30, 0.18):
             run = _run(_blinking(self.ONSETS, open_level).tolist())
-            blinks = detect_blinks(run, method="adaptive")
+            blinks = detect_blinks(run)
             assert len(blinks) == 4
             # A dip starts where 30 % of it is travelled, shortly after its onset.
             assert blinks.start.to_numpy() == pytest.approx(
                 np.array(self.ONSETS) + 0.035, abs=0.02)
-        assert len(detect_blinks(_run(_blinking(self.ONSETS, 0.55).tolist()))) == 0
-        assert len(detect_blinks(_run(_blinking(self.ONSETS, 0.18).tolist()))) == 0
+        for open_level in (0.55, 0.18):
+            run = _run(_blinking(self.ONSETS, open_level).tolist())
+            assert len(detect_blinks(run, method="threshold")) == 0
 
     def test_reports_times_depth_and_deepest_closure(self):
         ear = _blinking(self.ONSETS, open_level=0.3, depth=0.6)
@@ -485,10 +492,11 @@ class TestAdaptiveBlinks:
     def test_rate_and_window_summary_take_the_method(self):
         ear = _blinking(self.ONSETS, open_level=0.55)
         run = _run(ear.tolist())
-        assert blink_rate(run) == 0.0
-        assert blink_rate(run, method="adaptive") == pytest.approx(4 / (8.0 / 60.0))
-        summary = face_window_summary(run, window=2.0, method="adaptive")
-        assert face_window_summary(run, window=2.0).blink_events.max() == 0
+        assert blink_rate(run, method="threshold") == 0.0
+        assert blink_rate(run) == pytest.approx(4 / (8.0 / 60.0))
+        summary = face_window_summary(run, window=2.0)
+        assert face_window_summary(run, window=2.0, method="threshold").blink_events.max() == 0
+        assert face_window_summary(run, window=2.0, min_depth=0.9).blink_events.max() == 0
         # Each blink is counted on the frame it ends, in every 2 s window that holds it.
         ends = np.round(detect_blinks(run, method="adaptive").end.to_numpy() * 30).astype(int)
         for end in ends:
@@ -502,19 +510,45 @@ class TestAdaptiveBlinks:
 
     def test_parameters_are_validated(self):
         run = _run(SCENARIO)
-        with pytest.raises(ValueError, match="method"):
+        with pytest.raises(ValueError, match="method must be one of"):
             detect_blinks(run, method="peaks")
-        with pytest.raises(ValueError, match="min_depth"):
-            detect_blinks(run, method="adaptive", min_depth=0)
-        with pytest.raises(ValueError, match="min_depth"):
+        with pytest.raises(ValueError, match="min_depth must be between"):
+            detect_blinks(run, min_depth=0)
+        with pytest.raises(ValueError, match="min_depth must be between"):
             blink_rate(run, method="adaptive", min_depth=1.0)
-        with pytest.raises(ValueError, match="method"):
+        with pytest.raises(ValueError, match="method must be one of"):
             face_window_summary(run, method="other")
 
-    def test_the_default_method_is_the_validated_threshold_rule(self):
+    def test_the_default_method_is_adaptive(self):
+        run = _run(_blinking(self.ONSETS, open_level=0.55).tolist())
+        assert len(detect_blinks(run)) == 4
+        assert detect_blinks(run).equals(detect_blinks(run, method="adaptive", min_depth=0.35))
+        assert blink_rate(run) == blink_rate(run, method="adaptive")
+        assert face_window_summary(run).equals(face_window_summary(run, method="adaptive"))
+
+    def test_both_methods_return_the_same_columns(self):
+        columns = ["start", "end", "duration", "min_ear", "depth"]
+        for run in (_run(SCENARIO), _run([O])):
+            for method in ("adaptive", "threshold"):
+                assert list(detect_blinks(run, method=method).columns) == columns
+
+    def test_a_setting_of_the_other_method_is_rejected(self):
+        # A call written for the threshold rule must not silently run the adaptive
+        # method, and the other way round.
         run = _run(SCENARIO)
-        assert detect_blinks(run).equals(detect_blinks(run, method="threshold"))
-        assert list(detect_blinks(run).columns) == ["start", "end", "duration", "min_ear"]
+        for call in (detect_blinks, blink_rate, face_window_summary):
+            with pytest.raises(ValueError, match="settings of method='threshold'"):
+                call(run, threshold=0.2)
+            with pytest.raises(ValueError, match="settings of method='threshold'"):
+                call(run, min_closed_frames=2)
+            with pytest.raises(ValueError, match="setting of method='adaptive'"):
+                call(run, method="threshold", min_depth=0.3)
+        assert len(detect_blinks(run, method="threshold", threshold=0.2,
+                                 min_closed_frames=2)) == 5
+        with pytest.raises(TypeError):                      # settings are keyword-only
+            detect_blinks(run, None, 0.22)
+        with pytest.raises(TypeError):
+            face_window_summary(run, 5.0, 0.22)
 
 
 class TestMouthMovement:
@@ -542,7 +576,8 @@ class TestWindowSummary:
         labels = [["Neutral", "Happiness", "Happiness"][i % 3] for i in range(len(SCENARIO))]
         mars = [round(0.1 + 0.3 * abs(math.sin(i / 3.0)), 4) for i in range(len(SCENARIO))]
         summary = face_window_summary(_run(SCENARIO, yaws=yaws, mars=mars,
-                                           expressions=labels), window=0.5)
+                                           expressions=labels), window=0.5,
+                                      method="threshold")
         assert len(summary) == sum(e != ABSENT for e in SCENARIO)
         assert summary.window_frames.max() == 15            # round(0.5 s * 30 fps)
         # The window restarts when the face leaves the view (frames 47-49).

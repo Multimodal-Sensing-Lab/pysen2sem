@@ -200,9 +200,10 @@ mouth = s2s.signals.mouth_movement(results, detection_id=1)
 windows = s2s.signals.face_window_summary(results, window=5.0)   # per-face 5-s stats
 ```
 
-See [Face signals](signals.md#face-signals) for the definitions. For faces at an angle,
-small faces or several people in one video, `detect_blinks(..., method="adaptive")`
-finds more blinks with fewer false ones.
+See [Face signals](signals.md#face-signals) for the definitions. Blinks are detected
+with the adaptive method by default. The threshold rule of the thesis validation is
+`detect_blinks(..., method="threshold")`, and both are compared in
+[Face validation](face-validation.md#blink-detection-two-methods-on-the-same-protocol).
 
 ### Facial regions
 

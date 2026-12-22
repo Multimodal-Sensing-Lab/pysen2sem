@@ -477,7 +477,7 @@ gaps. Times are the frame timestamps; a record without one is rejected.
 | Function | Output |
 | --- | --- |
 | [`face_feature_sequence`][pysen2sem.signals.face_feature_sequence] | DataFrame, one row per face per frame: box, head pose, EAR, MAR, iris, expression, gaze, quality, skin fraction |
-| [`detect_blinks`][pysen2sem.signals.detect_blinks] | DataFrame of blinks: `start`, `end`, `duration`, `min_ear` (and `depth` with `method="adaptive"`) |
+| [`detect_blinks`][pysen2sem.signals.detect_blinks] | DataFrame of blinks: `start`, `end`, `duration`, `min_ear`, `depth` |
 | [`blink_rate`][pysen2sem.signals.blink_rate] | blinks per minute over the time the face was present |
 | [`mouth_movement`][pysen2sem.signals.mouth_movement] | DataFrame: `time`, `mar`, `mar_movement`, `mar_velocity` |
 | [`face_window_summary`][pysen2sem.signals.face_window_summary] | DataFrame, per face per frame: mean / std / min / max of each measure over the last `window` seconds, blinks in the window, dominant expression |
@@ -491,26 +491,31 @@ rate = s2s.signals.blink_rate(results, detection_id=1)
 motion = s2s.signals.mouth_movement(results, detection_id=1)
 windows = s2s.signals.face_window_summary(results, window=5.0)
 
-# Blinks as dips below the open-eye level of each face, with no threshold to tune:
-blinks = s2s.signals.detect_blinks(results, detection_id=1, method="adaptive")
+# The fixed EAR threshold of the thesis validation, to reproduce or compare:
+reference = s2s.signals.detect_blinks(results, detection_id=1, method="threshold")
 ```
 
-- **Blinks.** At least `min_closed_frames` (3) consecutive frames with mean EAR below
-  `threshold` (0.22), counted when the eye reopens; the duration runs from the first
-  closed frame to the reopening frame. These are the settings validated on MPEBlink
-  (see [Face validation](face-validation.md#results-of-the-project-validation)); they
-  suit frontal faces at 25–30 fps. EAR depends on the viewing angle, so tune
-  `threshold` per camera setup.
-- **Blinks, adaptive method.** `method="adaptive"` in `detect_blinks`, `blink_rate` and
-  `face_window_summary` reads a blink as a short dip of the EAR below the open-eye
-  level of the same face. The open-eye level is the running 70 % quantile of the EAR
-  over one second. A dip is a blink when it is at least `min_depth` (0.35) of that
-  level deep, lasts between 0.1 and 0.4 s, and the EAR returns on both sides, so eyes
-  that close and stay closed are not counted. The result has one more column, `depth`.
-  No threshold has to be tuned per person, head pose or camera. On the MPEBlink test
-  split it reached an F1 of 0.49 against 0.29 for the threshold rule (see
+- **Blinks.** `detect_blinks`, `blink_rate` and `face_window_summary` share two blink
+  methods that read the mean EAR of the face. Both were scored on MPEBlink with the same
+  protocol, and the default is the one with the better result (test split: F1 0.49
+  against 0.29, see
   [Face validation](face-validation.md#blink-detection-two-methods-on-the-same-protocol)).
-  The threshold rule stays the default.
+    - `method="adaptive"` (default). A blink is a short dip of the EAR below the
+      open-eye level of the same face, which is the running 70 % quantile of the EAR
+      over one second. A dip is a blink when it is at least `min_depth` (0.35) of that
+      level deep, lasts between 0.1 and 0.4 s, and the EAR returns on both sides. Eyes
+      that close and stay closed, and closures longer than 0.4 s, are not counted. No
+      threshold has to be tuned per person, head pose or camera.
+    - `method="threshold"`. A blink is at least `min_closed_frames` (3) consecutive
+      frames with the EAR below `threshold` (0.22), counted when the eye reopens. This
+      is the rule of the thesis validation. The EAR depends on the face and the viewing
+      angle, so `threshold` has to be tuned per camera setup. Use it to reproduce or
+      compare with those results.
+    - Each method takes only its own settings. `threshold=...` without
+      `method="threshold"` is an error and not a silent switch of method.
+    - A blink has `start` (first frame of the blink), `end` (first frame after it),
+      `duration`, `min_ear` and `depth`, the depth of the dip as a fraction of the
+      open-eye level (`NaN` with the threshold rule, which does not measure it).
 - **Blink rate.** Blinks divided by the time the face was in view — its frames times
   the mean processing interval — so frames without the face do not dilute it.
 - **Mouth movement.** The absolute change of the MAR since the previous frame, and that
@@ -525,9 +530,11 @@ blinks = s2s.signals.detect_blinks(results, detection_id=1, method="adaptive")
     implementation. Blink counting, blink rate, mouth movement and the window summary
     reproduce that implementation on a scenario with gaps and edge cases, and blink
     detection is also cross-checked against an independent `scipy.signal.find_peaks`
-    implementation (`tests/test_motion.py`). The adaptive blink method is tested on
-    synthetic blinks of wide and narrow eyes, at 15 to 120 frames per second, with
-    gaps, long closures and changes of level.
+    implementation (`tests/test_motion.py`). Blink counting there is the threshold
+    rule. The adaptive blink method is tested on synthetic blinks of wide and narrow
+    eyes, at 15 to 120 frames per second, with gaps, long closures and changes of
+    level. The accuracy of both methods on real video is in the
+    [face validation guide](face-validation.md#blink-detection-two-methods-on-the-same-protocol).
 
 ---
 
