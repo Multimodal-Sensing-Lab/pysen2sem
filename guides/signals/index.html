@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../assets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3106,7 +3106,7 @@ gaps. Times are the frame timestamps; a record without one is rejected.</p>
 </tr>
 <tr>
 <td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;detect_blinks&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.detect_blinks"><code>detect_blinks</code></a></td>
-<td>DataFrame of blinks: <code>start</code>, <code>end</code>, <code>duration</code>, <code>min_ear</code></td>
+<td>DataFrame of blinks: <code>start</code>, <code>end</code>, <code>duration</code>, <code>min_ear</code>, <code>depth</code></td>
 </tr>
 <tr>
 <td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;blink_rate&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.blink_rate"><code>blink_rate</code></a></td>
@@ -3129,14 +3129,34 @@ gaps. Times are the frame timestamps; a record without one is rejected.</p>
 </span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="n">rate</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">blink_rate</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="n">motion</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">mouth_movement</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="n">windows</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">face_window_summary</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="c1"># The fixed EAR threshold of the thesis validation, to reproduce or compare:</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="n">reference</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">detect_blinks</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"threshold"</span><span class="p">)</span>
 </span></code></pre></div>
 <ul>
-<li><strong>Blinks.</strong> At least <code>min_closed_frames</code> (3) consecutive frames with mean EAR below
-  <code>threshold</code> (0.22), counted when the eye reopens; the duration runs from the first
-  closed frame to the reopening frame. These are the settings validated on MPEBlink
-  (see <a href="../face-validation/#results-of-the-project-validation">Face validation</a>); they
-  suit frontal faces at 25–30 fps. EAR depends on the viewing angle, so tune
-  <code>threshold</code> per camera setup.</li>
+<li><strong>Blinks.</strong> <code>detect_blinks</code>, <code>blink_rate</code> and <code>face_window_summary</code> share two blink
+  methods that read the mean EAR of the face. Both were scored on MPEBlink with the same
+  protocol, and the default is the one with the better result (test split: F1 0.49
+  against 0.29, see
+  <a href="../face-validation/#blink-detection-two-methods-on-the-same-protocol">Face validation</a>).<ul>
+<li><code>method="adaptive"</code> (default). A blink is a short dip of the EAR below the
+  open-eye level of the same face, which is the running 70 % quantile of the EAR
+  over one second. A dip is a blink when it is at least <code>min_depth</code> (0.35) of that
+  level deep, lasts between 0.1 and 0.4 s, and the EAR returns on both sides. Eyes
+  that close and stay closed, and closures longer than 0.4 s, are not counted. No
+  threshold has to be tuned per person, head pose or camera.</li>
+<li><code>method="threshold"</code>. A blink is at least <code>min_closed_frames</code> (3) consecutive
+  frames with the EAR below <code>threshold</code> (0.22), counted when the eye reopens. This
+  is the rule of the thesis validation. The EAR depends on the face and the viewing
+  angle, so <code>threshold</code> has to be tuned per camera setup. Use it to reproduce or
+  compare with those results.</li>
+<li>Each method takes only its own settings. <code>threshold=...</code> without
+  <code>method="threshold"</code> is an error and not a silent switch of method.</li>
+<li>A blink has <code>start</code> (first frame of the blink), <code>end</code> (first frame after it),
+  <code>duration</code>, <code>min_ear</code> and <code>depth</code>, the depth of the dip as a fraction of the
+  open-eye level (<code>NaN</code> with the threshold rule, which does not measure it).</li>
+</ul>
+</li>
 <li><strong>Blink rate.</strong> Blinks divided by the time the face was in view — its frames times
   the mean processing interval — so frames without the face do not dilute it.</li>
 <li><strong>Mouth movement.</strong> The absolute change of the MAR since the previous frame, and that
@@ -3152,7 +3172,11 @@ two real face meshes committed as a test fixture, against the project's validati
 implementation. Blink counting, blink rate, mouth movement and the window summary
 reproduce that implementation on a scenario with gaps and edge cases, and blink
 detection is also cross-checked against an independent <code>scipy.signal.find_peaks</code>
-implementation (<code>tests/test_motion.py</code>).</p>
+implementation (<code>tests/test_motion.py</code>). Blink counting there is the threshold
+rule. The adaptive blink method is tested on synthetic blinks of wide and narrow
+eyes, at 15 to 120 frames per second, with gaps, long closures and changes of
+level. The accuracy of both methods on real video is in the
+<a href="../face-validation/#blink-detection-two-methods-on-the-same-protocol">face validation guide</a>.</p>
 </div>
 <hr />
 <h2 id="filters-normalization">Filters &amp; Normalization<a class="headerlink" href="#filters-normalization" title="Permanent link">&para;</a></h2>

@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../assets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2578,7 +2578,10 @@ and saved under <code>"faces"</code> in its JSON.</p>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">mouth</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">mouth_movement</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">windows</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">face_window_summary</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>   <span class="c1"># per-face 5-s stats</span>
 </span></code></pre></div>
-<p>See <a href="../signals/#face-signals">Face signals</a> for the definitions.</p>
+<p>See <a href="../signals/#face-signals">Face signals</a> for the definitions. Blinks are detected
+with the adaptive method by default. The threshold rule of the thesis validation is
+<code>detect_blinks(..., method="threshold")</code>, and both are compared in
+<a href="../face-validation/#blink-detection-two-methods-on-the-same-protocol">Face validation</a>.</p>
 <h3 id="facial-regions">Facial regions<a class="headerlink" href="#facial-regions" title="Permanent link">&para;</a></h3>
 <p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceRegions&lt;/span&gt;" href="../../api/face/#pysen2sem.FaceRegions"><code>FaceRegions</code></a> parses each face with SegFace and reports the
 share of its box per face part — how much is visible skin, hair, glasses, a hat:</p>
