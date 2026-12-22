@@ -8,14 +8,23 @@ interrupts a blink, a movement estimate and a summary window rather than being b
 so frames skipped by ``Video(fps=...)`` subsampling are never mistaken for gaps. Times
 are the frames' timestamps; a record without one, or out of capture order, is rejected.
 
-The definitions -- blink counting, blink rate, mouth movement and the window summary --
-are those of the project's face-analysis validation (see the face validation guide),
-and are cross-checked against that implementation in ``tests/test_motion.py``.
+The definitions -- blink rate, mouth movement and the window summary -- are those of the
+project's face-analysis validation (see the face validation guide), and are
+cross-checked against that implementation in ``tests/test_motion.py``.
+
+Blinks can be detected with two methods, and both were scored with the same protocol on
+MPEBlink (see the face validation guide). The default is the one with the better
+result. ``method="adaptive"`` (default) reads a blink as a short dip below the open-eye
+level of the same face, so it does not depend on the absolute eye aspect ratio of a
+face, a head pose or a camera. ``method="threshold"`` is the rule of the thesis
+validation, a run of frames below a fixed eye aspect ratio. It is kept so that those
+results can be reproduced and compared.
 """
 from collections import Counter
 
 import numpy as np
 import pandas as pd
+from scipy.signal import find_peaks, savgol_filter
 
 from .features import eye_aspect_ratio, iris_position, mouth_aspect_ratio
 
@@ -181,11 +190,174 @@ def _mar(face):
     return mouth_aspect_ratio(face) if face.keypoints is not None else None
 
 
-def _check_blink_parameters(threshold, min_closed_frames):
+_BLINK_METHODS = ("adaptive", "threshold")
+_MIN_DEPTH = 0.35                # adaptive method: smallest depth of a blink
+_THRESHOLD = 0.22                # threshold method: EAR below which the eyes are closed
+_MIN_CLOSED_FRAMES = 3           # threshold method: fewest closed frames of a blink
+
+# Fixed settings of the adaptive blink detector. They were chosen on the validation
+# split of MPEBlink together with ``_MIN_DEPTH`` (see the face validation guide). All of
+# them are times or fractions, so they hold at any frame rate.
+_OPEN_LEVEL_WINDOW = 1.0         # s, window of the running open-eye level
+_OPEN_LEVEL_QUANTILE = 0.70      # the open-eye level is this quantile inside the window
+_BLINK_SMOOTHING = 0.2           # s, Savitzky-Golay window (at least five frames)
+_BLINK_BOUNDARY = 0.30           # part of the dip already travelled at onset and offset
+_BLINK_DURATION = (0.10, 0.40)   # s, shortest and longest dip that counts as a blink
+_BLINK_RETURN_WINDOW = 0.2       # s, EAR before and after the dip that is compared
+_BLINK_RETURN = 0.3              # part of the dip the lower of the two sides must clear
+
+
+def _blink_settings(method, min_depth, threshold, min_closed_frames):
+    """Check the blink arguments and fill in the defaults of the chosen method.
+
+    Each method has its own settings. A setting of the other method is rejected instead
+    of being ignored, so a call never runs a different method than its arguments say.
+
+    Returns:
+        tuple: ``(method, min_depth, threshold, min_closed_frames)`` with the defaults
+            filled in.
+    """
+    if method not in _BLINK_METHODS:
+        raise ValueError(f"method must be one of {_BLINK_METHODS}, got {method!r}.")
+    if method == "adaptive" and (threshold is not None or min_closed_frames is not None):
+        raise ValueError(
+            "threshold and min_closed_frames are settings of method='threshold'; the "
+            "default method='adaptive' has min_depth instead. Pass method='threshold' "
+            "to use the fixed EAR threshold.")
+    if method == "threshold" and min_depth is not None:
+        raise ValueError("min_depth is a setting of method='adaptive'; "
+                         "method='threshold' has threshold and min_closed_frames.")
+    min_depth = _MIN_DEPTH if min_depth is None else min_depth
+    threshold = _THRESHOLD if threshold is None else threshold
+    min_closed_frames = _MIN_CLOSED_FRAMES if min_closed_frames is None else min_closed_frames
+    if not 0 < min_depth < 1:
+        raise ValueError(f"min_depth must be between 0 and 1, got {min_depth}.")
     if not threshold > 0:
         raise ValueError(f"threshold must be greater than zero, got {threshold}.")
     if int(min_closed_frames) != min_closed_frames or min_closed_frames < 1:
         raise ValueError(f"min_closed_frames must be an integer >= 1, got {min_closed_frames}.")
+    return method, min_depth, threshold, int(min_closed_frames)
+
+
+def _odd_frames(seconds, interval, minimum):
+    """The odd number of frames closest to ``seconds``, at least ``minimum``."""
+    return max(minimum, int(round(seconds / interval)) | 1)
+
+
+def _relative_closure(ear, interval):
+    """``1 - EAR / open level`` per frame: 0 at the open-eye level, 1 at a zero EAR.
+
+    The open-eye level is a running quantile of the face's own EAR, centred on each
+    frame, so a face with narrow eyes, a turned head or a different camera gets its own
+    reference. The closure is lightly smoothed with a quadratic Savitzky-Golay filter,
+    which keeps the depth and the width of a dip of a few frames. A frame without an
+    EAR stays ``NaN``.
+    """
+    window = _odd_frames(_OPEN_LEVEL_WINDOW, interval, 5)
+    level = (pd.Series(ear)
+             .rolling(window, center=True, min_periods=max(3, window // 4))
+             .quantile(_OPEN_LEVEL_QUANTILE)
+             .to_numpy())
+    with np.errstate(divide="ignore", invalid="ignore"):
+        closure = 1.0 - ear / level
+    closure[~np.isfinite(closure) | ~(level > 1e-6)] = np.nan
+
+    measured = np.isfinite(closure)
+    smoothing = _odd_frames(_BLINK_SMOOTHING, interval, 5)
+    if measured.sum() >= smoothing:
+        index = np.arange(closure.size)
+        filled = np.interp(index, index[measured], closure[measured])
+        closure = np.where(measured, savgol_filter(filled, smoothing, 2), np.nan)
+    return closure
+
+
+def _dip_edge(closure, apex, level, step):
+    """Walk from the apex until the closure falls through ``level``.
+
+    Returns:
+        float: The fractional frame position of the crossing, found by linear
+            interpolation between the two frames around it.
+    """
+    i = apex
+    while 0 <= i + step < closure.size:
+        here, there = closure[i], closure[i + step]
+        if there <= level <= here:
+            span = here - there
+            return float(i + step * (0.0 if span < 1e-12 else (here - level) / span))
+        if there > here and there > closure[apex]:
+            break                                 # climbing into a neighbouring dip
+        i += step
+    return float(i)
+
+
+def _eye_reopens(ear, first, last, margin):
+    """Whether the EAR is clearly higher on both sides of the dip ``first .. last``.
+
+    A blink closes and reopens. When the EAR changes level and stays there -- the eyes
+    close and remain closed, or the head turns quickly -- the running open-eye level
+    lags for a moment and the change looks like a dip. Such a change has one side at
+    the level of the dip, so it is rejected: the lower side must clear at least
+    ``_BLINK_RETURN`` of the height that the higher side has above the deepest point.
+    A dip with no measured frame on one side cannot be confirmed and is rejected too.
+    """
+    before = ear[max(0, first - margin):first]
+    after = ear[last + 1:last + 1 + margin]
+    before, after = before[np.isfinite(before)], after[np.isfinite(after)]
+    if before.size == 0 or after.size == 0:
+        return False
+    lowest = ear[first:last + 1].min()
+    sides = sorted((float(np.median(before)), float(np.median(after))))
+    return sides[0] - lowest >= _BLINK_RETURN * (sides[1] - lowest)
+
+
+def _adaptive_blink_events(times, ear, interval, min_depth):
+    """Blinks as dips below the open-eye level, as
+    ``(start, end, duration, min_ear, end_index, depth)``.
+
+    ``start`` is the time of the first frame of the dip and ``end`` the time of the
+    first frame after it, as for the threshold rule. ``depth`` is the depth of the dip
+    as a fraction of the open-eye level. A dip that holds a frame without an EAR, or
+    whose EAR does not return on both sides, is not a blink.
+    """
+    if ear.size < 5 or not (np.isfinite(interval) and interval > 0):
+        return []
+    measured = np.isfinite(ear)
+    closure = np.nan_to_num(_relative_closure(ear, interval), nan=0.0)
+    shortest, longest = _BLINK_DURATION
+    margin = max(2, int(round(_BLINK_RETURN_WINDOW / interval)))
+    peaks, properties = find_peaks(closure, prominence=min_depth,
+                                   width=(None, max(2.0, longest / interval)))
+    events, taken = [], np.zeros(ear.size, dtype=bool)
+    deepest_first = np.argsort(-properties["prominences"], kind="stable")
+    for apex, depth in zip(peaks[deepest_first], properties["prominences"][deepest_first]):
+        level = closure[apex] - (1.0 - _BLINK_BOUNDARY) * depth
+        onset = _dip_edge(closure, int(apex), level, -1)
+        offset = _dip_edge(closure, int(apex), level, +1)
+        if not shortest <= (offset - onset) * interval <= longest:
+            continue
+        first, last = int(np.floor(onset + 0.5)), int(np.floor(offset + 0.5))
+        if not measured[first:last + 1].all():       # a gap never bridges a blink
+            continue
+        if not _eye_reopens(ear, first, last, margin):
+            continue
+        if taken[first:last + 1].any():              # two dips never share a frame:
+            continue                                 # the deeper one keeps it
+        taken[first:last + 1] = True
+        reopening = last + 1                         # exists, the eye was seen to reopen
+        events.append((times[first], times[reopening], times[reopening] - times[first],
+                       float(ear[first:last + 1].min()), reopening, float(depth)))
+    return sorted(events)
+
+
+def _blinks(frames, times, ear, settings):
+    """The blink events of one EAR series with the settings of ``_blink_settings``, as
+    ``(start, end, duration, min_ear, end_index, depth)``. The threshold rule does not
+    measure a depth, so it is ``NaN`` there."""
+    method, min_depth, threshold, min_closed_frames = settings
+    if method == "adaptive":
+        return _adaptive_blink_events(times, ear, _frame_interval(frames), min_depth)
+    return [event + (float("nan"),)
+            for event in _blink_events(times, ear, threshold, min_closed_frames)]
 
 
 def _blink_events(times, ear, threshold, min_closed_frames):
@@ -204,50 +376,85 @@ def _blink_events(times, ear, threshold, min_closed_frames):
     return events
 
 
-def detect_blinks(data, detection_id=None, threshold=0.22, min_closed_frames=3):
-    """Detect blinks of one face from its eye-aspect-ratio series.
+def detect_blinks(data, detection_id=None, *, method="adaptive", min_depth=None,
+                  threshold=None, min_closed_frames=None):
+    """Detect the blinks of one face from its eye-aspect-ratio series.
 
-    A blink is at least ``min_closed_frames`` consecutive frames with mean EAR below
-    ``threshold``, counted when the eye reopens. A gap -- a frame without the face or
-    without its mesh -- interrupts a closure, which is then not counted. The duration
-    runs from the first closed frame to the reopening frame (closed frames times the
-    frame interval). The EAR threshold (Soukupová & Čech, CVWW 2016) and the defaults
-    ``threshold=0.22``, ``min_closed_frames=3`` are the settings validated on MPEBlink
-    (see the face validation guide); they suit frontal faces at 25-30 fps. EAR depends
-    on the viewing angle, so tune ``threshold`` per camera setup.
+    Both methods read the mean EAR of the face per frame (Soukupová & Čech, CVWW 2016).
+    They were scored with the same protocol on MPEBlink, and the default is the method
+    with the better result: on the test split ``"adaptive"`` reached an F1 of 0.49
+    (precision 0.66, recall 0.38) and ``"threshold"`` 0.29 (0.32, 0.26). See the face
+    validation guide for the protocol and the limits of both.
+
+    ``method="adaptive"`` (default): a blink is a short dip of the EAR below the
+    open-eye level of the same face. The open-eye level is the running 70 % quantile of
+    the EAR over one second, and the closure is the fraction of that level the EAR has
+    lost. A dip is a blink when it is at least ``min_depth`` deep, lasts between 0.1 and
+    0.4 s (measured where the eye has travelled 30 % of the way into the dip), and the
+    eye reopens: the EAR is clearly higher on both sides of the dip. Because the
+    reference is the face's own open eye, no threshold has to be tuned per person, head
+    pose or camera. A closure longer than 0.4 s, and eyes that close and stay closed,
+    are not counted as blinks.
+
+    ``method="threshold"``: a blink is at least ``min_closed_frames`` consecutive frames
+    with mean EAR below ``threshold``, counted when the eye reopens. The duration runs
+    from the first closed frame to the reopening frame. This is the rule of the thesis
+    validation, with its calibrated settings ``threshold=0.22`` and
+    ``min_closed_frames=3``. The EAR depends on the face and the viewing angle, so this
+    method needs ``threshold`` tuned per camera setup. Use it to reproduce or compare
+    with those results.
+
+    With either method a gap -- a frame without the face or without its mesh --
+    interrupts a blink, which is then not counted.
 
     Args:
         data (VideoResults | Iterable[FrameResult] | list[dict]): A Video run whose face
             stages included [`FaceLandmarks`][pysen2sem.FaceLandmarks].
         detection_id (int, optional): The face to analyse. Defaults to ``None``, which
             is valid only when every frame has at most one face.
+        method (str, optional): ``"adaptive"`` or ``"threshold"``. Defaults to
+            ``"adaptive"``.
+        min_depth (float, optional): Smallest depth of a dip, as a fraction of the
+            open-eye level, between 0 and 1. Only for ``method="adaptive"``. Defaults
+            to ``None``, which means ``0.35``.
         threshold (float, optional): Mean EAR below which the eyes count as closed.
-            Defaults to ``0.22``.
+            Only for ``method="threshold"``. Defaults to ``None``, which means ``0.22``.
         min_closed_frames (int, optional): Fewest consecutive closed frames that make
-            a blink. Defaults to ``3``.
+            a blink. Only for ``method="threshold"``. Defaults to ``None``, which means
+            ``3``.
 
     Returns:
-        pandas.DataFrame: One row per blink with ``start`` and ``end`` (s),
-            ``duration`` (s) and ``min_ear`` (the deepest closure).
+        pandas.DataFrame: One row per blink, in time order, with ``start`` and ``end``
+            (s), ``duration`` (s), ``min_ear`` (the lowest EAR of the blink) and
+            ``depth`` (the depth of the dip as a fraction of the open-eye level).
+            ``start`` is the first frame of the blink and ``end`` the first frame after
+            it. ``depth`` is ``NaN`` with ``method="threshold"``, which does not
+            measure it.
 
     Raises:
         ValueError: If ``detection_id`` is ``None`` but a frame holds several faces, a
-            frame record has no timestamp, the records are not in capture order, or a
-            parameter is out of range.
+            frame record has no timestamp, the records are not in capture order, a
+            setting is out of range, or a setting of the other method is passed.
 
     Example:
         ```python
         blinks = s2s.signals.detect_blinks(results, detection_id=1)
         print(len(blinks), blinks.duration.mean())
+
+        # The fixed EAR threshold of the thesis validation, for comparison:
+        reference = s2s.signals.detect_blinks(results, detection_id=1, method="threshold")
         ```
     """
-    _check_blink_parameters(threshold, min_closed_frames)
-    times, ear, _ = _track(_frames(data), detection_id, _mean_ear)
-    events = _blink_events(times, ear, threshold, min_closed_frames)
-    return pd.DataFrame([e[:4] for e in events], columns=["start", "end", "duration", "min_ear"])
+    settings = _blink_settings(method, min_depth, threshold, min_closed_frames)
+    frames = _frames(data)
+    times, ear, _ = _track(frames, detection_id, _mean_ear)
+    events = _blinks(frames, times, ear, settings)
+    return pd.DataFrame([event[:4] + event[5:] for event in events],
+                        columns=["start", "end", "duration", "min_ear", "depth"])
 
 
-def blink_rate(data, detection_id=None, threshold=0.22, min_closed_frames=3):
+def blink_rate(data, detection_id=None, *, method="adaptive", min_depth=None,
+               threshold=None, min_closed_frames=None):
     """Blinks per minute of one face over the time it was present.
 
     The rate divides the blinks of
@@ -259,8 +466,14 @@ def blink_rate(data, detection_id=None, threshold=0.22, min_closed_frames=3):
         data (VideoResults | Iterable[FrameResult] | list[dict]): As for
             [`detect_blinks`][pysen2sem.signals.detect_blinks].
         detection_id (int, optional): The face to analyse. Defaults to ``None``.
-        threshold (float, optional): As for ``detect_blinks``. Defaults to ``0.22``.
-        min_closed_frames (int, optional): As for ``detect_blinks``. Defaults to ``3``.
+        method (str, optional): Blink method, ``"adaptive"`` or ``"threshold"``, as for
+            ``detect_blinks``. Defaults to ``"adaptive"``.
+        min_depth (float, optional): Setting of ``method="adaptive"``, as for
+            ``detect_blinks``. Defaults to ``None`` (``0.35``).
+        threshold (float, optional): Setting of ``method="threshold"``, as for
+            ``detect_blinks``. Defaults to ``None`` (``0.22``).
+        min_closed_frames (int, optional): Setting of ``method="threshold"``, as for
+            ``detect_blinks``. Defaults to ``None`` (``3``).
 
     Returns:
         float: Blinks per minute, or ``NaN`` when the run has fewer than two frames or
@@ -274,13 +487,13 @@ def blink_rate(data, detection_id=None, threshold=0.22, min_closed_frames=3):
         rate = s2s.signals.blink_rate(results, detection_id=1)   # e.g. 17.2
         ```
     """
-    _check_blink_parameters(threshold, min_closed_frames)
+    settings = _blink_settings(method, min_depth, threshold, min_closed_frames)
     frames = _frames(data)
     times, ear, present = _track(frames, detection_id, _mean_ear)
     observed = present.sum() * _frame_interval(frames)
     if not observed > 0:
         return float("nan")
-    return len(_blink_events(times, ear, threshold, min_closed_frames)) / (observed / 60.0)
+    return len(_blinks(frames, times, ear, settings)) / (observed / 60.0)
 
 
 def _movement(times, mar):
@@ -341,7 +554,8 @@ _SUMMARISED = ("yaw", "pitch", "roll", "ear", "iris_x", "iris_y", "mar", "mar_mo
                "brightness", "sharpness", "area_ratio")
 
 
-def face_window_summary(data, window=5.0, threshold=0.22, min_closed_frames=3):
+def face_window_summary(data, window=5.0, *, method="adaptive", min_depth=None,
+                        threshold=None, min_closed_frames=None):
     """Sliding-window statistics of every face, one row per face per frame.
 
     For each face and frame, summarises the face's last ``window`` seconds of
@@ -351,16 +565,22 @@ def face_window_summary(data, window=5.0, threshold=0.22, min_closed_frames=3):
     that ended in the window, and the most frequent expression. Frames without a
     measure (e.g. no mesh) are skipped for that measure only. This is the temporal
     aggregation of the project's face-analysis validation (see the face validation
-    guide).
+    guide). The blinks are those of
+    [`detect_blinks`][pysen2sem.signals.detect_blinks] with the same method and
+    settings.
 
     Args:
         data (VideoResults | Iterable[FrameResult] | list[dict]): A Video run with face
             stages.
         window (float, optional): Window length in seconds. Defaults to ``5.0``.
-        threshold (float, optional): Blink EAR threshold, as for
-            [`detect_blinks`][pysen2sem.signals.detect_blinks]. Defaults to ``0.22``.
-        min_closed_frames (int, optional): Blink minimum closure, as for
-            ``detect_blinks``. Defaults to ``3``.
+        method (str, optional): Blink method, ``"adaptive"`` or ``"threshold"``, as for
+            ``detect_blinks``. Defaults to ``"adaptive"``.
+        min_depth (float, optional): Setting of ``method="adaptive"``, as for
+            ``detect_blinks``. Defaults to ``None`` (``0.35``).
+        threshold (float, optional): Setting of ``method="threshold"``, as for
+            ``detect_blinks``. Defaults to ``None`` (``0.22``).
+        min_closed_frames (int, optional): Setting of ``method="threshold"``, as for
+            ``detect_blinks``. Defaults to ``None`` (``3``).
 
     Returns:
         pandas.DataFrame: Columns ``time`` (s), ``frame``, ``detection_id``,
@@ -371,8 +591,9 @@ def face_window_summary(data, window=5.0, threshold=0.22, min_closed_frames=3):
             not summarised.
 
     Raises:
-        ValueError: If ``window`` or a blink parameter is out of range, a frame record
-            has no timestamp, or the records are not in capture order.
+        ValueError: If ``window`` or a blink setting is out of range, a setting of the
+            other blink method is passed, a frame record has no timestamp, or the
+            records are not in capture order.
 
     Example:
         ```python
@@ -382,7 +603,7 @@ def face_window_summary(data, window=5.0, threshold=0.22, min_closed_frames=3):
     """
     if not window > 0:
         raise ValueError(f"window must be greater than zero, got {window}.")
-    _check_blink_parameters(threshold, min_closed_frames)
+    settings = _blink_settings(method, min_depth, threshold, min_closed_frames)
     frames = _frames(data)
     interval = _frame_interval(frames)
     size = max(1, int(round(window / interval))) if np.isfinite(interval) else 1
@@ -395,7 +616,7 @@ def face_window_summary(data, window=5.0, threshold=0.22, min_closed_frames=3):
         _, mar, _ = _track(frames, face_id, _mar)
         movement, _ = _movement(times, mar)
         ended = np.zeros(len(frames), bool)
-        for event in _blink_events(times, ear, threshold, min_closed_frames):
+        for event in _blinks(frames, times, ear, settings):
             ended[event[4]] = True
         by_frame = [next((f for f in (faces or []) if f.id == face_id), None)
                     for _, _, faces in frames]
