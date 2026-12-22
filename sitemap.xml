@@ -168,4 +168,16 @@
          <loc>https://multimodal-sensing-lab.github.io/pysen2sem/guides/video/</loc>
          <lastmod>2026-12-22</lastmod>
     </url>
+    <url>
+         <loc>https://multimodal-sensing-lab.github.io/pysen2sem/validation/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://multimodal-sensing-lab.github.io/pysen2sem/validation/face-analysis/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
+    <url>
+         <loc>https://multimodal-sensing-lab.github.io/pysen2sem/validation/rppg-heart-rate/</loc>
+         <lastmod>2026-12-22</lastmod>
+    </url>
 </urlset>

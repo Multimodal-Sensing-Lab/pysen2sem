@@ -1,0 +1,4091 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="PySen2Sem (formerly Physiotrack): an open-source Python framework that turns sensor data about people into interpretable information for intelligent systems. Released for RGB video: detection, 2D/3D pose, segmentation, depth, face analysis, multi-object tracking, and physiological/motion signals (rPPG, joint angles, ROM).">
+      
+      
+        <meta name="author" content="Multimodal Sensing Lab, University of Oulu">
+      
+      
+        <link rel="canonical" href="https://multimodal-sensing-lab.github.io/pysen2sem/validation/rppg-heart-rate/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../face-analysis/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>rPPG Heart Rate - PySen2Sem (formerly Physiotrack)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rppg-heart-rate-validation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="PySen2Sem (formerly Physiotrack)" class="md-header__button md-logo" aria-label="PySen2Sem (formerly Physiotrack)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 1c0 2.7 1.56 5.16 4 6.32V22h2v-7h2v7h2V7.31C17.44 6.16 19 3.7 19 1h-2a5 5 0 0 1-5 5 5 5 0 0 1-5-5m5 0c-1.11 0-2 .89-2 2s.89 2 2 2 2-.89 2-2-.89-2-2-2"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PySen2Sem (formerly Physiotrack)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              rPPG Heart Rate
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Multimodal-Sensing-Lab/pysen2sem" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Multimodal-Sensing-Lab/pysen2sem
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Validation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../model-zoo/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Model Zoo
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../roadmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../api/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="PySen2Sem (formerly Physiotrack)" class="md-nav__button md-logo" aria-label="PySen2Sem (formerly Physiotrack)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 1c0 2.7 1.56 5.16 4 6.32V22h2v-7h2v7h2V7.31C17.44 6.16 19 3.7 19 1h-2a5 5 0 0 1-5 5 5 5 0 0 1-5-5m5 0c-1.11 0-2 .89-2 2s.89 2 2 2 2-.89 2-2-.89-2-2-2"/></svg>
+
+    </a>
+    PySen2Sem (formerly Physiotrack)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Multimodal-Sensing-Lab/pysen2sem" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Multimodal-Sensing-Lab/pysen2sem
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get Started
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/pose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pose Estimation (2D)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/pose3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Pose & Canonicalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/face/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Face Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/face-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Face Detection & Tracking Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/camera-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera Motion & Compensated Tracks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals (rPPG · Motion · ROM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Validation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rPPG Heart Rate
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rPPG Heart Rate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Databases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#all-metrics-by-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All metrics by database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#by-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        By condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default method
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#region-of-interest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Region of interest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-of-the-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of the filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#selection-among-spectral-lobes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selection among spectral lobes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison-with-the-face2ppg-paper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison with the Face2PPG paper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducing-the-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducing the numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../face-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Face Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-zoo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Zoo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictors
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Predictors
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/pose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pose (2D)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/pose3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pose 3D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segmentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/face/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Face
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result Objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video Orchestrator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/pose-postprocessing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pose Post-processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlay Views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/signals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_10" id="__nav_7_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/signals/rppg/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rPPG / Heart Rate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/signals/motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Motion & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/signals/face/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Face Signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/signals/filters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/signals/normalize/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Normalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/signals/evaluate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signal Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/signals/plotting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Databases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#all-metrics-by-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All metrics by database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#by-condition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        By condition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default method
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#region-of-interest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Region of interest
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-of-the-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of the filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#selection-among-spectral-lobes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selection among spectral lobes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison-with-the-face2ppg-paper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison with the Face2PPG paper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducing-the-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducing the numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="rppg-heart-rate-validation">rPPG Heart Rate Validation<a class="headerlink" href="#rppg-heart-rate-validation" title="Permanent link">&para;</a></h1>
+<p>This page reports the heart rate error of the six rPPG methods of the framework on four
+public databases, with one protocol for all of them. The measured pipeline is the
+offline <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Face2PPG&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.Face2PPG"><code>Face2PPG</code></a> pipeline of the
+<a href="../../guides/signals/#offline-the-face2ppg-pipeline">Signals guide</a>. All numbers come
+from one run of the library on 22 December 2026. The page is part of the
+<a href="../">validation of the framework</a>.</p>
+<p>The main results:</p>
+<ul>
+<li>On PURE and UBFC-rPPG the best method, POS, has a mean absolute error of 0.4 to
+  1.0 bpm.</li>
+<li>On LGI-PPGI, which has head rotation, talking and exercise, the error of POS is
+  4.9 bpm: 1.3 bpm at rest and 7.4 bpm during exercise.</li>
+<li>On COHFACE the methods fail in most recordings. Over the database the error of every
+  method is larger than the error of a constant guess, and the correlation with the
+  reference is close to zero.</li>
+<li>POS has the lowest error and is the default method of the framework.</li>
+<li>The normalized face has a modestly lower error than the other two regions of the
+  framework. The difference appears when the face moves.</li>
+<li>The optional selection among spectral lobes lowers the error on COHFACE to the level
+  of the constant guess and raises it on the other databases. The plain peak stays the
+  default.</li>
+</ul>
+<h2 id="databases">Databases<a class="headerlink" href="#databases" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Database</th>
+<th style="text-align: right;">Recordings</th>
+<th style="text-align: right;">Participants</th>
+<th>Video</th>
+<th>Reference</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LGI-PPGI (Pilz et al., 2018)</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">6</td>
+<td>640 × 480, 25 fps, uncompressed</td>
+<td>finger pulse oximeter, 60 Hz</td>
+<td>resting, head rotation, talking, exercise in a gym</td>
+</tr>
+<tr>
+<td>COHFACE (Heusch et al., 2017)</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">40</td>
+<td>640 × 480, 20 fps, MPEG-4 compression</td>
+<td>contact PPG, 256 Hz</td>
+<td>studio lamp, natural light</td>
+</tr>
+<tr>
+<td>PURE (Stricker et al., 2014)</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">10</td>
+<td>640 × 480, 30 fps, lossless images</td>
+<td>finger pulse oximeter, about 60 Hz</td>
+<td>steady, talking, slow and fast translation, small and medium rotation</td>
+</tr>
+<tr>
+<td>UBFC-rPPG 1 (Bobbia et al., 2019)</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td>640 × 480, about 29 fps, uncompressed</td>
+<td>finger pulse oximeter</td>
+<td>sitting still</td>
+</tr>
+<tr>
+<td>UBFC-rPPG 2 (Bobbia et al., 2019)</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">26</td>
+<td>640 × 480, 23 to 30 fps, uncompressed</td>
+<td>finger pulse oximeter</td>
+<td>mathematical game with a time limit</td>
+</tr>
+</tbody>
+</table>
+<p>COHFACE uses the 160 recordings of its protocol file. PURE has 59 recordings in our
+copy, recording 06-02 is not part of it. UBFC-rPPG 2 has 42 recordings. The table and
+the results use the 26 recordings that the Face2PPG paper used, so that the two can be
+compared. On all 42 recordings the error of POS is 0.9 ± 1.0 bpm.</p>
+<p>Review the licence and the access terms of each database at its official source before
+you download or use it. The databases are not part of this repository.</p>
+<h2 id="protocol">Protocol<a class="headerlink" href="#protocol" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Region.</strong> The face is detected on the first frame and followed with the face mesh.
+   Each frame is warped to the normalized face, and the mean color of the normalized
+   face is one sample. The face was measured in every frame of 274 recordings and in
+   at least 99.4 % of the frames of the other three, all of LGI-PPGI.</li>
+<li><strong>Time base.</strong> The color trace and the contact PPG are put on the same even time
+   grid at the frame rate of the video. The time stamps of the frames are used where
+   the database gives them (PURE, UBFC-rPPG, LGI-PPGI). The oximeter file of LGI-PPGI
+   has no time stamps. We take its rate as 60 Hz and its start as 1.9 s before the first
+   frame. Both values were estimated from the data: the number of samples over the
+   duration of the long videos, and the delay at which the pulse waveform of the face
+   matches the waveform of the oximeter.</li>
+<li><strong>Pulse signal.</strong> <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;rgb_to_bvp&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.rgb_to_bvp"><code>rgb_to_bvp</code></a> applies the method to
+   the whole color trace, removes the slow trend (smoothness priors, λ = 10) and filters
+   the result to 0.75 to 4 Hz with a zero-phase Butterworth filter of order 6.</li>
+<li><strong>Heart rate.</strong> <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_to_hr"><code>bvp_to_hr</code></a> takes windows of 10 s
+   every second. The heart rate of a window is the peak of its Welch spectrum between
+   0.75 and 4 Hz (45 to 240 bpm). The reference heart rate is computed with the same
+   function from the contact PPG of the database. The heart rate values that the
+   oximeters report are not used.</li>
+<li><strong>Constant guess.</strong> As a floor, each recording is also scored with one constant
+   value, the mean reference heart rate of the other participants of the database. A
+   method with an error near this value and a correlation near zero does not measure
+   the heart rate.</li>
+</ol>
+<p>The heart rate of a window does not depend on the windows before it, and the heart rate
+series is not smoothed. The methods have no trained parameters, and no setting was tuned
+on these databases. Two choices were made with these recordings: the default method and
+the order of the filtering. The numbers below are therefore not an independent test of
+these two choices.</p>
+<h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
+<p>Each recording gives two heart rate series over the same windows: the estimate from the
+face and the reference from the contact PPG. With <code>e</code> the estimate and <code>r</code> the
+reference of a window, the metrics of one recording are:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAE</td>
+<td>mean of <code>abs(e - r)</code> over the windows, in bpm</td>
+<td>Average error of one window</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td>square root of the mean of <code>(e - r)²</code>, in bpm</td>
+<td>As the MAE, with more weight on large errors. A value far above the MAE means a few windows with a large error</td>
+</tr>
+<tr>
+<td>Bias</td>
+<td>mean of <code>e - r</code>, in bpm</td>
+<td>Negative when the estimate is below the reference on average</td>
+</tr>
+<tr>
+<td>PCC</td>
+<td>Pearson correlation coefficient between <code>e</code> and <code>r</code> over the windows</td>
+<td>Whether the estimate follows the changes of the heart rate inside the recording</td>
+</tr>
+</tbody>
+</table>
+<p>The value of a database is computed over its recordings, and every recording has the
+same weight whatever its length:</p>
+<ul>
+<li><strong>MAE ± SD</strong>: mean and standard deviation of the MAE of the recordings,</li>
+<li><strong>RMSE</strong> and <strong>bias</strong>: mean over the recordings,</li>
+<li><strong>PCC</strong>: median over the recordings,</li>
+<li><strong>MAE under 2 bpm</strong> and <strong>under 5 bpm</strong>: share of the recordings with an MAE below
+  that value. It separates a method that is slightly wrong everywhere from a method
+  that fails in a part of the recordings.</li>
+</ul>
+<p>Two remarks help to read the numbers. The PCC of a recording in which the heart rate
+hardly changes is low even for a correct estimate, so it is informative mostly together
+with the MAE. The comparison of two methods on the same recordings uses the Wilcoxon
+signed-rank test on the paired MAE of the recordings, and p is its two-sided p-value.</p>
+<h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h2>
+<p>MAE ± SD in bpm, and the median PCC after the slash. The number of recordings is in
+brackets.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">LGI-PPGI (24)</th>
+<th style="text-align: right;">COHFACE (160)</th>
+<th style="text-align: right;">PURE (59)</th>
+<th style="text-align: right;">UBFC-rPPG 1 (8)</th>
+<th style="text-align: right;">UBFC-rPPG 2 (26)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td style="text-align: right;">4.9 ± 5.3 / 0.56</td>
+<td style="text-align: right;">12.0 ± 7.5 / 0.09</td>
+<td style="text-align: right;">0.6 ± 1.4 / 0.97</td>
+<td style="text-align: right;">0.4 ± 0.2 / 0.98</td>
+<td style="text-align: right;">1.0 ± 1.2 / 0.98</td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td style="text-align: right;">6.3 ± 6.1 / 0.34</td>
+<td style="text-align: right;">13.1 ± 6.3 / 0.03</td>
+<td style="text-align: right;">0.6 ± 1.4 / 0.97</td>
+<td style="text-align: right;">0.8 ± 0.7 / 0.95</td>
+<td style="text-align: right;">1.0 ± 1.3 / 0.97</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td style="text-align: right;">7.3 ± 7.3 / 0.39</td>
+<td style="text-align: right;">11.5 ± 7.5 / 0.08</td>
+<td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
+<td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
+<td style="text-align: right;">1.8 ± 2.2 / 0.96</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td style="text-align: right;">7.5 ± 7.1 / 0.33</td>
+<td style="text-align: right;">11.6 ± 7.5 / 0.09</td>
+<td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
+<td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
+<td style="text-align: right;">1.9 ± 2.3 / 0.96</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td style="text-align: right;">8.0 ± 6.9 / 0.21</td>
+<td style="text-align: right;">13.9 ± 7.0 / 0.04</td>
+<td style="text-align: right;">2.6 ± 7.4 / 0.94</td>
+<td style="text-align: right;">0.8 ± 0.9 / 0.98</td>
+<td style="text-align: right;">2.6 ± 3.2 / 0.92</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td style="text-align: right;">15.3 ± 13.6 / 0.11</td>
+<td style="text-align: right;">11.3 ± 7.8 / 0.11</td>
+<td style="text-align: right;">6.6 ± 14.2 / 0.76</td>
+<td style="text-align: right;">5.7 ± 4.9 / 0.46</td>
+<td style="text-align: right;">4.8 ± 8.1 / 0.74</td>
+</tr>
+<tr>
+<td>Constant guess</td>
+<td style="text-align: right;">17.2 ± 12.0</td>
+<td style="text-align: right;">10.2 ± 5.9</td>
+<td style="text-align: right;">17.5 ± 18.5</td>
+<td style="text-align: right;">13.4 ± 7.7</td>
+<td style="text-align: right;">17.8 ± 9.8</td>
+</tr>
+</tbody>
+</table>
+<p>We can observe three groups of databases.</p>
+<p>On PURE and UBFC-rPPG, where the video is not compressed and the participants sit in
+front of the camera, POS, CHROM, LGI and OMIT stay below 2 bpm and their heart rate
+series follow the reference (median PCC of 0.93 or more). GREEN, which has no
+compensation of motion or illumination, has an error of 4.8 to 6.6 bpm.</p>
+<p>On LGI-PPGI the error is higher for every method. POS has the lowest error, 4.9 bpm,
+and GREEN is close to the constant guess (15.3 against 17.2 bpm).</p>
+<p>On COHFACE the error of every method (11.3 to 13.9 bpm) is higher than the error of the
+constant guess (10.2 bpm), and the median PCC is 0.11 or less. This is probably due to
+the compression of its videos, which is known to degrade the pulse signal (McDuff et
+al., 2017). The two lighting conditions differ. With natural light the methods fail: at
+most 1 % of the recordings have an error under 2 bpm. With the studio lamp a part of
+the recordings is measured. GREEN has an error under 2 bpm in 26 % of them and POS in
+15 %, and GREEN is the only method whose error is lower than the constant guess of that
+condition (7.9 against 10.5 bpm, p = 0.007, Wilcoxon signed-rank test).</p>
+<h3 id="all-metrics-by-database">All metrics by database<a class="headerlink" href="#all-metrics-by-database" title="Permanent link">&para;</a></h3>
+<p>One table for each database, with the normalized face and the plain peak. The number of
+recordings is in brackets.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="lgi-ppgi-24" name="__tabbed_1" type="radio" /><input id="cohface-160" name="__tabbed_1" type="radio" /><input id="pure-59" name="__tabbed_1" type="radio" /><input id="ubfc-rppg-1-8" name="__tabbed_1" type="radio" /><input id="ubfc-rppg-2-26" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="lgi-ppgi-24">LGI-PPGI (24)</label><label for="cohface-160">COHFACE (160)</label><label for="pure-59">PURE (59)</label><label for="ubfc-rppg-1-8">UBFC-rPPG 1 (8)</label><label for="ubfc-rppg-2-26">UBFC-rPPG 2 (26)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">MAE ± SD (bpm)</th>
+<th style="text-align: right;">RMSE (bpm)</th>
+<th style="text-align: right;">Bias (bpm)</th>
+<th style="text-align: right;">PCC, median</th>
+<th style="text-align: right;">MAE under 2 bpm</th>
+<th style="text-align: right;">MAE under 5 bpm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td style="text-align: right;">4.9 ± 5.3</td>
+<td style="text-align: right;">9.7</td>
+<td style="text-align: right;">-2.3</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">29 %</td>
+<td style="text-align: right;">75 %</td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td style="text-align: right;">6.3 ± 6.1</td>
+<td style="text-align: right;">12.3</td>
+<td style="text-align: right;">-2.9</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">33 %</td>
+<td style="text-align: right;">50 %</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td style="text-align: right;">7.3 ± 7.3</td>
+<td style="text-align: right;">12.9</td>
+<td style="text-align: right;">-3.1</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">29 %</td>
+<td style="text-align: right;">50 %</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td style="text-align: right;">7.5 ± 7.1</td>
+<td style="text-align: right;">13.8</td>
+<td style="text-align: right;">-2.9</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">29 %</td>
+<td style="text-align: right;">42 %</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td style="text-align: right;">8.0 ± 6.9</td>
+<td style="text-align: right;">13.5</td>
+<td style="text-align: right;">-4.7</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">25 %</td>
+<td style="text-align: right;">38 %</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td style="text-align: right;">15.3 ± 13.6</td>
+<td style="text-align: right;">19.5</td>
+<td style="text-align: right;">-11.2</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">21 %</td>
+<td style="text-align: right;">29 %</td>
+</tr>
+<tr>
+<td>Constant guess</td>
+<td style="text-align: right;">17.2 ± 12.0</td>
+<td style="text-align: right;">18.2</td>
+<td style="text-align: right;">-0.0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">4 %</td>
+<td style="text-align: right;">21 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">MAE ± SD (bpm)</th>
+<th style="text-align: right;">RMSE (bpm)</th>
+<th style="text-align: right;">Bias (bpm)</th>
+<th style="text-align: right;">PCC, median</th>
+<th style="text-align: right;">MAE under 2 bpm</th>
+<th style="text-align: right;">MAE under 5 bpm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td style="text-align: right;">12.0 ± 7.5</td>
+<td style="text-align: right;">17.5</td>
+<td style="text-align: right;">-0.3</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">8 %</td>
+<td style="text-align: right;">18 %</td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td style="text-align: right;">13.1 ± 6.3</td>
+<td style="text-align: right;">17.9</td>
+<td style="text-align: right;">-0.9</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">1 %</td>
+<td style="text-align: right;">6 %</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td style="text-align: right;">11.5 ± 7.5</td>
+<td style="text-align: right;">15.9</td>
+<td style="text-align: right;">-2.5</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">8 %</td>
+<td style="text-align: right;">20 %</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td style="text-align: right;">11.6 ± 7.5</td>
+<td style="text-align: right;">16.0</td>
+<td style="text-align: right;">-2.4</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">8 %</td>
+<td style="text-align: right;">21 %</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td style="text-align: right;">13.9 ± 7.0</td>
+<td style="text-align: right;">18.8</td>
+<td style="text-align: right;">-1.7</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">2 %</td>
+<td style="text-align: right;">8 %</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td style="text-align: right;">11.3 ± 7.8</td>
+<td style="text-align: right;">17.5</td>
+<td style="text-align: right;">+0.7</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">14 %</td>
+<td style="text-align: right;">29 %</td>
+</tr>
+<tr>
+<td>Constant guess</td>
+<td style="text-align: right;">10.2 ± 5.9</td>
+<td style="text-align: right;">10.6</td>
+<td style="text-align: right;">+0.0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">6 %</td>
+<td style="text-align: right;">23 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">MAE ± SD (bpm)</th>
+<th style="text-align: right;">RMSE (bpm)</th>
+<th style="text-align: right;">Bias (bpm)</th>
+<th style="text-align: right;">PCC, median</th>
+<th style="text-align: right;">MAE under 2 bpm</th>
+<th style="text-align: right;">MAE under 5 bpm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td style="text-align: right;">0.6 ± 1.4</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">-0.2</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">93 %</td>
+<td style="text-align: right;">98 %</td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td style="text-align: right;">0.6 ± 1.4</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: right;">-0.3</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">93 %</td>
+<td style="text-align: right;">98 %</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td style="text-align: right;">0.8 ± 1.7</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">-0.3</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">92 %</td>
+<td style="text-align: right;">95 %</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td style="text-align: right;">0.8 ± 1.7</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">-0.3</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">92 %</td>
+<td style="text-align: right;">95 %</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td style="text-align: right;">2.6 ± 7.4</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">-1.6</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">81 %</td>
+<td style="text-align: right;">92 %</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td style="text-align: right;">6.6 ± 14.2</td>
+<td style="text-align: right;">9.7</td>
+<td style="text-align: right;">-3.6</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">59 %</td>
+<td style="text-align: right;">71 %</td>
+</tr>
+<tr>
+<td>Constant guess</td>
+<td style="text-align: right;">17.5 ± 18.5</td>
+<td style="text-align: right;">17.8</td>
+<td style="text-align: right;">-0.0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">7 %</td>
+<td style="text-align: right;">31 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">MAE ± SD (bpm)</th>
+<th style="text-align: right;">RMSE (bpm)</th>
+<th style="text-align: right;">Bias (bpm)</th>
+<th style="text-align: right;">PCC, median</th>
+<th style="text-align: right;">MAE under 2 bpm</th>
+<th style="text-align: right;">MAE under 5 bpm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td style="text-align: right;">0.4 ± 0.2</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">+0.2</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">100 %</td>
+<td style="text-align: right;">100 %</td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td style="text-align: right;">0.8 ± 0.7</td>
+<td style="text-align: right;">2.1</td>
+<td style="text-align: right;">-0.2</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">88 %</td>
+<td style="text-align: right;">100 %</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td style="text-align: right;">0.9 ± 0.9</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">-0.2</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">88 %</td>
+<td style="text-align: right;">100 %</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td style="text-align: right;">0.9 ± 0.9</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">-0.2</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">88 %</td>
+<td style="text-align: right;">100 %</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td style="text-align: right;">0.8 ± 0.9</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">-0.2</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">88 %</td>
+<td style="text-align: right;">100 %</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td style="text-align: right;">5.7 ± 4.9</td>
+<td style="text-align: right;">12.5</td>
+<td style="text-align: right;">-2.8</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">25 %</td>
+<td style="text-align: right;">62 %</td>
+</tr>
+<tr>
+<td>Constant guess</td>
+<td style="text-align: right;">13.4 ± 7.7</td>
+<td style="text-align: right;">14.1</td>
+<td style="text-align: right;">-0.0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0 %</td>
+<td style="text-align: right;">0 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">MAE ± SD (bpm)</th>
+<th style="text-align: right;">RMSE (bpm)</th>
+<th style="text-align: right;">Bias (bpm)</th>
+<th style="text-align: right;">PCC, median</th>
+<th style="text-align: right;">MAE under 2 bpm</th>
+<th style="text-align: right;">MAE under 5 bpm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td style="text-align: right;">1.0 ± 1.2</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">-0.3</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">88 %</td>
+<td style="text-align: right;">96 %</td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td style="text-align: right;">1.0 ± 1.3</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">-0.3</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">88 %</td>
+<td style="text-align: right;">96 %</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td style="text-align: right;">1.8 ± 2.2</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">-1.3</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">69 %</td>
+<td style="text-align: right;">88 %</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td style="text-align: right;">1.9 ± 2.3</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">-1.3</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">69 %</td>
+<td style="text-align: right;">88 %</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td style="text-align: right;">2.6 ± 3.2</td>
+<td style="text-align: right;">6.1</td>
+<td style="text-align: right;">-2.0</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">65 %</td>
+<td style="text-align: right;">77 %</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td style="text-align: right;">4.8 ± 8.1</td>
+<td style="text-align: right;">9.0</td>
+<td style="text-align: right;">-4.0</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">50 %</td>
+<td style="text-align: right;">73 %</td>
+</tr>
+<tr>
+<td>Constant guess</td>
+<td style="text-align: right;">17.8 ± 9.8</td>
+<td style="text-align: right;">18.7</td>
+<td style="text-align: right;">-0.0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">0 %</td>
+<td style="text-align: right;">8 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>On LGI-PPGI the bias of every method is negative. The estimate is below the reference
+in the exercise videos above all (-6.5 bpm for POS, at a mean heart rate of 110 bpm) and
+in the talking videos (-4.2 bpm). On COHFACE the RMSE of the methods (15.9 to
+18.8 bpm) is far above the RMSE of the constant guess (10.6 bpm): single windows jump
+to wrong peaks.</p>
+<h3 id="by-condition">By condition<a class="headerlink" href="#by-condition" title="Permanent link">&para;</a></h3>
+<p>MAE ± SD in bpm over the recordings of each condition.</p>
+<table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Condition</th>
+<th style="text-align: right;">Recordings</th>
+<th style="text-align: right;">POS</th>
+<th style="text-align: right;">CHROM</th>
+<th style="text-align: right;">LGI</th>
+<th style="text-align: right;">OMIT</th>
+<th style="text-align: right;">LAB</th>
+<th style="text-align: right;">GREEN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LGI-PPGI</td>
+<td>resting</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1.3 ± 1.6</td>
+<td style="text-align: right;">1.1 ± 1.0</td>
+<td style="text-align: right;">1.1 ± 1.0</td>
+<td style="text-align: right;">1.1 ± 1.0</td>
+<td style="text-align: right;">1.4 ± 1.7</td>
+<td style="text-align: right;">1.6 ± 1.6</td>
+</tr>
+<tr>
+<td>LGI-PPGI</td>
+<td>rotation</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4.8 ± 4.2</td>
+<td style="text-align: right;">6.3 ± 3.6</td>
+<td style="text-align: right;">5.6 ± 3.3</td>
+<td style="text-align: right;">6.0 ± 3.0</td>
+<td style="text-align: right;">6.0 ± 2.8</td>
+<td style="text-align: right;">9.3 ± 5.3</td>
+</tr>
+<tr>
+<td>LGI-PPGI</td>
+<td>talk</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6.2 ± 4.2</td>
+<td style="text-align: right;">4.8 ± 2.3</td>
+<td style="text-align: right;">7.6 ± 5.2</td>
+<td style="text-align: right;">8.1 ± 4.5</td>
+<td style="text-align: right;">10.8 ± 4.7</td>
+<td style="text-align: right;">21.0 ± 7.6</td>
+</tr>
+<tr>
+<td>LGI-PPGI</td>
+<td>gym</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7.4 ± 8.0</td>
+<td style="text-align: right;">13.2 ± 7.6</td>
+<td style="text-align: right;">15.1 ± 9.2</td>
+<td style="text-align: right;">15.0 ± 9.2</td>
+<td style="text-align: right;">13.6 ± 8.9</td>
+<td style="text-align: right;">29.5 ± 14.6</td>
+</tr>
+<tr>
+<td>PURE</td>
+<td>steady</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1.5 ± 3.1</td>
+<td style="text-align: right;">1.5 ± 3.1</td>
+<td style="text-align: right;">1.5 ± 3.1</td>
+<td style="text-align: right;">1.5 ± 3.1</td>
+<td style="text-align: right;">1.4 ± 2.5</td>
+<td style="text-align: right;">4.9 ± 8.6</td>
+</tr>
+<tr>
+<td>PURE</td>
+<td>talking</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.9 ± 1.2</td>
+<td style="text-align: right;">0.8 ± 0.9</td>
+<td style="text-align: right;">1.8 ± 2.6</td>
+<td style="text-align: right;">1.8 ± 2.6</td>
+<td style="text-align: right;">4.1 ± 6.8</td>
+<td style="text-align: right;">10.7 ± 16.9</td>
+</tr>
+<tr>
+<td>PURE</td>
+<td>slow translation</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.2 ± 0.1</td>
+<td style="text-align: right;">0.3 ± 0.1</td>
+<td style="text-align: right;">0.2 ± 0.1</td>
+<td style="text-align: right;">0.2 ± 0.1</td>
+<td style="text-align: right;">0.3 ± 0.1</td>
+<td style="text-align: right;">1.8 ± 3.1</td>
+</tr>
+<tr>
+<td>PURE</td>
+<td>fast translation</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.5 ± 0.7</td>
+<td style="text-align: right;">0.5 ± 0.7</td>
+<td style="text-align: right;">0.5 ± 0.7</td>
+<td style="text-align: right;">0.5 ± 0.7</td>
+<td style="text-align: right;">0.5 ± 0.7</td>
+<td style="text-align: right;">2.3 ± 4.2</td>
+</tr>
+<tr>
+<td>PURE</td>
+<td>small rotation</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.3 ± 0.2</td>
+<td style="text-align: right;">0.3 ± 0.1</td>
+<td style="text-align: right;">0.2 ± 0.1</td>
+<td style="text-align: right;">0.2 ± 0.1</td>
+<td style="text-align: right;">3.8 ± 9.6</td>
+<td style="text-align: right;">8.2 ± 22.3</td>
+</tr>
+<tr>
+<td>PURE</td>
+<td>medium rotation</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.4 ± 0.5</td>
+<td style="text-align: right;">0.4 ± 0.4</td>
+<td style="text-align: right;">0.3 ± 0.2</td>
+<td style="text-align: right;">0.3 ± 0.2</td>
+<td style="text-align: right;">5.8 ± 13.8</td>
+<td style="text-align: right;">12.5 ± 18.4</td>
+</tr>
+<tr>
+<td>COHFACE</td>
+<td>lamp</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">9.1 ± 6.8</td>
+<td style="text-align: right;">12.5 ± 6.2</td>
+<td style="text-align: right;">9.3 ± 7.2</td>
+<td style="text-align: right;">9.4 ± 7.2</td>
+<td style="text-align: right;">12.1 ± 6.7</td>
+<td style="text-align: right;">7.9 ± 7.0</td>
+</tr>
+<tr>
+<td>COHFACE</td>
+<td>natural</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">14.8 ± 7.2</td>
+<td style="text-align: right;">13.7 ± 6.4</td>
+<td style="text-align: right;">13.8 ± 7.2</td>
+<td style="text-align: right;">13.7 ± 7.2</td>
+<td style="text-align: right;">15.7 ± 7.0</td>
+<td style="text-align: right;">14.6 ± 7.0</td>
+</tr>
+</tbody>
+</table>
+<p>At rest all six methods are within 1.6 bpm on LGI-PPGI. The methods separate when the
+face moves. During exercise POS has about half the error of the other methods
+(7.4 against 13.2 to 15.1 bpm), and while talking CHROM is the best method (4.8 bpm).
+The talking recordings of LGI-PPGI are the hardest case in which a method still works:
+the error of POS (6.2 bpm) is close to the constant guess of that condition (7.4 bpm)
+and its median PCC is 0.19.</p>
+<p>The steady recordings of PURE have a higher error than its motion recordings, with the
+same value for the five best methods. The cause is the reference and the lower limit of
+the band, see <a href="#limitations">Limitations</a>.</p>
+<h3 id="default-method">Default method<a class="headerlink" href="#default-method" title="Permanent link">&para;</a></h3>
+<p>Over the 117 recordings of LGI-PPGI, PURE and UBFC-rPPG, POS has the lowest mean error.
+The table gives the mean MAE of each method, its difference to POS, the share of
+recordings in which POS has the lower error, and the p-value of a Wilcoxon signed-rank
+test on the paired errors.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Mean MAE (bpm)</th>
+<th style="text-align: right;">Difference to POS (bpm)</th>
+<th style="text-align: right;">Recordings where POS is better</th>
+<th style="text-align: right;">p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td style="text-align: right;">1.58</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td style="text-align: right;">1.89</td>
+<td style="text-align: right;">+0.32</td>
+<td style="text-align: right;">63 %</td>
+<td style="text-align: right;">0.01</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td style="text-align: right;">2.35</td>
+<td style="text-align: right;">+0.78</td>
+<td style="text-align: right;">50 %</td>
+<td style="text-align: right;">0.021</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td style="text-align: right;">2.40</td>
+<td style="text-align: right;">+0.82</td>
+<td style="text-align: right;">50 %</td>
+<td style="text-align: right;">0.042</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td style="text-align: right;">3.59</td>
+<td style="text-align: right;">+2.01</td>
+<td style="text-align: right;">78 %</td>
+<td style="text-align: right;">5.2e-13</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td style="text-align: right;">7.96</td>
+<td style="text-align: right;">+6.38</td>
+<td style="text-align: right;">94 %</td>
+<td style="text-align: right;">5e-18</td>
+</tr>
+</tbody>
+</table>
+<p>The advantage of POS over CHROM, LGI and OMIT is modest and comes mostly from the
+recordings with motion. COHFACE is left out of this table because the methods fail in
+most of its recordings. With COHFACE included, POS still has the lowest mean error over
+the 277 recordings (7.58 bpm), but LGI (7.65 bpm, p = 0.66) and OMIT (7.69 bpm,
+p = 0.76) are not different from it. CHROM, LAB and GREEN have 8.37, 9.55 and 9.87 bpm.</p>
+<p>The framework uses the method with the best validated result as its default, so
+<code>DEFAULT_RPPG_METHOD</code> is <code>"POS"</code>. The other five methods remain available under their
+names.</p>
+<h3 id="region-of-interest">Region of interest<a class="headerlink" href="#region-of-interest" title="Permanent link">&para;</a></h3>
+<p>The framework has three ways to measure the color of the skin: the normalized face of
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Face2PPG&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.Face2PPG"><code>Face2PPG</code></a>, the skin mask of
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceSkinExtractor&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.FaceSkinExtractor"><code>FaceSkinExtractor</code></a> (SegFace), and the forehead
+and cheek boxes that <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRateEstimator&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.HeartRateEstimator"><code>HeartRateEstimator</code></a> takes
+from a face box.</p>
+<p>The boxes were measured in all recordings. Over the 117 recordings of LGI-PPGI, PURE and
+UBFC-rPPG the error of POS is 1.58 bpm with the normalized face and 2.26 bpm with the
+boxes. The normalized face has the lower error in 62 % of the recordings (p = 0.0002,
+Wilcoxon signed-rank test).</p>
+<p>The skin mask was measured in 52 recordings: LGI-PPGI without the exercise videos, and
+UBFC-rPPG. The mask is computed every third frame, as in <code>examples/rppg_vitals.py</code>. The
+table gives MAE ± SD in bpm and the median PCC on these 52 recordings.</p>
+<table>
+<thead>
+<tr>
+<th>Region, POS</th>
+<th style="text-align: right;">LGI-PPGI resting (6)</th>
+<th style="text-align: right;">LGI-PPGI rotation (6)</th>
+<th style="text-align: right;">LGI-PPGI talk (6)</th>
+<th style="text-align: right;">UBFC-rPPG 1 (8)</th>
+<th style="text-align: right;">UBFC-rPPG 2 (26)</th>
+<th style="text-align: right;">All (52)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normalized face</td>
+<td style="text-align: right;">1.3 ± 1.6 / 0.91</td>
+<td style="text-align: right;">4.8 ± 4.2 / 0.49</td>
+<td style="text-align: right;">6.2 ± 4.2 / 0.19</td>
+<td style="text-align: right;">0.4 ± 0.2 / 0.98</td>
+<td style="text-align: right;">1.0 ± 1.2 / 0.98</td>
+<td style="text-align: right;">2.0 ± 2.9 / 0.96</td>
+</tr>
+<tr>
+<td>SegFace skin mask</td>
+<td style="text-align: right;">1.3 ± 1.6 / 0.85</td>
+<td style="text-align: right;">4.1 ± 1.9 / 0.24</td>
+<td style="text-align: right;">11.2 ± 6.5 / -0.03</td>
+<td style="text-align: right;">0.5 ± 0.2 / 0.98</td>
+<td style="text-align: right;">0.9 ± 0.9 / 0.98</td>
+<td style="text-align: right;">2.5 ± 4.1 / 0.95</td>
+</tr>
+<tr>
+<td>Forehead and cheek boxes</td>
+<td style="text-align: right;">1.5 ± 2.0 / 0.91</td>
+<td style="text-align: right;">5.8 ± 3.5 / 0.27</td>
+<td style="text-align: right;">7.8 ± 6.4 / 0.20</td>
+<td style="text-align: right;">0.5 ± 0.2 / 0.98</td>
+<td style="text-align: right;">1.0 ± 1.1 / 0.97</td>
+<td style="text-align: right;">2.3 ± 3.5 / 0.94</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Region, CHROM</th>
+<th style="text-align: right;">LGI-PPGI resting (6)</th>
+<th style="text-align: right;">LGI-PPGI rotation (6)</th>
+<th style="text-align: right;">LGI-PPGI talk (6)</th>
+<th style="text-align: right;">UBFC-rPPG 1 (8)</th>
+<th style="text-align: right;">UBFC-rPPG 2 (26)</th>
+<th style="text-align: right;">All (52)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normalized face</td>
+<td style="text-align: right;">1.1 ± 1.0 / 0.87</td>
+<td style="text-align: right;">6.3 ± 3.6 / 0.16</td>
+<td style="text-align: right;">4.8 ± 2.3 / 0.25</td>
+<td style="text-align: right;">0.8 ± 0.7 / 0.95</td>
+<td style="text-align: right;">1.0 ± 1.3 / 0.97</td>
+<td style="text-align: right;">2.0 ± 2.6 / 0.91</td>
+</tr>
+<tr>
+<td>SegFace skin mask</td>
+<td style="text-align: right;">1.3 ± 1.5 / 0.84</td>
+<td style="text-align: right;">4.1 ± 3.0 / 0.20</td>
+<td style="text-align: right;">9.9 ± 6.2 / -0.03</td>
+<td style="text-align: right;">0.9 ± 0.8 / 0.95</td>
+<td style="text-align: right;">1.1 ± 1.5 / 0.97</td>
+<td style="text-align: right;">2.5 ± 3.8 / 0.89</td>
+</tr>
+<tr>
+<td>Forehead and cheek boxes</td>
+<td style="text-align: right;">1.4 ± 2.0 / 0.90</td>
+<td style="text-align: right;">5.0 ± 3.1 / 0.35</td>
+<td style="text-align: right;">9.0 ± 7.5 / 0.11</td>
+<td style="text-align: right;">1.6 ± 2.9 / 0.97</td>
+<td style="text-align: right;">1.9 ± 3.9 / 0.98</td>
+<td style="text-align: right;">3.0 ± 4.6 / 0.94</td>
+</tr>
+</tbody>
+</table>
+<p>When the person sits still, the three regions give similar errors. They differ when the
+face moves. With head rotation the skin mask has the lowest error for both methods
+(4.1 bpm). While the person talks, the normalized face has about half the error of the
+skin mask (6.2 against 11.2 bpm for POS, 4.8 against 9.9 bpm for CHROM). We did not
+study the cause. Each activity has six recordings, so the differences by activity are
+indications.</p>
+<p>Over the 52 recordings the advantage of the normalized face over the skin mask is modest
+for POS (0.5 bpm, lower error in 67 % of the recordings, p = 0.011) and not significant
+for CHROM (0.5 bpm, p = 0.12). The skin mask also costs one pass of a segmentation
+network for each mask: about 70 ms for a frame of 640 × 480 pixels on the GPU of this
+run (RTX 2080 SUPER), against about 18 ms per frame for the whole path of the normalized
+face. The exercise videos of LGI-PPGI, PURE and COHFACE were not measured with the skin
+mask.</p>
+<h3 id="order-of-the-filtering">Order of the filtering<a class="headerlink" href="#order-of-the-filtering" title="Permanent link">&para;</a></h3>
+<p>All methods receive the unfiltered color trace, and the pulse is detrended and filtered
+afterwards. The original Face2PPG code filtered the three color channels before OMIT.
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;rgb_to_bvp&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.rgb_to_bvp"><code>rgb_to_bvp</code></a> keeps that order as <code>filtering="pre"</code>, and
+its error is higher on every database:</p>
+<table>
+<thead>
+<tr>
+<th>OMIT</th>
+<th style="text-align: right;">LGI-PPGI</th>
+<th style="text-align: right;">COHFACE</th>
+<th style="text-align: right;">PURE</th>
+<th style="text-align: right;">UBFC-rPPG 1</th>
+<th style="text-align: right;">UBFC-rPPG 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filter after the method (default)</td>
+<td style="text-align: right;">7.5 ± 7.1 / 0.33</td>
+<td style="text-align: right;">11.6 ± 7.5 / 0.09</td>
+<td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
+<td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
+<td style="text-align: right;">1.9 ± 2.3 / 0.96</td>
+</tr>
+<tr>
+<td>Filter before the method</td>
+<td style="text-align: right;">14.5 ± 14.5 / 0.13</td>
+<td style="text-align: right;">12.2 ± 7.5 / 0.08</td>
+<td style="text-align: right;">10.0 ± 14.0 / 0.24</td>
+<td style="text-align: right;">2.5 ± 3.7 / 0.86</td>
+<td style="text-align: right;">11.4 ± 16.2 / 0.43</td>
+</tr>
+</tbody>
+</table>
+<p>OMIT builds its orthogonal basis from the color trace itself. In the unfiltered trace
+the first direction of this basis is the color of the skin. After the filter the trace
+holds no color level, so this direction is arbitrary.</p>
+<h3 id="selection-among-spectral-lobes">Selection among spectral lobes<a class="headerlink" href="#selection-among-spectral-lobes" title="Permanent link">&para;</a></h3>
+<p>The main protocol takes the highest peak of the spectrum of each window.
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_to_hr"><code>bvp_to_hr</code></a> and
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Face2PPG&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.Face2PPG"><code>Face2PPG</code></a> also accept <code>selection="lobes"</code>. With this
+option the heart rate of a window is chosen among the three strongest lobes of its
+spectrum with the estimates of the earlier windows
+(<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;select_lobe&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.select_lobe"><code>select_lobe</code></a>). The rules are a port of the heart
+rate estimation of the original Face2PPG evaluation code, and their constants were set
+by hand. The table compares the two selections with the same pulse signals and the same
+reference, which stays the plain peak of the contact PPG.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Selection</th>
+<th style="text-align: right;">LGI-PPGI</th>
+<th style="text-align: right;">COHFACE</th>
+<th style="text-align: right;">PURE</th>
+<th style="text-align: right;">UBFC-rPPG 1</th>
+<th style="text-align: right;">UBFC-rPPG 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td>peak</td>
+<td style="text-align: right;">4.9 ± 5.3 / 0.56</td>
+<td style="text-align: right;">12.0 ± 7.5 / 0.09</td>
+<td style="text-align: right;">0.6 ± 1.4 / 0.97</td>
+<td style="text-align: right;">0.4 ± 0.2 / 0.98</td>
+<td style="text-align: right;">1.0 ± 1.2 / 0.98</td>
+</tr>
+<tr>
+<td></td>
+<td>lobes</td>
+<td style="text-align: right;">4.7 ± 5.0 / 0.59</td>
+<td style="text-align: right;">9.3 ± 6.1 / 0.11</td>
+<td style="text-align: right;">1.9 ± 4.8 / 0.96</td>
+<td style="text-align: right;">0.6 ± 0.4 / 0.98</td>
+<td style="text-align: right;">1.2 ± 1.6 / 0.98</td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td>peak</td>
+<td style="text-align: right;">6.3 ± 6.1 / 0.34</td>
+<td style="text-align: right;">13.1 ± 6.3 / 0.03</td>
+<td style="text-align: right;">0.6 ± 1.4 / 0.97</td>
+<td style="text-align: right;">0.8 ± 0.7 / 0.95</td>
+<td style="text-align: right;">1.0 ± 1.3 / 0.97</td>
+</tr>
+<tr>
+<td></td>
+<td>lobes</td>
+<td style="text-align: right;">5.5 ± 5.1 / 0.39</td>
+<td style="text-align: right;">10.4 ± 5.5 / 0.07</td>
+<td style="text-align: right;">1.9 ± 5.2 / 0.97</td>
+<td style="text-align: right;">0.9 ± 0.7 / 0.96</td>
+<td style="text-align: right;">1.2 ± 1.8 / 0.97</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td>peak</td>
+<td style="text-align: right;">7.3 ± 7.3 / 0.39</td>
+<td style="text-align: right;">11.5 ± 7.5 / 0.08</td>
+<td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
+<td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
+<td style="text-align: right;">1.8 ± 2.2 / 0.96</td>
+</tr>
+<tr>
+<td></td>
+<td>lobes</td>
+<td style="text-align: right;">6.1 ± 5.9 / 0.53</td>
+<td style="text-align: right;">9.2 ± 6.4 / 0.10</td>
+<td style="text-align: right;">2.0 ± 5.2 / 0.96</td>
+<td style="text-align: right;">1.0 ± 0.9 / 0.95</td>
+<td style="text-align: right;">2.0 ± 2.3 / 0.96</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td>peak</td>
+<td style="text-align: right;">7.5 ± 7.1 / 0.33</td>
+<td style="text-align: right;">11.6 ± 7.5 / 0.09</td>
+<td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
+<td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
+<td style="text-align: right;">1.9 ± 2.3 / 0.96</td>
+</tr>
+<tr>
+<td></td>
+<td>lobes</td>
+<td style="text-align: right;">6.2 ± 5.8 / 0.53</td>
+<td style="text-align: right;">9.2 ± 6.3 / 0.11</td>
+<td style="text-align: right;">2.0 ± 5.3 / 0.96</td>
+<td style="text-align: right;">1.1 ± 0.8 / 0.94</td>
+<td style="text-align: right;">2.0 ± 2.3 / 0.96</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td>peak</td>
+<td style="text-align: right;">8.0 ± 6.9 / 0.21</td>
+<td style="text-align: right;">13.9 ± 7.0 / 0.04</td>
+<td style="text-align: right;">2.6 ± 7.4 / 0.94</td>
+<td style="text-align: right;">0.8 ± 0.9 / 0.98</td>
+<td style="text-align: right;">2.6 ± 3.2 / 0.92</td>
+</tr>
+<tr>
+<td></td>
+<td>lobes</td>
+<td style="text-align: right;">6.9 ± 6.2 / 0.33</td>
+<td style="text-align: right;">10.9 ± 5.9 / 0.05</td>
+<td style="text-align: right;">4.0 ± 9.2 / 0.94</td>
+<td style="text-align: right;">0.9 ± 0.6 / 0.95</td>
+<td style="text-align: right;">2.7 ± 3.0 / 0.91</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td>peak</td>
+<td style="text-align: right;">15.3 ± 13.6 / 0.11</td>
+<td style="text-align: right;">11.3 ± 7.8 / 0.11</td>
+<td style="text-align: right;">6.6 ± 14.2 / 0.76</td>
+<td style="text-align: right;">5.7 ± 4.9 / 0.46</td>
+<td style="text-align: right;">4.8 ± 8.1 / 0.74</td>
+</tr>
+<tr>
+<td></td>
+<td>lobes</td>
+<td style="text-align: right;">13.7 ± 12.4 / 0.13</td>
+<td style="text-align: right;">8.7 ± 5.9 / 0.15</td>
+<td style="text-align: right;">7.2 ± 14.5 / 0.69</td>
+<td style="text-align: right;">4.8 ± 4.4 / 0.61</td>
+<td style="text-align: right;">4.6 ± 8.2 / 0.80</td>
+</tr>
+</tbody>
+</table>
+<p>The effect depends on the database.</p>
+<ul>
+<li><strong>LGI-PPGI, PURE and UBFC-rPPG.</strong> Over these 117 recordings the plain peak is better.
+  For POS the mean error is 1.58 bpm with the peak and 2.19 bpm with the lobes, and the
+  selection has the higher error in 85 % of the recordings (p &lt; 0.001). On PURE the
+  error rises from 0.6 to 1.9 bpm. Four recordings with a heart rate of 45 to 49 bpm
+  account for this: their error rises by 9 to 18 bpm, and without them the error is
+  0.6 bpm with the lobes against 0.4 bpm with the peak. On LGI-PPGI alone the selection
+  lowers the error of every method, slightly for POS (4.9 to 4.7 bpm) and by 0.8 to
+  1.6 bpm for the others.</li>
+<li><strong>COHFACE.</strong> The selection lowers the error of every method, for POS from 12.0 to
+  9.3 bpm, in 84 % of the recordings. The median PCC stays at 0.15 or less, and the
+  error is at the level of the constant guess (10.2 bpm). The series is smoother and
+  stays closer to its own past values, which lowers the error when the spectrum has no
+  clear peak. It is not a better measurement of the heart rate.</li>
+</ul>
+<p>The plain peak therefore stays the default. It has the lower error over the 117
+recordings of the databases on which the methods work, and it keeps the windows
+independent, so that a failure is visible in the series. The selection among lobes is available for comparison with
+results that were obtained with it.</p>
+<h2 id="comparison-with-the-face2ppg-paper">Comparison with the Face2PPG paper<a class="headerlink" href="#comparison-with-the-face2ppg-paper" title="Permanent link">&para;</a></h2>
+<p>Table I of the Face2PPG paper (Álvarez Casado and Bordallo López, 2023) reports the same
+six methods on the same databases for its <em>Normalized</em> pipeline, which is the pipeline
+measured here. The table repeats the results of this page, with both selections of the
+spectral peak, next to the numbers of the paper.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Source</th>
+<th style="text-align: right;">LGI-PPGI</th>
+<th style="text-align: right;">COHFACE</th>
+<th style="text-align: right;">PURE</th>
+<th style="text-align: right;">UBFC-rPPG 1</th>
+<th style="text-align: right;">UBFC-rPPG 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td>PySen2Sem, peak</td>
+<td style="text-align: right;">4.9 ± 5.3 / 0.56</td>
+<td style="text-align: right;">12.0 ± 7.5 / 0.09</td>
+<td style="text-align: right;">0.6 ± 1.4 / 0.97</td>
+<td style="text-align: right;">0.4 ± 0.2 / 0.98</td>
+<td style="text-align: right;">1.0 ± 1.2 / 0.98</td>
+</tr>
+<tr>
+<td></td>
+<td>PySen2Sem, lobes</td>
+<td style="text-align: right;">4.7 ± 5.0 / 0.59</td>
+<td style="text-align: right;">9.3 ± 6.1 / 0.11</td>
+<td style="text-align: right;">1.9 ± 4.8 / 0.96</td>
+<td style="text-align: right;">0.6 ± 0.4 / 0.98</td>
+<td style="text-align: right;">1.2 ± 1.6 / 0.98</td>
+</tr>
+<tr>
+<td></td>
+<td>Paper</td>
+<td style="text-align: right;">8.7 ± 8.4 / 0.50</td>
+<td style="text-align: right;">9.4 ± 4.8 / 0.10</td>
+<td style="text-align: right;">1.5 ± 2.7 / 0.85</td>
+<td style="text-align: right;">1.2 ± 0.4 / 0.94</td>
+<td style="text-align: right;">1.4 ± 1.5 / 0.95</td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td>PySen2Sem, peak</td>
+<td style="text-align: right;">6.3 ± 6.1 / 0.34</td>
+<td style="text-align: right;">13.1 ± 6.3 / 0.03</td>
+<td style="text-align: right;">0.6 ± 1.4 / 0.97</td>
+<td style="text-align: right;">0.8 ± 0.7 / 0.95</td>
+<td style="text-align: right;">1.0 ± 1.3 / 0.97</td>
+</tr>
+<tr>
+<td></td>
+<td>PySen2Sem, lobes</td>
+<td style="text-align: right;">5.5 ± 5.1 / 0.39</td>
+<td style="text-align: right;">10.4 ± 5.5 / 0.07</td>
+<td style="text-align: right;">1.9 ± 5.2 / 0.97</td>
+<td style="text-align: right;">0.9 ± 0.7 / 0.96</td>
+<td style="text-align: right;">1.2 ± 1.8 / 0.97</td>
+</tr>
+<tr>
+<td></td>
+<td>Paper</td>
+<td style="text-align: right;">6.9 ± 5.8 / 0.47</td>
+<td style="text-align: right;">9.5 ± 4.3 / -0.03</td>
+<td style="text-align: right;">1.7 ± 2.1 / 0.78</td>
+<td style="text-align: right;">1.5 ± 0.5 / 0.88</td>
+<td style="text-align: right;">2.0 ± 2.8 / 0.95</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td>PySen2Sem, peak</td>
+<td style="text-align: right;">7.3 ± 7.3 / 0.39</td>
+<td style="text-align: right;">11.5 ± 7.5 / 0.08</td>
+<td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
+<td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
+<td style="text-align: right;">1.8 ± 2.2 / 0.96</td>
+</tr>
+<tr>
+<td></td>
+<td>PySen2Sem, lobes</td>
+<td style="text-align: right;">6.1 ± 5.9 / 0.53</td>
+<td style="text-align: right;">9.2 ± 6.4 / 0.10</td>
+<td style="text-align: right;">2.0 ± 5.2 / 0.96</td>
+<td style="text-align: right;">1.0 ± 0.9 / 0.95</td>
+<td style="text-align: right;">2.0 ± 2.3 / 0.96</td>
+</tr>
+<tr>
+<td></td>
+<td>Paper</td>
+<td style="text-align: right;">8.8 ± 7.3 / 0.42</td>
+<td style="text-align: right;">9.2 ± 4.3 / -0.01</td>
+<td style="text-align: right;">2.6 ± 3.5 / 0.63</td>
+<td style="text-align: right;">1.8 ± 0.6 / 0.76</td>
+<td style="text-align: right;">3.6 ± 5.3 / 0.85</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td>PySen2Sem, peak</td>
+<td style="text-align: right;">7.5 ± 7.1 / 0.33</td>
+<td style="text-align: right;">11.6 ± 7.5 / 0.09</td>
+<td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
+<td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
+<td style="text-align: right;">1.9 ± 2.3 / 0.96</td>
+</tr>
+<tr>
+<td></td>
+<td>PySen2Sem, lobes</td>
+<td style="text-align: right;">6.2 ± 5.8 / 0.53</td>
+<td style="text-align: right;">9.2 ± 6.3 / 0.11</td>
+<td style="text-align: right;">2.0 ± 5.3 / 0.96</td>
+<td style="text-align: right;">1.1 ± 0.8 / 0.94</td>
+<td style="text-align: right;">2.0 ± 2.3 / 0.96</td>
+</tr>
+<tr>
+<td></td>
+<td>Paper</td>
+<td style="text-align: right;">9.0 ± 8.0 / 0.39</td>
+<td style="text-align: right;">10.6 ± 5.2 / -0.06</td>
+<td style="text-align: right;">2.2 ± 3.2 / 0.80</td>
+<td style="text-align: right;">1.4 ± 0.5 / 0.91</td>
+<td style="text-align: right;">3.4 ± 5.3 / 0.87</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td>PySen2Sem, peak</td>
+<td style="text-align: right;">8.0 ± 6.9 / 0.21</td>
+<td style="text-align: right;">13.9 ± 7.0 / 0.04</td>
+<td style="text-align: right;">2.6 ± 7.4 / 0.94</td>
+<td style="text-align: right;">0.8 ± 0.9 / 0.98</td>
+<td style="text-align: right;">2.6 ± 3.2 / 0.92</td>
+</tr>
+<tr>
+<td></td>
+<td>PySen2Sem, lobes</td>
+<td style="text-align: right;">6.9 ± 6.2 / 0.33</td>
+<td style="text-align: right;">10.9 ± 5.9 / 0.05</td>
+<td style="text-align: right;">4.0 ± 9.2 / 0.94</td>
+<td style="text-align: right;">0.9 ± 0.6 / 0.95</td>
+<td style="text-align: right;">2.7 ± 3.0 / 0.91</td>
+</tr>
+<tr>
+<td></td>
+<td>Paper</td>
+<td style="text-align: right;">8.0 ± 6.9 / 0.44</td>
+<td style="text-align: right;">10.1 ± 4.7 / -0.03</td>
+<td style="text-align: right;">5.9 ± 7.5 / 0.49</td>
+<td style="text-align: right;">1.9 ± 1.4 / 0.79</td>
+<td style="text-align: right;">5.3 ± 5.7 / 0.62</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td>PySen2Sem, peak</td>
+<td style="text-align: right;">15.3 ± 13.6 / 0.11</td>
+<td style="text-align: right;">11.3 ± 7.8 / 0.11</td>
+<td style="text-align: right;">6.6 ± 14.2 / 0.76</td>
+<td style="text-align: right;">5.7 ± 4.9 / 0.46</td>
+<td style="text-align: right;">4.8 ± 8.1 / 0.74</td>
+</tr>
+<tr>
+<td></td>
+<td>PySen2Sem, lobes</td>
+<td style="text-align: right;">13.7 ± 12.4 / 0.13</td>
+<td style="text-align: right;">8.7 ± 5.9 / 0.15</td>
+<td style="text-align: right;">7.2 ± 14.5 / 0.69</td>
+<td style="text-align: right;">4.8 ± 4.4 / 0.61</td>
+<td style="text-align: right;">4.6 ± 8.2 / 0.80</td>
+</tr>
+<tr>
+<td></td>
+<td>Paper</td>
+<td style="text-align: right;">13.2 ± 9.7 / 0.23</td>
+<td style="text-align: right;">13.1 ± 7.5 / -0.03</td>
+<td style="text-align: right;">12.4 ± 13.5 / 0.22</td>
+<td style="text-align: right;">7.5 ± 4.4 / 0.46</td>
+<td style="text-align: right;">9.0 ± 8.6 / 0.29</td>
+</tr>
+</tbody>
+</table>
+<p>With the plain peak, the framework has a lower error than the paper on PURE and on both
+parts of UBFC-rPPG for all six methods. On LGI-PPGI it has a lower error for POS, CHROM,
+LGI and OMIT, the same error for LAB and a higher error for GREEN. On COHFACE it has a
+higher error for five methods and a lower error for GREEN.</p>
+<p>The evaluation code of the paper selected the heart rate among spectral lobes, as the
+option of the previous section does. With this option the two sets of numbers are close
+on COHFACE (9.3 against 9.4 bpm for POS, 9.2 against 9.2 bpm for LGI) and on PURE for
+POS, CHROM, LGI and OMIT (1.9 to 2.0 bpm against 1.5 to 2.6 bpm). The selection explains
+most of the difference between the two implementations on COHFACE. On LGI-PPGI and on
+UBFC-rPPG the framework has a lower or equal error with either selection, except for
+GREEN on LGI-PPGI. On COHFACE all three sets of numbers lie within 4 bpm of the constant
+guess (10.2 bpm), with a correlation of 0.15 or less.</p>
+<p>The numbers of the paper come from another implementation of the same pipeline: a
+detector of 68 landmarks, FIR filters with Kaiser windows, and its own readers of the
+databases. The paper reports the correlation of the envelope of the heart rate, so the
+correlation columns are not exactly the same quantity. The table therefore shows the
+level of agreement between two implementations. It is not a reproduction of the paper,
+and we did not isolate the contribution of the other differences.</p>
+<p>By activity on LGI-PPGI, the errors of POS (1.3, 4.8, 6.2 and 7.4 bpm for resting,
+rotation, talk and gym) are close to the errors that Table II of the paper reports for
+its <em>Multi-region</em> pipeline (1.3, 5.1, 5.8 and 7.5 bpm). The dynamic selection of
+regions of that pipeline is not part of the framework yet.</p>
+<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Compressed video.</strong> The methods fail in most recordings of COHFACE. A heart rate
+  from strongly compressed video should not be trusted without a check of the signal
+  quality.</li>
+<li><strong>Heart rates near 45 bpm.</strong> The band starts at 0.75 Hz, which is 45 bpm. Three
+  participants of PURE have recordings with a heart rate of 45 to 50 bpm. In three of
+  these recordings the reference locks to the second harmonic in 22 of 194 windows. In
+  those windows the estimate from the face is within about 1 bpm of the heart rate that
+  the oximeter reports, and the reference is about 40 bpm away from it. Two of these recordings are
+  steady recordings, with errors of 9.9 and 3.7 bpm. The other eight steady recordings
+  have errors of 0.35 bpm or less. A heart rate under 45 bpm cannot be measured with
+  this band at all.</li>
+<li><strong>Talking and exercise.</strong> The error grows to 6 to 7 bpm for the best method, and the
+  heart rate series follows the reference only loosely while the person talks.</li>
+<li><strong>Small databases.</strong> The databases have 6 to 40 participants, and they do not cover
+  skin tones, ages or lighting in a balanced way. The numbers describe these databases.</li>
+<li><strong>The plain spectral peak.</strong> No tracking over time is applied by default. A single
+  window can jump to a wrong peak, and the user of the framework sees that jump. The
+  <a href="#selection-among-spectral-lobes">selection among lobes</a> smooths such jumps and has
+  its own failures at low heart rates.</li>
+<li><strong>Offline.</strong> The pipeline processes a whole recording. The online
+  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRateEstimator&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.HeartRateEstimator"><code>HeartRateEstimator</code></a> was not part of this
+  validation.</li>
+<li><strong>Heart rate only.</strong> Heart rate variability and respiration from the pulse signal are
+  not validated here.</li>
+</ul>
+<h2 id="reproducing-the-numbers">Reproducing the numbers<a class="headerlink" href="#reproducing-the-numbers" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date of the run</td>
+<td>22 December 2026</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>PySen2Sem, development branch after <code>f5fca13</code>, with the rPPG module of this release</td>
+</tr>
+<tr>
+<td>Entry points</td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Face2PPG&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.Face2PPG"><code>Face2PPG</code></a> for the color traces, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;rgb_to_bvp&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.rgb_to_bvp"><code>rgb_to_bvp</code></a> and <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_to_hr"><code>bvp_to_hr</code></a> with their default settings</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Python 3.11, PyTorch 2.12, OpenCV 5.1, Linux</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>16 CPU cores, one RTX 2080 SUPER (8 GB)</td>
+</tr>
+<tr>
+<td>Recordings</td>
+<td>277 in the protocol, 501,995 frames with the recordings outside the protocol</td>
+</tr>
+<tr>
+<td>Random elements</td>
+<td>None. The methods and the protocol are deterministic</td>
+</tr>
+</tbody>
+</table>
+<p>The readers of the four databases and the scripts that produce the tables are not part
+of the repository yet. The databases themselves cannot be redistributed. With a color
+trace and a contact PPG on the same time grid, the numbers of one recording follow from
+three calls:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">pysen2sem.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">bandpass_filter</span><span class="p">,</span> <span class="n">bvp_to_hr</span><span class="p">,</span> <span class="n">hr_errors</span><span class="p">,</span> <span class="n">rgb_to_bvp</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">bvp</span> <span class="o">=</span> <span class="n">rgb_to_bvp</span><span class="p">(</span><span class="n">rgb</span><span class="p">,</span> <span class="n">fps</span><span class="p">,</span> <span class="s2">"POS"</span><span class="p">)</span>                        <span class="c1"># rgb: (3, N), rows R, G, B</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">estimate</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">bvp_to_hr</span><span class="p">(</span><span class="n">bvp</span><span class="p">,</span> <span class="n">fps</span><span class="p">)</span>                        <span class="c1"># windows of 10 s every second</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">reference</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">bvp_to_hr</span><span class="p">(</span><span class="n">bandpass_filter</span><span class="p">(</span><span class="n">ppg</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="n">fps</span><span class="p">),</span> <span class="n">fps</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">hr_errors</span><span class="p">(</span><span class="n">estimate</span><span class="p">,</span> <span class="n">reference</span><span class="p">))</span>                    <span class="c1"># MAE, RMSE, MAPE and Pearson correlation</span>
+</span></code></pre></div>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Álvarez Casado, C. and Bordallo López, M. Face2PPG: An unsupervised pipeline for
+  blood volume pulse extraction from faces. IEEE Journal of Biomedical and Health
+  Informatics 27(11), 2023.</li>
+<li>Bobbia, S., Macwan, R., Benezeth, Y., Mansouri, A. and Dubois, J. Unsupervised skin
+  tissue segmentation for remote photoplethysmography. Pattern Recognition Letters 124,
+  2019.</li>
+<li>de Haan, G. and Jeanne, V. Robust pulse rate from chrominance-based rPPG. IEEE
+  Transactions on Biomedical Engineering 60(10), 2013.</li>
+<li>Heusch, G., Anjos, A. and Marcel, S. A reproducible study on remote heart rate
+  measurement. arXiv:1709.00962, 2017.</li>
+<li>McDuff, D., Blackford, E. and Estepp, J. The impact of video compression on remote
+  cardiac pulse measurement using imaging photoplethysmography. IEEE International
+  Conference on Automatic Face and Gesture Recognition, 2017.</li>
+<li>Pilz, C., Zaunseder, S., Krajewski, J. and Blazek, V. Local group invariance for heart
+  rate estimation from face videos in the wild. IEEE Conference on Computer Vision and
+  Pattern Recognition Workshops, 2018.</li>
+<li>Stricker, R., Müller, S. and Gross, H.-M. Non-contact video-based pulse rate
+  measurement on a mobile service robot. IEEE International Symposium on Robot and
+  Human Interactive Communication, 2014.</li>
+<li>Tarvainen, M., Ranta-aho, P. and Karjalainen, P. An advanced detrending method with
+  application to HRV analysis. IEEE Transactions on Biomedical Engineering 49(2), 2002.</li>
+<li>Verkruysse, W., Svaasand, L. and Nelson, J. Remote plethysmographic imaging using
+  ambient light. Optics Express 16(26), 2008.</li>
+<li>Wang, W., den Brinker, A., Stuijk, S. and de Haan, G. Algorithmic principles of remote
+  PPG. IEEE Transactions on Biomedical Engineering 64(7), 2017.</li>
+<li>Yang, Y., Liu, C., Yu, H., Shao, D., Tsow, F. and Tao, N. Motion robust remote
+  photoplethysmography in CIELab color space. Journal of Biomedical Optics 21(11), 2016.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Validation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Validation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../face-analysis/" class="md-footer__link md-footer__link--next" aria-label="Next: Face Analysis">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Face Analysis
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025–2026 Tharindu Ekanayake and the PySen2Sem contributors · Multimodal Sensing Lab, University of Oulu
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/Multimodal-Sensing-Lab/pysen2sem" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://pypi.org/project/pysen2sem/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
