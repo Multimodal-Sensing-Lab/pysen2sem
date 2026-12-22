@@ -22,6 +22,8 @@ recording and returns the color trace, the pulse signal and the heart rate per w
 
 ::: pysen2sem.signals.rgb_to_bvp
 
+::: pysen2sem.signals.rgb_to_hr
+
 ## Trained network
 
 A runner for the network of Contrast-Phys and its input. The project does not distribute
@@ -135,5 +137,6 @@ respiration functions.
         - HRV_HF_BAND
         - RPPG_METHODS
         - DEFAULT_RPPG_METHOD
+        - DETREND_CUTOFF
       show_if_no_docstring: true
       show_source: false

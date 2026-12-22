@@ -61,7 +61,7 @@ Protocols and the complete results: [Face analysis](face-analysis.md).
 | --- | --- | --- | --- | --- |
 | Heart rate from the face, six rPPG methods (`Face2PPG`) | PURE | MAE of the heart rate | 0.6 bpm (POS, default) | Measured, 59 recordings |
 | | UBFC-rPPG 1 and 2 | MAE | 0.4 and 1.0 bpm | Measured, 34 recordings |
-| | LGI-PPGI | MAE | 4.9 bpm (1.3 at rest, 7.4 during exercise) | Measured, 24 recordings |
+| | LGI-PPGI | MAE | 4.8 bpm (1.3 at rest, 7.3 during exercise) | Measured, 24 recordings |
 | | COHFACE | MAE | 12.0 bpm, above a constant guess (10.2 bpm) | Measured, 160 recordings. The methods fail in most of them |
 | Pulse from a trained network (`ContrastPhys`) | | | | Not measured. The project distributes no weights for it yet |
 | Online heart rate (`HeartRateEstimator`) | | | | Not measured |

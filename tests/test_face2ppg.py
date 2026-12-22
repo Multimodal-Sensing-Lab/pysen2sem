@@ -5,11 +5,11 @@ import numpy as np
 import pytest
 import scipy.sparse
 
-from pysen2sem.signals import (GREEN, LAB, RPPG_METHODS, Face2PPG, FaceNormalizer,
-                               HeartRateEstimator, benchmark_rppg_methods, bvp_to_hr,
+from pysen2sem.signals import (DETREND_CUTOFF, GREEN, LAB, RPPG_METHODS, Face2PPG,
+                               FaceNormalizer, HeartRateEstimator, benchmark_rppg_methods, bvp_to_hr,
                                detrend_advanced, extend_landmarks, face_color_means,
-                               face_oval_crop, landmarks68_from_mesh, rgb_to_bvp, select_lobe,
-                               spectral_lobes)
+                               face_oval_crop, landmarks68_from_mesh, rgb_to_bvp, rgb_to_hr,
+                               select_lobe, spectral_lobes)
 from pysen2sem.signals.ppg.face_normalization import _FACEMESH_TO_68, _TRIANGLES
 
 from _synth import synth_rgb
@@ -87,6 +87,120 @@ class TestRgbToBvp:
     def test_method_name_is_case_insensitive(self):
         rgb, _ = synth_rgb()
         np.testing.assert_allclose(rgb_to_bvp(rgb, 30.0, "omit"), rgb_to_bvp(rgb, 30.0, "OMIT"))
+
+
+class TestRgbToHr:
+    def test_recording_scope_is_the_two_steps(self):
+        rgb, _ = synth_rgb(seconds=30.0)
+        hr, times = rgb_to_hr(rgb, 30.0, "OMIT")
+        expected, centers = bvp_to_hr(rgb_to_bvp(rgb, 30.0, "OMIT"), 30.0)
+        np.testing.assert_array_equal(hr, expected)
+        np.testing.assert_array_equal(times, centers)
+
+    @pytest.mark.parametrize("method", sorted(RPPG_METHODS))
+    def test_window_scope_finds_the_heart_rate(self, method):
+        rgb, _ = synth_rgb(hr_bpm=84.0, seconds=30.0)
+        hr, times = rgb_to_hr(rgb, 30.0, method, scope="window")
+        recording, centers = rgb_to_hr(rgb, 30.0, method)
+        assert len(hr) == len(recording) == 21            # 30 s, windows of 10 s every second
+        np.testing.assert_array_equal(times, centers)
+        assert np.median(hr) == pytest.approx(84.0, abs=1.5)
+
+    def test_window_scope_converts_and_filters_each_window(self):
+        rgb, _ = synth_rgb(seconds=30.0, seed=3)
+        hr, _ = rgb_to_hr(rgb, 30.0, "OMIT", scope="window")
+        for index in (0, 7, 20):
+            start = index * 30
+            window, _ = bvp_to_hr(rgb_to_bvp(rgb[:, start:start + 300], 30.0, "OMIT"), 30.0)
+            assert hr[index] == window[0]
+
+    def test_window_scope_detrends_a_window_more_strongly(self):
+        # The smoothing parameter of the detrending is N / 10: a window of 10 s loses a
+        # larger part of a slow pulse (48 bpm) than a recording of 60 s.
+        fps, t = 30.0, np.arange(1800) / 30.0
+        slow = np.sin(2 * np.pi * 0.8 * t)
+        whole = detrend_advanced(slow, 10, "Tarvainen")[750:1050].std()
+        window = detrend_advanced(slow[750:1050], 10, "Tarvainen").std()
+        assert window < 0.6 * whole
+
+    def test_detrend_cutoff_halves_the_amplitude_at_the_cutoff(self):
+        # GREEN returns the green row, and the wide band leaves 1 Hz to the detrending.
+        for fps, seconds in ((30.0, 10.0), (30.0, 60.0), (60.0, 10.0), (20.0, 30.0)):
+            t = np.arange(int(fps * seconds)) / fps
+            wave = np.sin(2 * np.pi * 1.0 * t)
+            pulse = rgb_to_bvp(np.vstack([wave, wave, wave]) + 100.0, fps, "GREEN",
+                               band=(0.05, 8.0), detrend_cutoff=1.0)
+            middle = slice(len(t) // 3, 2 * len(t) // 3)
+            assert pulse[middle].std() / wave[middle].std() == pytest.approx(0.5, abs=0.02)
+
+    def test_default_detrending_does_not_depend_on_length_or_frame_rate(self):
+        def gain(fps, seconds, **options):
+            t = np.arange(int(fps * seconds)) / fps
+            wave = np.sin(2 * np.pi * 1.0 * t)
+            pulse = rgb_to_bvp(np.vstack([wave, wave, wave]) + 100.0, fps, "GREEN",
+                               band=(0.05, 8.0), **options)
+            middle = slice(len(t) // 3, 2 * len(t) // 3)
+            return pulse[middle].std() / wave[middle].std()
+
+        assert DETREND_CUTOFF == 0.3
+        for fps, seconds in ((30.0, 60.0), (30.0, 10.0), (60.0, 10.0)):
+            assert gain(fps, seconds) > 0.97               # 60 bpm is kept by the default
+            assert gain(fps, seconds) == gain(fps, seconds, detrend_cutoff=DETREND_CUTOFF)
+        # detrend_cutoff=None selects the rule of detrend_lambda, whose smoothing parameter
+        # is N / 10: the cutoff then follows the length and the frame rate.
+        assert gain(30.0, 60.0, detrend_cutoff=None) > 0.95
+        assert gain(30.0, 10.0, detrend_cutoff=None) == pytest.approx(0.63, abs=0.03)
+        assert gain(60.0, 10.0, detrend_cutoff=None) == pytest.approx(0.30, abs=0.03)
+
+    def test_window_scope_keeps_a_slow_pulse(self):
+        # A pulse of 48 bpm with a second harmonic of 45 % of its amplitude. With the
+        # default detrending the two scopes agree. With the rule of the length a window of
+        # 10 s keeps 41 % of the fundamental, so the harmonic wins.
+        fps, t = 30.0, np.arange(1800) / 30.0
+        pulse = np.sin(2 * np.pi * 0.8 * t) + 0.45 * np.sin(2 * np.pi * 1.6 * t + 1.0)
+        rgb = np.vstack([pulse, pulse, pulse]) * 0.5 + 100.0
+        recording, _ = rgb_to_hr(rgb, fps, "GREEN")
+        window, _ = rgb_to_hr(rgb, fps, "GREEN", scope="window")
+        assert np.median(recording) == pytest.approx(48.0, abs=1.0)
+        assert np.median(window) == pytest.approx(48.0, abs=1.0)
+        np.testing.assert_allclose(window, recording, atol=1.0)
+        length_rule, _ = rgb_to_hr(rgb, fps, "GREEN", scope="window", detrend_cutoff=None)
+        assert np.median(length_rule) == pytest.approx(96.0, abs=1.0)
+        whole, _ = rgb_to_hr(rgb, fps, "GREEN", detrend_cutoff=None)
+        assert np.median(whole) == pytest.approx(48.0, abs=1.0)
+
+    def test_window_scope_bridges_gaps_from_the_whole_trace(self):
+        rgb, _ = synth_rgb(seconds=30.0)
+        holed = rgb.copy()
+        holed[:, 300:306] = np.nan                         # the second window starts without a face
+        hr, _ = rgb_to_hr(holed, 30.0, "POS", scope="window")
+        assert np.isfinite(hr).all() and np.median(hr) == pytest.approx(72.0, abs=1.5)
+
+    def test_short_trace_is_one_window(self):
+        rgb, _ = synth_rgb(seconds=6.0)
+        hr, times = rgb_to_hr(rgb, 30.0, "POS", scope="window")
+        assert hr.shape == (1,) and times[0] == pytest.approx(3.0)
+
+    def test_window_scope_with_lobes_and_filtering(self):
+        rgb, _ = synth_rgb(seconds=30.0)
+        hr, _ = rgb_to_hr(rgb, 30.0, "POS", scope="window", selection="lobes")
+        assert np.median(hr) == pytest.approx(72.0, abs=1.5)
+        hr, _ = rgb_to_hr(rgb, 30.0, "GREEN", scope="window", filtering="pre")
+        assert len(hr) == 21
+
+    def test_rejects_bad_input(self):
+        rgb, _ = synth_rgb()
+        with pytest.raises(ValueError, match="scope"):
+            rgb_to_hr(rgb, 30.0, "POS", scope="chunk")
+        with pytest.raises(ValueError, match="selection"):
+            rgb_to_hr(rgb, 30.0, "POS", scope="window", selection="best")
+        with pytest.raises(ValueError, match="shape"):
+            rgb_to_hr(rgb.T, 30.0, "POS", scope="window")
+        with pytest.raises(ValueError, match="filtering='pre'"):
+            rgb_to_hr(rgb, 30.0, "POS", scope="window", filtering="pre")
+        for cutoff in (0.0, -1.0, 15.0):
+            with pytest.raises(ValueError, match="detrend_cutoff"):
+                rgb_to_hr(rgb, 30.0, "POS", detrend_cutoff=cutoff)
 
 
 def test_tarvainen_detrend_equals_the_dense_form():
@@ -254,6 +368,37 @@ class TestFace2PPG:
         assert result.mean_hr == pytest.approx(72.0, abs=1.5)
         assert result.method == "POS"
         assert stages.detector_calls == 1          # detected once, then followed
+
+    def test_window_scope(self):
+        stages = _FakeStages(FaceNormalizer(height=96).canonical[:68] * 1.5 + 20)
+        pipeline = self._pipeline(stages, method="OMIT", scope="window")
+        for stages.frame, frame in enumerate(_pulsing_frames(450, 30.0, 72.0)):
+            pipeline.push(frame)
+        result = pipeline.result(30.0)
+        expected, _ = rgb_to_hr(result.rgb, 30.0, "OMIT", scope="window")
+        np.testing.assert_array_equal(result.hr, expected)
+        np.testing.assert_array_equal(result.bvp, rgb_to_bvp(result.rgb, 30.0, "OMIT"))
+        assert np.median(result.hr) == pytest.approx(72.0, abs=1.5)
+        with pytest.raises(ValueError, match="scope"):
+            self._pipeline(stages, scope="chunk")
+
+    @pytest.mark.parametrize("cutoff", [None, 0.5])
+    def test_detrend_cutoff(self, cutoff):
+        stages = _FakeStages(FaceNormalizer(height=96).canonical[:68] * 1.5 + 20)
+        assert self._pipeline(stages).detrend_cutoff == DETREND_CUTOFF
+        pipeline = self._pipeline(stages, scope="window", detrend_cutoff=cutoff)
+        assert pipeline.detrend_cutoff == cutoff
+        for stages.frame, frame in enumerate(_pulsing_frames(450, 30.0, 72.0)):
+            pipeline.push(frame)
+        result = pipeline.result(30.0)
+        expected, _ = rgb_to_hr(result.rgb, 30.0, "POS", scope="window", detrend_cutoff=cutoff)
+        np.testing.assert_array_equal(result.hr, expected)
+        np.testing.assert_array_equal(result.bvp,
+                                      rgb_to_bvp(result.rgb, 30.0, "POS", detrend_cutoff=cutoff))
+        assert not np.array_equal(result.bvp, rgb_to_bvp(result.rgb, 30.0, "POS"))
+        assert np.median(result.hr) == pytest.approx(72.0, abs=1.5)
+        with pytest.raises(ValueError, match="detrend_cutoff"):
+            self._pipeline(stages, detrend_cutoff=0.0)
 
     def test_lost_face_is_detected_again_and_bridged(self):
         stages = _FakeStages(FaceNormalizer(height=96).canonical[:68] * 1.5 + 20, lose=range(100, 104))

@@ -45,13 +45,13 @@ from .keypoints import as_frame_records, as_keypoint_dicts
 from .ppg import POS, CHROM, LGI, OMIT, GREEN, LAB
 from .ppg.constants import (
     HR_BAND, RESP_BAND, HRV_VLF_BAND, HRV_LF_BAND, HRV_HF_BAND,
-    RPPG_METHODS, DEFAULT_RPPG_METHOD,
+    RPPG_METHODS, DEFAULT_RPPG_METHOD, DETREND_CUTOFF,
 )
 from .ppg.metrics import bvp_to_hr, bvp_snr, hr_errors, benchmark_rppg_methods
 from .ppg.lobe_selection import select_lobe, spectral_lobes
 from .ppg.face_normalization import (FaceNormalizer, landmarks68_from_mesh, extend_landmarks,
                                      face_color_means)
-from .ppg.face2ppg import Face2PPG, Face2PPGResult, rgb_to_bvp
+from .ppg.face2ppg import Face2PPG, Face2PPGResult, rgb_to_bvp, rgb_to_hr
 from .ppg.deep import ContrastPhys, face_oval_crop
 from .ppg.estimator import HeartRateEstimator
 from .ppg.peaks import detect_pulse_peaks, bvp_to_rri
@@ -144,6 +144,7 @@ __all__ = [
     "Face2PPG",
     "Face2PPGResult",
     "rgb_to_bvp",
+    "rgb_to_hr",
     # Pulse from face crops with a trained network
     "ContrastPhys",
     "face_oval_crop",
@@ -155,6 +156,7 @@ __all__ = [
     "HRV_HF_BAND",
     "RPPG_METHODS",
     "DEFAULT_RPPG_METHOD",
+    "DETREND_CUTOFF",
     # rPPG HR metrics + estimator + skin extraction
     "bvp_to_hr",
     "bvp_snr",

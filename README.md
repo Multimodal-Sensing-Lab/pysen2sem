@@ -877,7 +877,7 @@ rate alongside its `snr` — a value is reported whenever the analysis window is
 regardless of signal quality. The
 [rPPG validation](https://multimodal-sensing-lab.github.io/pysen2sem/validation/rppg-heart-rate/)
 reports the error of the default method on four public databases: 0.4 to 1.0 bpm on
-uncompressed video of seated people, 4.9 bpm on a database with head rotation, talking and
+uncompressed video of seated people, 4.8 bpm on a database with head rotation, talking and
 exercise, and a failure in most recordings of a strongly compressed database.
 
 **HRV is not validated.** Heart-rate variability is far more demanding than heart rate: the
@@ -959,6 +959,11 @@ will change. Numbers in brackets point to the publications under the list.
 - [x] The Face2PPG pipeline with a geometrically normalized face, and a benchmark of six
   rPPG methods on four public databases
   ([validation guide](https://multimodal-sensing-lab.github.io/pysen2sem/validation/rppg-heart-rate/)) [1]
+- [x] Blink detection with two validated methods
+  ([validation guide](https://multimodal-sensing-lab.github.io/pysen2sem/validation/face-analysis/))
+- [x] A validation section in the documentation, with the measured accuracy of each
+  module and the modules that are not measured yet
+  ([overview](https://multimodal-sensing-lab.github.io/pysen2sem/validation/))
 
 **RGB video, next steps**
 
@@ -971,6 +976,10 @@ will change. Numbers in brackets point to the publications under the list.
   pipeline [9] and fast face alignment [10]
 - [ ] The dynamic selection of face regions of Face2PPG [1], and a validation of heart
   rate variability against a contact reference
+- [ ] A measured validation of the modules that have none yet: person detection, 2D
+  pose, segmentation, depth, tracking and respiration
+- [ ] Trained rPPG networks: the runner for one network is released, validated weights
+  are not
 
 **More sensors**
 

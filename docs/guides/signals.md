@@ -225,8 +225,8 @@ face regions of the paper is not part of the framework yet.
    person talks.
 3. The mean color of the normalized face gives one R, G, B sample per frame.
 4. The chosen method converts the color trace to a pulse signal. The slow trend is
-   removed with the smoothness priors detrending of Tarvainen et al. (2002) and the
-   signal is limited to 0.75 to 4 Hz with a zero-phase filter.
+   removed with the smoothness priors detrending of Tarvainen et al. (2002), with a
+   cutoff of 0.3 Hz, and the signal is limited to 0.75 to 4 Hz with a zero-phase filter.
 5. The heart rate is the peak of the Welch spectrum in windows of 10 s, every second.
 
 ![A frame with the 85 points and the triangle mesh, the normalized face, and the normalized face with the fixed mesh.](../images/face2ppg_normalization.jpg)
@@ -276,6 +276,29 @@ series is then smoother, and an estimate depends on the estimates before it. The
 [rPPG validation](../validation/rppg-heart-rate.md#selection-among-spectral-lobes)
 compares the two: the plain peak has the lower error on the databases on which the
 methods work, and it is the default.
+
+The method and the filters run once on the whole recording. With
+`Face2PPG(scope="window")`, or [`rgb_to_hr`][pysen2sem.signals.rgb_to_hr] with
+`scope="window"` for a trace that was extracted elsewhere, each window of 10 s is
+converted and filtered on its own:
+
+```python
+from pysen2sem.signals import rgb_to_hr
+
+hr, times = rgb_to_hr(rgb_trace, fps=30.0, method="OMIT", scope="window")
+```
+
+The two scopes have the same error in the
+[rPPG validation](../validation/rppg-heart-rate.md#processing-in-windows). The whole
+recording is the default, because it needs one conversion instead of one for each
+window.
+
+The detrending is a high-pass filter with a cutoff of 0.3 Hz (`detrend_cutoff`), for
+every length of signal and every frame rate. `detrend_cutoff=None` selects the rule of
+[`detrend_advanced`][pysen2sem.signals.detrend_advanced], whose cutoff follows the
+length of the signal. With that rule a window of 10 s is filtered inside the heart rate
+band, and heart rates under 60 bpm can be read at twice their value, see
+[Detrending](../validation/rppg-heart-rate.md#detrending).
 
 #### A trained network on the same face
 
