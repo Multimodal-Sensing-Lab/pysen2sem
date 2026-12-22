@@ -20,7 +20,7 @@ The heart-rate and HRV bands follow the standard cardiovascular conventions:
   A Review", IEEE Reviews in Biomedical Engineering, 2018).
 """
 
-from .extraction import POS, CHROM, LGI, OMIT
+from .extraction import POS, CHROM, LGI, OMIT, GREEN, LAB
 
 __all__ = [
     "HR_BAND",
@@ -48,8 +48,10 @@ HRV_HF_BAND = (0.15, 0.40)
 #: The rPPG blood-volume-pulse extraction methods, keyed by upper-case name. This is
 #: the one registry used by :class:`~pysen2sem.signals.ppg.estimator.HeartRateEstimator`
 #: and :func:`~pysen2sem.signals.ppg.metrics.benchmark_rppg_methods`.
-RPPG_METHODS = {"POS": POS, "CHROM": CHROM, "LGI": LGI, "OMIT": OMIT}
+RPPG_METHODS = {"POS": POS, "CHROM": CHROM, "LGI": LGI, "OMIT": OMIT, "GREEN": GREEN, "LAB": LAB}
 
-#: Recommended default rPPG method. POS (Wang et al. 2017) is the most robust of the
-#: four to motion and illumination changes and is the pysen2sem default.
+#: Default rPPG method. POS (Wang et al. 2017) has the lowest heart rate error of the six
+#: methods in the validation of the documentation (validation/rppg-heart-rate.md): 1.6 bpm
+#: mean absolute error over the 117 recordings of LGI-PPGI, PURE and UBFC-rPPG, against
+#: 1.9 (CHROM), 2.4 (LGI), 2.4 (OMIT), 3.6 (LAB) and 8.0 (GREEN).
 DEFAULT_RPPG_METHOD = "POS"

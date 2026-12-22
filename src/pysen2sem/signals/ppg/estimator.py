@@ -2,7 +2,7 @@
 
 The core rPPG -> HR flow, decoupled from any plotting: from a per-frame face box
 it segments skin, averages the RGB, accumulates a sliding trace, converts it to a
-blood-volume pulse (POS/CHROM/LGI/OMIT), band-passes it, and estimates the heart
+blood-volume pulse (POS/CHROM/LGI/OMIT/GREEN/LAB), band-passes it, and estimates the heart
 rate from the Welch-PSD peak plus a de~Haan SNR. Expose the current values via
 ``.hr``, ``.snr``, ``.bvp`` or :meth:`values` -- use this directly when you only
 need numbers; :class:`~pysen2sem.signals.HeartRatePlotter` wraps it for an
@@ -37,7 +37,7 @@ class HeartRateEstimator:
     """Sliding-window rPPG heart-rate estimator (pure data; no rendering).
 
     Accumulates per-frame skin RGB samples in a sliding window, converts them to a
-    blood-volume pulse with one of the rPPG methods (POS/CHROM/LGI/OMIT),
+    blood-volume pulse with one of the rPPG methods (POS/CHROM/LGI/OMIT/GREEN/LAB),
     band-passes it, and estimates the heart rate from the Welch-PSD peak plus a
     de~Haan SNR. Feed frames with :meth:`update` (using a ``roi_mask`` or face
     ``box``) or push RGB directly with :meth:`push_rgb`; read the latest values
@@ -51,7 +51,7 @@ class HeartRateEstimator:
 
     Attributes:
         method_name (str): Active rPPG method, one of ``"POS"``, ``"CHROM"``,
-            ``"LGI"``, ``"OMIT"``.
+            ``"LGI"``, ``"OMIT"``, ``"GREEN"``, ``"LAB"``.
         fps (float): Sampling rate in Hz used by the method and HR estimation.
         window_sec (float): Sliding-window length in seconds.
         hr_band (tuple[float, float]): ``(lo_hz, hi_hz)`` band-pass / HR-search
@@ -98,8 +98,8 @@ class HeartRateEstimator:
 
         Args:
             method (str, optional): rPPG extraction method (case-insensitive), one
-                of ``"POS"``, ``"CHROM"``, ``"LGI"``, ``"OMIT"``. Defaults to
-                ``"POS"``.
+                of ``"POS"``, ``"CHROM"``, ``"LGI"``, ``"OMIT"``, ``"GREEN"``,
+                ``"LAB"``. Defaults to ``"POS"``.
             fps (float, optional): Sampling rate in Hz; non-positive values fall
                 back to ``30.0``. Defaults to ``30.0``.
             window_sec (float, optional): Sliding-window length in seconds.

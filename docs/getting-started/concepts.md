@@ -198,7 +198,7 @@ the [`Video` API](../api/video.md).
 
 ```text
 pysen2sem             # predictors, Models, Video, Result family, canonicalization
-pysen2sem.signals     # rPPG (POS/CHROM/LGI/OMIT), HeartRateEstimator,
+pysen2sem.signals     # rPPG (POS/CHROM/LGI/OMIT/LAB/GREEN), HeartRateEstimator, Face2PPG,
                         #   joint_angles, compute_rom_angles, filters, metrics, plotters
 pysen2sem.pose        # keypoint name maps (COCO_WHOLEBODY_NAMES, HUMAN26M_NAMES)
 pysen2sem.face        # drawing helpers (draw_axis, plot_pose_cube)

@@ -10,7 +10,7 @@ from pysen2sem.signals import POS, HeartRateEstimator, compute_rom_angles, RPPGP
 
 | Module | What it provides |
 | --- | --- |
-| [rPPG / Heart Rate](rppg.md) | Remote-PPG extraction (`POS`, `CHROM`, `LGI`, `OMIT`), `HeartRateEstimator`, skin ROI (`FaceSkinExtractor`), HR metrics |
+| [rPPG / Heart Rate](rppg.md) | Remote-PPG extraction (`POS`, `CHROM`, `LGI`, `OMIT`, `GREEN`, `LAB`), `HeartRateEstimator`, the offline `Face2PPG` pipeline with face normalization, skin ROI (`FaceSkinExtractor`), HR metrics |
 | [Motion & Features](motion.md) | Keypoint sequences, centroids, joint angles, range-of-motion (ROM) |
 | [Filters](filters.md) | Band-pass / notch / high- & low-pass, detrending, SNR |
 | [Normalization](normalize.md) | Min-max, z-score, robust, quantile, power-transform, … |

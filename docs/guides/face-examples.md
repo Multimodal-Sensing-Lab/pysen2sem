@@ -303,7 +303,7 @@ The bundled media is synthetic and carries no ground-truth boxes or tracks. A mi
 face, extra box, or ID switch is useful qualitative evidence for debugging, but it is
 not enough to calculate accuracy. Use a labelled benchmark and a fixed evaluation
 protocol for claims about precision, recall, average precision, or tracking metrics;
-the [face validation guide](face-validation.md) explains the separation.
+the [face validation guide](../validation/face-analysis.md) explains the separation.
 
 ## Analyse faces
 

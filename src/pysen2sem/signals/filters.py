@@ -1,5 +1,6 @@
 import numpy as np
 import scipy.sparse
+import scipy.sparse.linalg
 from scipy import signal
 from scipy.signal import butter, filtfilt, detrend, firwin, sosfiltfilt
 
@@ -227,19 +228,23 @@ def detrend_advanced(input_signal, detLambda=10, method='scipy'):
         clean = detrend_advanced(rppg_trace, detLambda=10, method="Tarvainen")
         ```
 
-    Warning:
-        The Tarvainen method builds and inverts an ``(N, N)`` matrix, so it is
-        memory- and compute-heavy for long signals.
+    Note:
+        The Tarvainen method solves a banded linear system of size ``N``, so its cost
+        grows linearly with the length of the signal. The result equals the textbook
+        form ``(I - inv(I + lambda^2 D2' D2)) z`` of the paper.
     """
     if method == 'Tarvainen':
         # Smoothness prior approach as in the paper appendix:
         # "An advanced detrending method with application to HRV analysis"
         # by Tarvainen, Ranta-aho and Karjaalainen
+        input_signal = np.asarray(input_signal, dtype=float)
         t = input_signal.shape[0]
+        if t < 3:
+            return input_signal - input_signal.mean() if t else input_signal
         l = t / detLambda  # lambda
-        I = np.identity(t)
-        D2 = scipy.sparse.diags([1, -2, 1], [0, 1, 2], shape=(t - 2, t)).toarray()
-        detrended_signal = (I - np.linalg.inv(I + l ** 2 * (np.transpose(D2).dot(D2)))).dot(input_signal)
+        D2 = scipy.sparse.diags([1.0, -2.0, 1.0], [0, 1, 2], shape=(t - 2, t), format="csc")
+        system = scipy.sparse.identity(t, format="csc") + l ** 2 * (D2.T @ D2)
+        detrended_signal = input_signal - scipy.sparse.linalg.spsolve(system, input_signal)
     else:
         detrended_signal = detrend(input_signal)
 

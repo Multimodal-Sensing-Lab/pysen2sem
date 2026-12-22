@@ -235,4 +235,5 @@ The people in these three figures are computer-generated. No real person is show
 - **Task guides:** the [Guides](guides/index.md) section teaches each subsystem.
 - **Every symbol:** the [API Reference](api/index.md) is generated from source.
 - **Weights & presets:** browse the [Model Zoo](model-zoo.md).
+- **Measured accuracy:** the [Validation](validation/index.md) pages report the results of each module on public databases.
 - **What comes next:** the [Roadmap](roadmap.md).

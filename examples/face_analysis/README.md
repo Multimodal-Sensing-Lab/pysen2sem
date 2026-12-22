@@ -63,4 +63,4 @@ Track ids are temporary associations within one video, not identities. Faces tha
 small (roughly under 50 px) or strongly turned often get no face mesh, and so no eye or
 mouth measures. The bundled clip is synthetic and has no ground truth, so the printed
 numbers are a demonstration, not a validation; see the
-[validation guide](../../docs/guides/face-validation.md).
+[validation guide](../../docs/validation/face-analysis.md).

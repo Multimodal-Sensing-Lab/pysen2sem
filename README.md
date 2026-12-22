@@ -95,7 +95,8 @@ Three principles guide the development:
 - **Tested, with the weak numbers published.** Components are validated against
   references, and the documentation reports where they fail (see
   [Scope & Limitations](#scope--limitations) and the
-  [face validation guide](https://multimodal-sensing-lab.github.io/pysen2sem/guides/face-validation/)).
+  [validation pages](https://multimodal-sensing-lab.github.io/pysen2sem/validation/), which
+  report the results of each module on public databases).
 - **Two speeds.** Today the framework characterizes: heavy models, offline, to find out
   what can be measured. A real-time path with lighter models is the second step, and it
   has started with the first comparisons between CPU and GPU.
@@ -236,7 +237,7 @@ flowchart TB
     %% ====== TIER 3: human-state signals (the payload) ======
     subgraph SIGNAL["📡 Human-state signals · physiological · motion · behavioral"]
         direction LR
-        PPG["❤️ <b>rPPG → HR · HRV · RR</b> · physiological<br/>POS · CHROM · LGI · OMIT<br/><i>RR intervals · Lipponen-Tarvainen · Task-Force HRV</i>"]
+        PPG["❤️ <b>rPPG → HR · HRV · RR</b> · physiological<br/>POS · CHROM · LGI · OMIT · LAB · GREEN<br/><i>RR intervals · Lipponen-Tarvainen · Task-Force HRV</i>"]
         ANG["📐 <b>Joint angles &amp; ROM</b> · goniometry<br/>8 interior angles + clinical ROM<br/><i>flexion · extension · abd · add</i><br/><i>angle panel + ROM skeleton</i>"]
         MOT["🏃 <b>Motion features</b><br/>velocity · accel · trajectories<br/><i>centroids · filters · metrics</i>"]
         CAMM["🎥 <b>Camera motion</b> · who is moving<br/>sparse optical flow · RANSAC background fit<br/><i>image shift · rotation · scale · compensated tracks</i>"]
@@ -353,7 +354,7 @@ stream is used.
 | **Depth** | Monocular dense depth estimation | Depth-Anything-V2 (s/b/l), ZipDepth (base/npu) |
 | **Face** | Face detection, then per-face stages: head orientation, 478-point face mesh, expression (+ valence/arousal), 3D gaze, image quality, visible face parts | YOLO-Face, 6DRepNet360, CMVS-FO-VR, MediaPipe Face Landmarker, EmotiEffLib, ETH-XGaze / MPIIFaceGaze / MPIIGaze, SegFace |
 | **Face signals** | Eye / mouth aspect ratio and iris position per frame; blinks, blink rate, mouth movement and windowed statistics per tracked face | Soukupová & Čech EAR, validated on MPEBlink and FELT / RAVDESS |
-| **Signals** | rPPG heart rate, HRV, respiration + motion features | POS, CHROM, LGI, OMIT; RR intervals; Lipponen-Tarvainen artefact correction; Task-Force HRV |
+| **Signals** | rPPG heart rate, HRV, respiration + motion features | POS, CHROM, LGI, OMIT, LAB, GREEN; offline Face2PPG pipeline; RR intervals; Lipponen-Tarvainen artefact correction; Task-Force HRV |
 | **Joint angles & ROM** | 8 anatomical joint angles + clinical range-of-motion (flexion/extension/abduction/adduction) as rows in the left-side angle panel, plus a clean full-room **skeleton canvas** | goniometry from pose |
 | **Camera motion** | Dominant motion of the image background per frame (shift, rotation, scale, equivalent yaw / pitch / roll) and the motion of each tracked face or object after removing it | Shi–Tomasi features, Lucas–Kanade optical flow, RANSAC partial-affine fit |
 | **Views** | Bird's-eye floor map, ego-video, depth & angle/ROM overlays | n/a |
@@ -516,7 +517,7 @@ pysen2sem ─┬─ Detection.Person() / .VR() / .VRStudent() / .Custom()
 pysen2sem.signals ─┬─ compute (plotter-free, use directly):
                    │    joint_angles() · compute_rom_angles() · motion features · respiration_from_motion()
                    │    camera motion: CameraMotionEstimator · CameraMotionAnalyzer
-                   │    rPPG: POS/CHROM/LGI/OMIT · HeartRateEstimator · bvp_to_hr · bvp_snr
+                   │    rPPG: POS/CHROM/LGI/OMIT/LAB/GREEN · HeartRateEstimator · Face2PPG · bvp_to_hr · bvp_snr
                    │    pulse analysis: bvp_to_rri · correct_rr_artifacts · compute_hrv · respiration_from_pulse/rri
                    │    face: eye_aspect_ratio · mouth_aspect_ratio · iris_position ·
                    │          detect_blinks · blink_rate · mouth_movement ·
@@ -668,7 +669,7 @@ latest = hr_bpm[-1]                             # a series, not a single number
 
 # High level: SegFace face parsing -> rPPG on the skin (no plotter)
 fs  = FaceSkinExtractor()                        # SegFace (detects faces itself)
-est = HeartRateEstimator("POS", fps=30, window_sec=60)   # POS/CHROM/LGI/OMIT; bands configurable
+est = HeartRateEstimator("POS", fps=30, window_sec=60)   # POS/CHROM/LGI/OMIT/LAB/GREEN; bands configurable
 mask, skin_canvas = fs.extract(frame)            # skin ROI mask + image-res skin canvas
 est.update(frame, roi_mask=mask)                 # rPPG on the segmented skin; call per frame
 print(est.hr, est.snr)                           # HR (bpm), de Haan SNR (dB)
@@ -684,6 +685,11 @@ rri_ms, _   = correct_rr_artifacts(rri_ms)       # Lipponen-Tarvainen (2019) bea
 hrv         = compute_hrv(rri_ms)                # time + frequency + non-linear HRV
 # Note: correction re-derives the series from the corrected beats, so its length can
 # change. Let compute_hrv rebuild the timestamps rather than reusing the originals.
+
+# Offline: the Face2PPG pipeline on a whole recording (normalized face, POS by default)
+from pysen2sem.signals import Face2PPG
+result = Face2PPG(device="cuda").run("face.mp4")
+print(result.mean_hr, result.hr)                 # bpm, and one value per 10 s window
 ```
 (`update` also accepts a face `box` as a lightweight fallback when you don't run segmentation.)
 
@@ -868,7 +874,11 @@ path; depth is *estimated* from colour frames, not sensed. Other modalities are 
 subject motion. Accuracy degrades with motion, illumination change, video compression, and
 low frame rate, and rPPG is known to be sensitive to skin tone. Always interpret a heart
 rate alongside its `snr` — a value is reported whenever the analysis window is full,
-regardless of signal quality.
+regardless of signal quality. The
+[rPPG validation](https://multimodal-sensing-lab.github.io/pysen2sem/validation/rppg-heart-rate/)
+reports the error of the default method on four public databases: 0.4 to 1.0 bpm on
+uncompressed video of seated people, 4.9 bpm on a database with head rotation, talking and
+exercise, and a failure in most recordings of a strongly compressed database.
 
 **HRV is not validated.** Heart-rate variability is far more demanding than heart rate: the
 heart rate is a spectral peak and tolerates a mis-detected beat, whereas every HRV index is
@@ -913,7 +923,7 @@ src/pysen2sem/
 ├── depth/          # Depth estimation
 ├── face/           # Face detection + face stages (orientation, mesh, expression, gaze, quality)
 ├── trackers/       # OC-SORT, ByteTrack, StrongSORT, BoostTrack
-├── signals/        # rPPG (POS/CHROM/LGI/OMIT) + RR intervals/HRV/respiration, motion (joint angles, ROM, camera motion), face (EAR, blinks), filters, plotting
+├── signals/        # rPPG (POS/CHROM/LGI/OMIT/LAB/GREEN, Face2PPG) + RR intervals/HRV/respiration, motion (joint angles, ROM, camera motion), face (EAR, blinks), filters, plotting
 ├── core/           # inference loop, radar/floor view, ego view, depth view
 ├── modules/        # Neural backends (ViTPose, Sapiens, YOLO, DepthAnythingV2, ZipDepth,
 │                   #   MotionBERT, DDHPose, 3DCPNet, 6DRepNet360, SegFace, EmotiEffLib, Gaze)
@@ -943,9 +953,12 @@ will change. Numbers in brackets point to the publications under the list.
 - [x] 3D pose that does not depend on the camera viewpoint (3DPCNet) [3]
 - [x] Detectors and head orientation for people who wear a virtual reality headset [4]
 - [x] Face analysis stages, validated on public benchmarks
-  ([validation guide](https://multimodal-sensing-lab.github.io/pysen2sem/guides/face-validation/))
+  ([validation guide](https://multimodal-sensing-lab.github.io/pysen2sem/validation/face-analysis/))
 - [x] Camera motion estimation and camera-compensated tracks
   ([guide](https://multimodal-sensing-lab.github.io/pysen2sem/guides/camera-motion/))
+- [x] The Face2PPG pipeline with a geometrically normalized face, and a benchmark of six
+  rPPG methods on four public databases
+  ([validation guide](https://multimodal-sensing-lab.github.io/pysen2sem/validation/rppg-heart-rate/)) [1]
 
 **RGB video, next steps**
 
@@ -956,8 +969,8 @@ will change. Numbers in brackets point to the publications under the list.
   network loss [6, 7, 8]
 - [ ] A real-time path with lighter models (started), a real-time rPPG acquisition
   pipeline [9] and fast face alignment [10]
-- [ ] Benchmarks of the rPPG methods on public datasets, and a validation of heart rate
-  variability against a contact reference
+- [ ] The dynamic selection of face regions of Face2PPG [1], and a validation of heart
+  rate variability against a contact reference
 
 **More sensors**
 

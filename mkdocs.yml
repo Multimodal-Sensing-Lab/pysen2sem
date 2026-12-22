@@ -12,6 +12,9 @@ copyright: Copyright &copy; 2025–2026 Tharindu Ekanayake and the PySen2Sem con
 docs_dir: docs
 
 # Internal design/paper docs live under docs/ but are not part of the site.
+# The face validation page moved to validation/. A short page stays at the old address.
+not_in_nav: |
+  guides/face-validation.md
 exclude_docs: |
   API_REDESIGN.md
   PAPER_EXPERIMENTS.md
@@ -176,11 +179,14 @@ nav:
       - Depth: guides/depth.md
       - Face Analysis: guides/face.md
       - Face Detection & Tracking Examples: guides/face-examples.md
-      - Face Detection & Tracking Validation: guides/face-validation.md
       - Tracking: guides/tracking.md
       - Camera Motion & Compensated Tracks: guides/camera-motion.md
       - Video Pipeline: guides/video.md
       - Signals (rPPG · Motion · ROM): guides/signals.md
+  - Validation:
+      - validation/index.md
+      - rPPG Heart Rate: validation/rppg-heart-rate.md
+      - Face Analysis: validation/face-analysis.md
   - Model Zoo: model-zoo.md
   - Roadmap: roadmap.md
   - API Reference:

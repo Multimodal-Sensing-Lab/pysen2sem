@@ -36,6 +36,7 @@ ships its upstream licence text (`src/pysen2sem/modules/SegFace/LICENSE`).
 | `ZipDepth` | ZipDepth authors | **VERIFY** | No vendored licence text. |
 | `EmotiEffLib` | Savchenko / `sb-ai-lab/EmotiEffLib` | **Apache-2.0** (confirmed) | Re-implements the library's ONNX preprocessing and class order; no upstream code copied verbatim. `LICENSE` vendored in the directory. |
 | `Gaze` | hysts / `pytorch_mpiigaze_demo` (ptgaze) | **MIT** (confirmed) | `face_model.py` (3D face template) and the network definitions in `networks.py` are copied from ptgaze; `inference.py` follows its head-pose normalisation. `LICENSE` vendored in the directory. |
+| `ContrastPhys` | Zhaodong Sun / `zhaodongsun/contrast-phys` | **MIT** (confirmed) | `network.py` holds the network definition of `PhysNetModel.py` (commit `eb33acf`), with the layer and parameter names unchanged. `LICENSE` vendored in the directory. No weights are distributed. |
 | `Yolo` (thin wrappers) | — | Project licence | Wrappers only; the model runtime is `ultralytics` (AGPL-3.0, above). |
 
 ## Vendored source code (`src/pysen2sem/trackers/`)
@@ -52,6 +53,7 @@ ships its upstream licence text (`src/pysen2sem/modules/SegFace/LICENSE`).
 | Component | Upstream | Licence | Notes |
 |---|---|---|---|
 | `pose/config.py` `FACEMESH_CONTOURS` | Google (MediaPipe `FaceLandmarksConnections`) | **Apache-2.0** (confirmed) | Landmark-id pairs for drawing the face mesh. |
+| `signals/ppg/face_normalization.py` canonical face (68 points), triangle mesh (126 triangles), cheek and forehead point rules | C. Álvarez Casado (Face2PPG source, 2020) | **LGPL-3.0-or-later** (file header) | Ported by its author. Compatible with GPL-3.0-or-later. The mapping from the MediaPipe face mesh to the 68 points is new in this repository. |
 
 ## Model weights
 
@@ -60,7 +62,7 @@ that *re-hosting* is itself the licence-sensitive act:
 
 | Source | Notes |
 |---|---|
-| `Multimodal-Sensing-Lab/pysen2sem` (Hugging Face) | Project-hosted. Includes **re-hosted Depth-Anything-V2 weights**, i.e. this project redistributes them — the upstream licence must permit that. |
+| `tharindu326/physiotrack` (Hugging Face) | Project-hosted. Includes **re-hosted Depth-Anything-V2 weights**, i.e. this project redistributes them — the upstream licence must permit that. |
 | `facebook/sapiens-*`, `noahcao/sapiens-pose-coco` | Upstream Sapiens weights. **VERIFY** terms. |
 | `JunkyByte/easy_ViTPose` | Upstream ViTPose weights. **VERIFY**. |
 | `walterzhu/MotionBERT` | Upstream MotionBERT weights. **VERIFY**; see SMPL note above. |
