@@ -1263,10 +1263,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#order-of-the-filtering" class="md-nav__link">
+  <a href="#omit-order-and-scope-of-the-filtering" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Order of the filtering
+        OMIT: order and scope of the filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#processing-in-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Processing in windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detrending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detrending
       
     </span>
   </a>
@@ -2364,10 +2386,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#order-of-the-filtering" class="md-nav__link">
+  <a href="#omit-order-and-scope-of-the-filtering" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Order of the filtering
+        OMIT: order and scope of the filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#processing-in-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Processing in windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detrending" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detrending
       
     </span>
   </a>
@@ -2458,15 +2502,16 @@
 <p>This page reports the heart rate error of the six rPPG methods of the framework on four
 public databases, with one protocol for all of them. The measured pipeline is the
 offline <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Face2PPG&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.Face2PPG"><code>Face2PPG</code></a> pipeline of the
-<a href="../../guides/signals/#offline-the-face2ppg-pipeline">Signals guide</a>. All numbers come
-from one run of the library on 22 December 2026. The page is part of the
+<a href="../../guides/signals/#offline-the-face2ppg-pipeline">Signals guide</a>. The color traces
+were extracted from the videos on 22 December 2026, and all numbers were computed from
+them with the library on 23 December 2026. The page is part of the
 <a href="../">validation of the framework</a>.</p>
 <p>The main results:</p>
 <ul>
 <li>On PURE and UBFC-rPPG the best method, POS, has a mean absolute error of 0.4 to
   1.0 bpm.</li>
 <li>On LGI-PPGI, which has head rotation, talking and exercise, the error of POS is
-  4.9 bpm: 1.3 bpm at rest and 7.4 bpm during exercise.</li>
+  4.8 bpm: 1.3 bpm at rest and 7.3 bpm during exercise.</li>
 <li>On COHFACE the methods fail in most recordings. Over the database the error of every
   method is larger than the error of a constant guess, and the correlation with the
   reference is close to zero.</li>
@@ -2474,8 +2519,10 @@ from one run of the library on 22 December 2026. The page is part of the
 <li>The normalized face has a modestly lower error than the other two regions of the
   framework. The difference appears when the face moves.</li>
 <li>The optional selection among spectral lobes lowers the error on COHFACE to the level
-  of the constant guess and raises it on the other databases. The plain peak stays the
-  default.</li>
+  of the constant guess and raises the mean error over the other databases. The plain
+  peak stays the default.</li>
+<li>Processing each window of 10 s on its own gives the same error as processing the
+  whole recording, because the detrending has a fixed cutoff.</li>
 </ul>
 <h2 id="databases">Databases<a class="headerlink" href="#databases" title="Permanent link">&para;</a></h2>
 <table>
@@ -2552,8 +2599,13 @@ you download or use it. The databases are not part of this repository.</p>
    duration of the long videos, and the delay at which the pulse waveform of the face
    matches the waveform of the oximeter.</li>
 <li><strong>Pulse signal.</strong> <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;rgb_to_bvp&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.rgb_to_bvp"><code>rgb_to_bvp</code></a> applies the method to
-   the whole color trace, removes the slow trend (smoothness priors, λ = 10) and filters
-   the result to 0.75 to 4 Hz with a zero-phase Butterworth filter of order 6.</li>
+   the whole color trace, removes the slow trend with the smoothness priors detrending
+   (cutoff of 0.3 Hz, see <a href="#detrending">Detrending</a>) and filters the result to 0.75 to
+   4 Hz with a zero-phase Butterworth filter of order 6. The method and both filters
+   run once, on the whole recording. No filter is applied to single windows, for the
+   estimate or for the reference.
+   <a href="#processing-in-windows">Processing in windows</a> measures what changes when each
+   window is converted and filtered on its own.</li>
 <li><strong>Heart rate.</strong> <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_to_hr"><code>bvp_to_hr</code></a> takes windows of 10 s
    every second. The heart rate of a window is the peak of its Welch spectrum between
    0.75 and 4 Hz (45 to 240 bpm). The reference heart rate is computed with the same
@@ -2568,7 +2620,8 @@ you download or use it. The databases are not part of this repository.</p>
 series is not smoothed. The methods have no trained parameters, and no setting was tuned
 on these databases. Two choices were made with these recordings: the default method and
 the order of the filtering. The numbers below are therefore not an independent test of
-these two choices.</p>
+these two choices. The cutoff of the detrending was taken from the lengths of these
+recordings and not selected by its error.</p>
 <h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
 <p>Each recording gives two heart rate series over the same windows: the estimate from the
 face and the reference from the contact PPG. With <code>e</code> the estimate and <code>r</code> the
@@ -2635,7 +2688,7 @@ brackets.</p>
 <tbody>
 <tr>
 <td>POS</td>
-<td style="text-align: right;">4.9 ± 5.3 / 0.56</td>
+<td style="text-align: right;">4.8 ± 5.2 / 0.56</td>
 <td style="text-align: right;">12.0 ± 7.5 / 0.09</td>
 <td style="text-align: right;">0.6 ± 1.4 / 0.97</td>
 <td style="text-align: right;">0.4 ± 0.2 / 0.98</td>
@@ -2643,43 +2696,59 @@ brackets.</p>
 </tr>
 <tr>
 <td>CHROM</td>
-<td style="text-align: right;">6.3 ± 6.1 / 0.34</td>
-<td style="text-align: right;">13.1 ± 6.3 / 0.03</td>
+<td style="text-align: right;">6.3 ± 6.0 / 0.34</td>
+<td style="text-align: right;">13.1 ± 6.3 / 0.02</td>
 <td style="text-align: right;">0.6 ± 1.4 / 0.97</td>
 <td style="text-align: right;">0.8 ± 0.7 / 0.95</td>
 <td style="text-align: right;">1.0 ± 1.3 / 0.97</td>
 </tr>
 <tr>
 <td>LGI</td>
-<td style="text-align: right;">7.3 ± 7.3 / 0.39</td>
+<td style="text-align: right;">7.3 ± 7.2 / 0.40</td>
 <td style="text-align: right;">11.5 ± 7.5 / 0.08</td>
 <td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
 <td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
-<td style="text-align: right;">1.8 ± 2.2 / 0.96</td>
+<td style="text-align: right;">1.9 ± 2.2 / 0.96</td>
 </tr>
 <tr>
 <td>OMIT</td>
-<td style="text-align: right;">7.5 ± 7.1 / 0.33</td>
-<td style="text-align: right;">11.6 ± 7.5 / 0.09</td>
+<td style="text-align: right;">7.5 ± 7.1 / 0.34</td>
+<td style="text-align: right;">11.6 ± 7.5 / 0.08</td>
 <td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
 <td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
 <td style="text-align: right;">1.9 ± 2.3 / 0.96</td>
 </tr>
 <tr>
+<td>OMIT, per window</td>
+<td style="text-align: right;">7.4 ± 7.2 / 0.40</td>
+<td style="text-align: right;">11.5 ± 7.4 / 0.08</td>
+<td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
+<td style="text-align: right;">0.8 ± 0.8 / 0.96</td>
+<td style="text-align: right;">1.8 ± 2.2 / 0.96</td>
+</tr>
+<tr>
+<td>OMIT, filter before</td>
+<td style="text-align: right;">14.6 ± 14.3 / 0.13</td>
+<td style="text-align: right;">12.3 ± 7.4 / 0.08</td>
+<td style="text-align: right;">10.1 ± 14.0 / 0.20</td>
+<td style="text-align: right;">2.6 ± 3.7 / 0.83</td>
+<td style="text-align: right;">11.3 ± 15.5 / 0.43</td>
+</tr>
+<tr>
 <td>LAB</td>
-<td style="text-align: right;">8.0 ± 6.9 / 0.21</td>
+<td style="text-align: right;">7.9 ± 6.8 / 0.21</td>
 <td style="text-align: right;">13.9 ± 7.0 / 0.04</td>
-<td style="text-align: right;">2.6 ± 7.4 / 0.94</td>
+<td style="text-align: right;">2.6 ± 7.5 / 0.94</td>
 <td style="text-align: right;">0.8 ± 0.9 / 0.98</td>
 <td style="text-align: right;">2.6 ± 3.2 / 0.92</td>
 </tr>
 <tr>
 <td>GREEN</td>
-<td style="text-align: right;">15.3 ± 13.6 / 0.11</td>
+<td style="text-align: right;">15.3 ± 13.5 / 0.12</td>
 <td style="text-align: right;">11.3 ± 7.8 / 0.11</td>
-<td style="text-align: right;">6.6 ± 14.2 / 0.76</td>
+<td style="text-align: right;">6.7 ± 14.2 / 0.76</td>
 <td style="text-align: right;">5.7 ± 4.9 / 0.46</td>
-<td style="text-align: right;">4.8 ± 8.1 / 0.74</td>
+<td style="text-align: right;">4.9 ± 8.2 / 0.73</td>
 </tr>
 <tr>
 <td>Constant guess</td>
@@ -2691,12 +2760,22 @@ brackets.</p>
 </tr>
 </tbody>
 </table>
+<p>OMIT appears three times. The row "OMIT" is the default of the library: the method
+receives the unfiltered color trace of the whole recording, and the pulse is filtered
+afterwards, as for the other methods. In the row "OMIT, per window" each raw window of
+10 s is converted and then filtered on its own, which gives the same error. In the row
+"OMIT, filter before" the three color channels are filtered before the method, which is
+the order of the original Face2PPG code, and the error is higher on every database. The
+variants are compared in
+<a href="#omit-order-and-scope-of-the-filtering">OMIT: order and scope of the filtering</a> and in
+<a href="#processing-in-windows">Processing in windows</a>. In the text below, OMIT means the
+default.</p>
 <p>We can observe three groups of databases.</p>
 <p>On PURE and UBFC-rPPG, where the video is not compressed and the participants sit in
 front of the camera, POS, CHROM, LGI and OMIT stay below 2 bpm and their heart rate
 series follow the reference (median PCC of 0.93 or more). GREEN, which has no
-compensation of motion or illumination, has an error of 4.8 to 6.6 bpm.</p>
-<p>On LGI-PPGI the error is higher for every method. POS has the lowest error, 4.9 bpm,
+compensation of motion or illumination, has an error of 4.9 to 6.7 bpm.</p>
+<p>On LGI-PPGI the error is higher for every method. POS has the lowest error, 4.8 bpm,
 and GREEN is close to the constant guess (15.3 against 17.2 bpm).</p>
 <p>On COHFACE the error of every method (11.3 to 13.9 bpm) is higher than the error of the
 constant guess (10.2 bpm), and the median PCC is 0.11 or less. This is probably due to
@@ -2704,11 +2783,13 @@ the compression of its videos, which is known to degrade the pulse signal (McDuf
 al., 2017). The two lighting conditions differ. With natural light the methods fail: at
 most 1 % of the recordings have an error under 2 bpm. With the studio lamp a part of
 the recordings is measured. GREEN has an error under 2 bpm in 26 % of them and POS in
-15 %, and GREEN is the only method whose error is lower than the constant guess of that
-condition (7.9 against 10.5 bpm, p = 0.007, Wilcoxon signed-rank test).</p>
+15 %. The error of GREEN is lower than the constant guess of that condition (7.9 against
+10.5 bpm, p = 0.007, Wilcoxon signed-rank test). For POS, LGI and OMIT the difference
+to the constant guess is not significant (9.1 to 9.3 bpm, p = 0.13 to 0.31).</p>
 <h3 id="all-metrics-by-database">All metrics by database<a class="headerlink" href="#all-metrics-by-database" title="Permanent link">&para;</a></h3>
 <p>One table for each database, with the normalized face and the plain peak. The number of
-recordings is in brackets.</p>
+recordings is in brackets. "OMIT, per window" and "OMIT, filter before" are the two
+variants of OMIT that are described under the table of the results.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="lgi-ppgi-24" name="__tabbed_1" type="radio" /><input id="cohface-160" name="__tabbed_1" type="radio" /><input id="pure-59" name="__tabbed_1" type="radio" /><input id="ubfc-rppg-1-8" name="__tabbed_1" type="radio" /><input id="ubfc-rppg-2-26" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="lgi-ppgi-24">LGI-PPGI (24)</label><label for="cohface-160">COHFACE (160)</label><label for="pure-59">PURE (59)</label><label for="ubfc-rppg-1-8">UBFC-rPPG 1 (8)</label><label for="ubfc-rppg-2-26">UBFC-rPPG 2 (26)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2727,8 +2808,8 @@ recordings is in brackets.</p>
 <tbody>
 <tr>
 <td>POS</td>
-<td style="text-align: right;">4.9 ± 5.3</td>
-<td style="text-align: right;">9.7</td>
+<td style="text-align: right;">4.8 ± 5.2</td>
+<td style="text-align: right;">9.5</td>
 <td style="text-align: right;">-2.3</td>
 <td style="text-align: right;">0.56</td>
 <td style="text-align: right;">29 %</td>
@@ -2736,19 +2817,19 @@ recordings is in brackets.</p>
 </tr>
 <tr>
 <td>CHROM</td>
-<td style="text-align: right;">6.3 ± 6.1</td>
+<td style="text-align: right;">6.3 ± 6.0</td>
 <td style="text-align: right;">12.3</td>
-<td style="text-align: right;">-2.9</td>
+<td style="text-align: right;">-2.8</td>
 <td style="text-align: right;">0.34</td>
 <td style="text-align: right;">33 %</td>
 <td style="text-align: right;">50 %</td>
 </tr>
 <tr>
 <td>LGI</td>
-<td style="text-align: right;">7.3 ± 7.3</td>
+<td style="text-align: right;">7.3 ± 7.2</td>
 <td style="text-align: right;">12.9</td>
 <td style="text-align: right;">-3.1</td>
-<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">0.40</td>
 <td style="text-align: right;">29 %</td>
 <td style="text-align: right;">50 %</td>
 </tr>
@@ -2756,26 +2837,44 @@ recordings is in brackets.</p>
 <td>OMIT</td>
 <td style="text-align: right;">7.5 ± 7.1</td>
 <td style="text-align: right;">13.8</td>
-<td style="text-align: right;">-2.9</td>
-<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">-2.8</td>
+<td style="text-align: right;">0.34</td>
 <td style="text-align: right;">29 %</td>
 <td style="text-align: right;">42 %</td>
 </tr>
 <tr>
+<td>OMIT, per window</td>
+<td style="text-align: right;">7.4 ± 7.2</td>
+<td style="text-align: right;">13.0</td>
+<td style="text-align: right;">-3.0</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">29 %</td>
+<td style="text-align: right;">46 %</td>
+</tr>
+<tr>
+<td>OMIT, filter before</td>
+<td style="text-align: right;">14.6 ± 14.3</td>
+<td style="text-align: right;">20.9</td>
+<td style="text-align: right;">-2.6</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">17 %</td>
+<td style="text-align: right;">38 %</td>
+</tr>
+<tr>
 <td>LAB</td>
-<td style="text-align: right;">8.0 ± 6.9</td>
+<td style="text-align: right;">7.9 ± 6.8</td>
 <td style="text-align: right;">13.5</td>
-<td style="text-align: right;">-4.7</td>
+<td style="text-align: right;">-4.6</td>
 <td style="text-align: right;">0.21</td>
 <td style="text-align: right;">25 %</td>
 <td style="text-align: right;">38 %</td>
 </tr>
 <tr>
 <td>GREEN</td>
-<td style="text-align: right;">15.3 ± 13.6</td>
+<td style="text-align: right;">15.3 ± 13.5</td>
 <td style="text-align: right;">19.5</td>
-<td style="text-align: right;">-11.2</td>
-<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">-11.1</td>
+<td style="text-align: right;">0.12</td>
 <td style="text-align: right;">21 %</td>
 <td style="text-align: right;">29 %</td>
 </tr>
@@ -2808,8 +2907,8 @@ recordings is in brackets.</p>
 <tr>
 <td>POS</td>
 <td style="text-align: right;">12.0 ± 7.5</td>
-<td style="text-align: right;">17.5</td>
-<td style="text-align: right;">-0.3</td>
+<td style="text-align: right;">17.6</td>
+<td style="text-align: right;">-0.2</td>
 <td style="text-align: right;">0.09</td>
 <td style="text-align: right;">8 %</td>
 <td style="text-align: right;">18 %</td>
@@ -2819,7 +2918,7 @@ recordings is in brackets.</p>
 <td style="text-align: right;">13.1 ± 6.3</td>
 <td style="text-align: right;">17.9</td>
 <td style="text-align: right;">-0.9</td>
-<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">0.02</td>
 <td style="text-align: right;">1 %</td>
 <td style="text-align: right;">6 %</td>
 </tr>
@@ -2837,9 +2936,27 @@ recordings is in brackets.</p>
 <td style="text-align: right;">11.6 ± 7.5</td>
 <td style="text-align: right;">16.0</td>
 <td style="text-align: right;">-2.4</td>
-<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.08</td>
 <td style="text-align: right;">8 %</td>
 <td style="text-align: right;">21 %</td>
+</tr>
+<tr>
+<td>OMIT, per window</td>
+<td style="text-align: right;">11.5 ± 7.4</td>
+<td style="text-align: right;">15.9</td>
+<td style="text-align: right;">-2.4</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">8 %</td>
+<td style="text-align: right;">21 %</td>
+</tr>
+<tr>
+<td>OMIT, filter before</td>
+<td style="text-align: right;">12.3 ± 7.4</td>
+<td style="text-align: right;">18.1</td>
+<td style="text-align: right;">-0.0</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">9 %</td>
+<td style="text-align: right;">19 %</td>
 </tr>
 <tr>
 <td>LAB</td>
@@ -2922,8 +3039,26 @@ recordings is in brackets.</p>
 <td style="text-align: right;">95 %</td>
 </tr>
 <tr>
+<td>OMIT, per window</td>
+<td style="text-align: right;">0.8 ± 1.7</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">-0.3</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">92 %</td>
+<td style="text-align: right;">95 %</td>
+</tr>
+<tr>
+<td>OMIT, filter before</td>
+<td style="text-align: right;">10.1 ± 14.0</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">-0.6</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">41 %</td>
+<td style="text-align: right;">53 %</td>
+</tr>
+<tr>
 <td>LAB</td>
-<td style="text-align: right;">2.6 ± 7.4</td>
+<td style="text-align: right;">2.6 ± 7.5</td>
 <td style="text-align: right;">4.5</td>
 <td style="text-align: right;">-1.6</td>
 <td style="text-align: right;">0.94</td>
@@ -2932,8 +3067,8 @@ recordings is in brackets.</p>
 </tr>
 <tr>
 <td>GREEN</td>
-<td style="text-align: right;">6.6 ± 14.2</td>
-<td style="text-align: right;">9.7</td>
+<td style="text-align: right;">6.7 ± 14.2</td>
+<td style="text-align: right;">9.8</td>
 <td style="text-align: right;">-3.6</td>
 <td style="text-align: right;">0.76</td>
 <td style="text-align: right;">59 %</td>
@@ -3002,6 +3137,24 @@ recordings is in brackets.</p>
 <td style="text-align: right;">100 %</td>
 </tr>
 <tr>
+<td>OMIT, per window</td>
+<td style="text-align: right;">0.8 ± 0.8</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">-0.2</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">88 %</td>
+<td style="text-align: right;">100 %</td>
+</tr>
+<tr>
+<td>OMIT, filter before</td>
+<td style="text-align: right;">2.6 ± 3.7</td>
+<td style="text-align: right;">6.4</td>
+<td style="text-align: right;">-1.0</td>
+<td style="text-align: right;">0.83</td>
+<td style="text-align: right;">75 %</td>
+<td style="text-align: right;">88 %</td>
+</tr>
+<tr>
 <td>LAB</td>
 <td style="text-align: right;">0.8 ± 0.9</td>
 <td style="text-align: right;">2.2</td>
@@ -3065,8 +3218,8 @@ recordings is in brackets.</p>
 </tr>
 <tr>
 <td>LGI</td>
-<td style="text-align: right;">1.8 ± 2.2</td>
-<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">1.9 ± 2.2</td>
+<td style="text-align: right;">4.6</td>
 <td style="text-align: right;">-1.3</td>
 <td style="text-align: right;">0.96</td>
 <td style="text-align: right;">69 %</td>
@@ -3075,11 +3228,29 @@ recordings is in brackets.</p>
 <tr>
 <td>OMIT</td>
 <td style="text-align: right;">1.9 ± 2.3</td>
+<td style="text-align: right;">4.7</td>
+<td style="text-align: right;">-1.3</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">69 %</td>
+<td style="text-align: right;">88 %</td>
+</tr>
+<tr>
+<td>OMIT, per window</td>
+<td style="text-align: right;">1.8 ± 2.2</td>
 <td style="text-align: right;">4.5</td>
 <td style="text-align: right;">-1.3</td>
 <td style="text-align: right;">0.96</td>
 <td style="text-align: right;">69 %</td>
 <td style="text-align: right;">88 %</td>
+</tr>
+<tr>
+<td>OMIT, filter before</td>
+<td style="text-align: right;">11.3 ± 15.5</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;">-6.9</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">38 %</td>
+<td style="text-align: right;">58 %</td>
 </tr>
 <tr>
 <td>LAB</td>
@@ -3092,12 +3263,12 @@ recordings is in brackets.</p>
 </tr>
 <tr>
 <td>GREEN</td>
-<td style="text-align: right;">4.8 ± 8.1</td>
+<td style="text-align: right;">4.9 ± 8.2</td>
 <td style="text-align: right;">9.0</td>
-<td style="text-align: right;">-4.0</td>
-<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">-4.1</td>
+<td style="text-align: right;">0.73</td>
 <td style="text-align: right;">50 %</td>
-<td style="text-align: right;">73 %</td>
+<td style="text-align: right;">69 %</td>
 </tr>
 <tr>
 <td>Constant guess</td>
@@ -3114,8 +3285,8 @@ recordings is in brackets.</p>
 </div>
 </div>
 <p>On LGI-PPGI the bias of every method is negative. The estimate is below the reference
-in the exercise videos above all (-6.5 bpm for POS, at a mean heart rate of 110 bpm) and
-in the talking videos (-4.2 bpm). On COHFACE the RMSE of the methods (15.9 to
+in the exercise videos above all (-6.4 bpm for POS, at a mean heart rate of 110 bpm) and
+in the talking videos (-4.1 bpm). On COHFACE the RMSE of the methods (15.9 to
 18.8 bpm) is far above the RMSE of the constant guess (10.6 bpm): single windows jump
 to wrong peaks.</p>
 <h3 id="by-condition">By condition<a class="headerlink" href="#by-condition" title="Permanent link">&para;</a></h3>
@@ -3150,7 +3321,7 @@ to wrong peaks.</p>
 <td>LGI-PPGI</td>
 <td>rotation</td>
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">4.8 ± 4.2</td>
+<td style="text-align: right;">4.6 ± 3.9</td>
 <td style="text-align: right;">6.3 ± 3.6</td>
 <td style="text-align: right;">5.6 ± 3.3</td>
 <td style="text-align: right;">6.0 ± 3.0</td>
@@ -3161,9 +3332,9 @@ to wrong peaks.</p>
 <td>LGI-PPGI</td>
 <td>talk</td>
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">6.2 ± 4.2</td>
+<td style="text-align: right;">6.1 ± 4.2</td>
 <td style="text-align: right;">4.8 ± 2.3</td>
-<td style="text-align: right;">7.6 ± 5.2</td>
+<td style="text-align: right;">7.6 ± 5.0</td>
 <td style="text-align: right;">8.1 ± 4.5</td>
 <td style="text-align: right;">10.8 ± 4.7</td>
 <td style="text-align: right;">21.0 ± 7.6</td>
@@ -3172,12 +3343,12 @@ to wrong peaks.</p>
 <td>LGI-PPGI</td>
 <td>gym</td>
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">7.4 ± 8.0</td>
-<td style="text-align: right;">13.2 ± 7.6</td>
-<td style="text-align: right;">15.1 ± 9.2</td>
-<td style="text-align: right;">15.0 ± 9.2</td>
-<td style="text-align: right;">13.6 ± 8.9</td>
-<td style="text-align: right;">29.5 ± 14.6</td>
+<td style="text-align: right;">7.3 ± 8.0</td>
+<td style="text-align: right;">13.0 ± 7.7</td>
+<td style="text-align: right;">14.9 ± 9.1</td>
+<td style="text-align: right;">14.8 ± 9.1</td>
+<td style="text-align: right;">13.5 ± 8.9</td>
+<td style="text-align: right;">29.3 ± 14.5</td>
 </tr>
 <tr>
 <td>PURE</td>
@@ -3232,7 +3403,7 @@ to wrong peaks.</p>
 <td style="text-align: right;">0.2 ± 0.1</td>
 <td style="text-align: right;">0.2 ± 0.1</td>
 <td style="text-align: right;">3.8 ± 9.6</td>
-<td style="text-align: right;">8.2 ± 22.3</td>
+<td style="text-align: right;">8.2 ± 22.4</td>
 </tr>
 <tr>
 <td>PURE</td>
@@ -3242,7 +3413,7 @@ to wrong peaks.</p>
 <td style="text-align: right;">0.4 ± 0.4</td>
 <td style="text-align: right;">0.3 ± 0.2</td>
 <td style="text-align: right;">0.3 ± 0.2</td>
-<td style="text-align: right;">5.8 ± 13.8</td>
+<td style="text-align: right;">5.8 ± 13.9</td>
 <td style="text-align: right;">12.5 ± 18.4</td>
 </tr>
 <tr>
@@ -3252,7 +3423,7 @@ to wrong peaks.</p>
 <td style="text-align: right;">9.1 ± 6.8</td>
 <td style="text-align: right;">12.5 ± 6.2</td>
 <td style="text-align: right;">9.3 ± 7.2</td>
-<td style="text-align: right;">9.4 ± 7.2</td>
+<td style="text-align: right;">9.3 ± 7.2</td>
 <td style="text-align: right;">12.1 ± 6.7</td>
 <td style="text-align: right;">7.9 ± 7.0</td>
 </tr>
@@ -3260,21 +3431,21 @@ to wrong peaks.</p>
 <td>COHFACE</td>
 <td>natural</td>
 <td style="text-align: right;">80</td>
-<td style="text-align: right;">14.8 ± 7.2</td>
-<td style="text-align: right;">13.7 ± 6.4</td>
+<td style="text-align: right;">14.9 ± 7.2</td>
+<td style="text-align: right;">13.7 ± 6.3</td>
 <td style="text-align: right;">13.8 ± 7.2</td>
-<td style="text-align: right;">13.7 ± 7.2</td>
-<td style="text-align: right;">15.7 ± 7.0</td>
+<td style="text-align: right;">13.8 ± 7.2</td>
+<td style="text-align: right;">15.8 ± 6.9</td>
 <td style="text-align: right;">14.6 ± 7.0</td>
 </tr>
 </tbody>
 </table>
 <p>At rest all six methods are within 1.6 bpm on LGI-PPGI. The methods separate when the
-face moves. During exercise POS has about half the error of the other methods
-(7.4 against 13.2 to 15.1 bpm), and while talking CHROM is the best method (4.8 bpm).
+face moves. During exercise POS has about half the error of CHROM, LGI, OMIT and LAB
+(7.3 against 13.0 to 14.9 bpm), and while talking CHROM is the best method (4.8 bpm).
 The talking recordings of LGI-PPGI are the hardest case in which a method still works:
-the error of POS (6.2 bpm) is close to the constant guess of that condition (7.4 bpm)
-and its median PCC is 0.19.</p>
+the error of POS (6.1 bpm) is close to the constant guess of that condition (7.4 bpm)
+and its median PCC is 0.18.</p>
 <p>The steady recordings of PURE have a higher error than its motion recordings, with the
 same value for the five best methods. The cause is the reference and the lower limit of
 the band, see <a href="#limitations">Limitations</a>.</p>
@@ -3296,53 +3467,53 @@ test on the paired errors.</p>
 <tbody>
 <tr>
 <td>POS</td>
-<td style="text-align: right;">1.58</td>
+<td style="text-align: right;">1.56</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 </tr>
 <tr>
 <td>CHROM</td>
-<td style="text-align: right;">1.89</td>
-<td style="text-align: right;">+0.32</td>
+<td style="text-align: right;">1.88</td>
+<td style="text-align: right;">+0.33</td>
 <td style="text-align: right;">63 %</td>
-<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.013</td>
 </tr>
 <tr>
 <td>LGI</td>
 <td style="text-align: right;">2.35</td>
-<td style="text-align: right;">+0.78</td>
+<td style="text-align: right;">+0.79</td>
 <td style="text-align: right;">50 %</td>
-<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">0.025</td>
 </tr>
 <tr>
 <td>OMIT</td>
 <td style="text-align: right;">2.40</td>
-<td style="text-align: right;">+0.82</td>
+<td style="text-align: right;">+0.84</td>
 <td style="text-align: right;">50 %</td>
-<td style="text-align: right;">0.042</td>
+<td style="text-align: right;">0.036</td>
 </tr>
 <tr>
 <td>LAB</td>
 <td style="text-align: right;">3.59</td>
-<td style="text-align: right;">+2.01</td>
-<td style="text-align: right;">78 %</td>
-<td style="text-align: right;">5.2e-13</td>
+<td style="text-align: right;">+2.03</td>
+<td style="text-align: right;">77 %</td>
+<td style="text-align: right;">7e-13</td>
 </tr>
 <tr>
 <td>GREEN</td>
-<td style="text-align: right;">7.96</td>
-<td style="text-align: right;">+6.38</td>
+<td style="text-align: right;">7.97</td>
+<td style="text-align: right;">+6.42</td>
 <td style="text-align: right;">94 %</td>
-<td style="text-align: right;">5e-18</td>
+<td style="text-align: right;">4.3e-18</td>
 </tr>
 </tbody>
 </table>
 <p>The advantage of POS over CHROM, LGI and OMIT is modest and comes mostly from the
 recordings with motion. COHFACE is left out of this table because the methods fail in
 most of its recordings. With COHFACE included, POS still has the lowest mean error over
-the 277 recordings (7.58 bpm), but LGI (7.65 bpm, p = 0.66) and OMIT (7.69 bpm,
-p = 0.76) are not different from it. CHROM, LAB and GREEN have 8.37, 9.55 and 9.87 bpm.</p>
+the 277 recordings (7.59 bpm), but LGI (7.64 bpm, p = 0.67) and OMIT (7.69 bpm,
+p = 0.80) are not different from it. CHROM, LAB and GREEN have 8.37, 9.55 and 9.88 bpm.</p>
 <p>The framework uses the method with the best validated result as its default, so
 <code>DEFAULT_RPPG_METHOD</code> is <code>"POS"</code>. The other five methods remain available under their
 names.</p>
@@ -3353,8 +3524,8 @@ names.</p>
 and cheek boxes that <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRateEstimator&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.HeartRateEstimator"><code>HeartRateEstimator</code></a> takes
 from a face box.</p>
 <p>The boxes were measured in all recordings. Over the 117 recordings of LGI-PPGI, PURE and
-UBFC-rPPG the error of POS is 1.58 bpm with the normalized face and 2.26 bpm with the
-boxes. The normalized face has the lower error in 62 % of the recordings (p = 0.0002,
+UBFC-rPPG the error of POS is 1.56 bpm with the normalized face and 2.25 bpm with the
+boxes. The normalized face has the lower error in 62 % of the recordings (p = 0.0001,
 Wilcoxon signed-rank test).</p>
 <p>The skin mask was measured in 52 recordings: LGI-PPGI without the exercise videos, and
 UBFC-rPPG. The mask is computed every third frame, as in <code>examples/rppg_vitals.py</code>. The
@@ -3375,11 +3546,11 @@ table gives MAE ± SD in bpm and the median PCC on these 52 recordings.</p>
 <tr>
 <td>Normalized face</td>
 <td style="text-align: right;">1.3 ± 1.6 / 0.91</td>
-<td style="text-align: right;">4.8 ± 4.2 / 0.49</td>
-<td style="text-align: right;">6.2 ± 4.2 / 0.19</td>
+<td style="text-align: right;">4.6 ± 3.9 / 0.50</td>
+<td style="text-align: right;">6.1 ± 4.2 / 0.18</td>
 <td style="text-align: right;">0.4 ± 0.2 / 0.98</td>
 <td style="text-align: right;">1.0 ± 1.2 / 0.98</td>
-<td style="text-align: right;">2.0 ± 2.9 / 0.96</td>
+<td style="text-align: right;">1.9 ± 2.8 / 0.96</td>
 </tr>
 <tr>
 <td>SegFace skin mask</td>
@@ -3387,15 +3558,15 @@ table gives MAE ± SD in bpm and the median PCC on these 52 recordings.</p>
 <td style="text-align: right;">4.1 ± 1.9 / 0.24</td>
 <td style="text-align: right;">11.2 ± 6.5 / -0.03</td>
 <td style="text-align: right;">0.5 ± 0.2 / 0.98</td>
-<td style="text-align: right;">0.9 ± 0.9 / 0.98</td>
+<td style="text-align: right;">1.0 ± 1.0 / 0.98</td>
 <td style="text-align: right;">2.5 ± 4.1 / 0.95</td>
 </tr>
 <tr>
 <td>Forehead and cheek boxes</td>
 <td style="text-align: right;">1.5 ± 2.0 / 0.91</td>
 <td style="text-align: right;">5.8 ± 3.5 / 0.27</td>
-<td style="text-align: right;">7.8 ± 6.4 / 0.20</td>
-<td style="text-align: right;">0.5 ± 0.2 / 0.98</td>
+<td style="text-align: right;">7.8 ± 6.3 / 0.22</td>
+<td style="text-align: right;">0.5 ± 0.3 / 0.98</td>
 <td style="text-align: right;">1.0 ± 1.1 / 0.97</td>
 <td style="text-align: right;">2.3 ± 3.5 / 0.94</td>
 </tr>
@@ -3436,7 +3607,7 @@ table gives MAE ± SD in bpm and the median PCC on these 52 recordings.</p>
 <td>Forehead and cheek boxes</td>
 <td style="text-align: right;">1.4 ± 2.0 / 0.90</td>
 <td style="text-align: right;">5.0 ± 3.1 / 0.35</td>
-<td style="text-align: right;">9.0 ± 7.5 / 0.11</td>
+<td style="text-align: right;">9.0 ± 7.5 / 0.13</td>
 <td style="text-align: right;">1.6 ± 2.9 / 0.97</td>
 <td style="text-align: right;">1.9 ± 3.9 / 0.98</td>
 <td style="text-align: right;">3.0 ± 4.6 / 0.94</td>
@@ -3446,54 +3617,439 @@ table gives MAE ± SD in bpm and the median PCC on these 52 recordings.</p>
 <p>When the person sits still, the three regions give similar errors. They differ when the
 face moves. With head rotation the skin mask has the lowest error for both methods
 (4.1 bpm). While the person talks, the normalized face has about half the error of the
-skin mask (6.2 against 11.2 bpm for POS, 4.8 against 9.9 bpm for CHROM). We did not
+skin mask (6.1 against 11.2 bpm for POS, 4.8 against 9.9 bpm for CHROM). We did not
 study the cause. Each activity has six recordings, so the differences by activity are
 indications.</p>
 <p>Over the 52 recordings the advantage of the normalized face over the skin mask is modest
-for POS (0.5 bpm, lower error in 67 % of the recordings, p = 0.011) and not significant
+for POS (0.6 bpm, lower error in 67 % of the recordings, p = 0.010) and not significant
 for CHROM (0.5 bpm, p = 0.12). The skin mask also costs one pass of a segmentation
 network for each mask: about 70 ms for a frame of 640 × 480 pixels on the GPU of this
 run (RTX 2080 SUPER), against about 18 ms per frame for the whole path of the normalized
 face. The exercise videos of LGI-PPGI, PURE and COHFACE were not measured with the skin
 mask.</p>
-<h3 id="order-of-the-filtering">Order of the filtering<a class="headerlink" href="#order-of-the-filtering" title="Permanent link">&para;</a></h3>
-<p>All methods receive the unfiltered color trace, and the pulse is detrended and filtered
-afterwards. The original Face2PPG code filtered the three color channels before OMIT.
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;rgb_to_bvp&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.rgb_to_bvp"><code>rgb_to_bvp</code></a> keeps that order as <code>filtering="pre"</code>, and
-its error is higher on every database:</p>
+<h3 id="omit-order-and-scope-of-the-filtering">OMIT: order and scope of the filtering<a class="headerlink" href="#omit-order-and-scope-of-the-filtering" title="Permanent link">&para;</a></h3>
+<p>All methods receive the unfiltered color trace of the whole recording, and the pulse is
+detrended and filtered afterwards. OMIT can be run in two other ways, and both were
+measured: with the three color channels filtered before the method (<code>filtering="pre"</code>,
+the order of the original Face2PPG code), and with each window of 10 s converted and
+filtered on its own (<code>scope="window"</code> of <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;rgb_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.rgb_to_hr"><code>rgb_to_hr</code></a>).
+The last column is the mean MAE over LGI-PPGI, PURE and UBFC-rPPG (117 recordings).</p>
 <table>
 <thead>
 <tr>
 <th>OMIT</th>
+<th>Options</th>
 <th style="text-align: right;">LGI-PPGI</th>
 <th style="text-align: right;">COHFACE</th>
 <th style="text-align: right;">PURE</th>
 <th style="text-align: right;">UBFC-rPPG 1</th>
 <th style="text-align: right;">UBFC-rPPG 2</th>
+<th style="text-align: right;">Without COHFACE</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Filter after the method (default)</td>
-<td style="text-align: right;">7.5 ± 7.1 / 0.33</td>
-<td style="text-align: right;">11.6 ± 7.5 / 0.09</td>
+<td>Filter after, whole recording</td>
+<td>default</td>
+<td style="text-align: right;">7.5 ± 7.1 / 0.34</td>
+<td style="text-align: right;">11.6 ± 7.5 / 0.08</td>
 <td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
 <td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
 <td style="text-align: right;">1.9 ± 2.3 / 0.96</td>
+<td style="text-align: right;">2.40</td>
 </tr>
 <tr>
-<td>Filter before the method</td>
-<td style="text-align: right;">14.5 ± 14.5 / 0.13</td>
-<td style="text-align: right;">12.2 ± 7.5 / 0.08</td>
-<td style="text-align: right;">10.0 ± 14.0 / 0.24</td>
-<td style="text-align: right;">2.5 ± 3.7 / 0.86</td>
-<td style="text-align: right;">11.4 ± 16.2 / 0.43</td>
+<td>Filter after, each window</td>
+<td><code>scope="window"</code></td>
+<td style="text-align: right;">7.4 ± 7.2 / 0.40</td>
+<td style="text-align: right;">11.5 ± 7.4 / 0.08</td>
+<td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
+<td style="text-align: right;">0.8 ± 0.8 / 0.96</td>
+<td style="text-align: right;">1.8 ± 2.2 / 0.96</td>
+<td style="text-align: right;">2.36</td>
+</tr>
+<tr>
+<td>Filter before, whole recording</td>
+<td><code>filtering="pre"</code></td>
+<td style="text-align: right;">14.6 ± 14.3 / 0.13</td>
+<td style="text-align: right;">12.3 ± 7.4 / 0.08</td>
+<td style="text-align: right;">10.1 ± 14.0 / 0.20</td>
+<td style="text-align: right;">2.6 ± 3.7 / 0.83</td>
+<td style="text-align: right;">11.3 ± 15.5 / 0.43</td>
+<td style="text-align: right;">10.77</td>
+</tr>
+<tr>
+<td>Filter before, each window</td>
+<td><code>filtering="pre"</code>, <code>scope="window"</code></td>
+<td style="text-align: right;">12.4 ± 8.3 / 0.14</td>
+<td style="text-align: right;">12.0 ± 6.1 / 0.05</td>
+<td style="text-align: right;">8.2 ± 6.1 / 0.08</td>
+<td style="text-align: right;">5.8 ± 2.2 / 0.21</td>
+<td style="text-align: right;">7.8 ± 4.7 / 0.22</td>
+<td style="text-align: right;">8.80</td>
 </tr>
 </tbody>
 </table>
-<p>OMIT builds its orthogonal basis from the color trace itself. In the unfiltered trace
-the first direction of this basis is the color of the skin. After the filter the trace
-holds no color level, so this direction is arbitrary.</p>
+<p><strong>Order.</strong> Filtering before the method fails in both scopes. OMIT builds its orthogonal
+basis from the color trace itself. In the unfiltered trace the first direction of this
+basis is the color of the skin. After the filter the trace holds no color level, so
+this direction is arbitrary.</p>
+<p><strong>Scope.</strong> With the filter after the method, the two scopes give the same error. Over
+the 117 recordings without COHFACE the means are 2.40 and 2.36 bpm (p = 0.30), and over
+all 277 recordings they are 7.69 and 7.61 bpm (p = 0.08). OMIT can therefore be applied
+to each raw window, with the filter on each window, without a loss. This holds for the
+default detrending, whose cutoff does not depend on the length of the signal.
+<a href="#processing-in-windows">Processing in windows</a> gives the result for the six methods,
+and <a href="#detrending">Detrending</a> shows what a detrending that follows the length does to
+single windows.</p>
+<h3 id="processing-in-windows">Processing in windows<a class="headerlink" href="#processing-in-windows" title="Permanent link">&para;</a></h3>
+<p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;rgb_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.rgb_to_hr"><code>rgb_to_hr</code></a> with <code>scope="window"</code> converts each raw window
+of 10 s with the method, and then detrends and filters the pulse of that window. The
+table gives the MAE in bpm of the main protocol and, after the arrow, of the processing
+in windows. The last two columns are the means over LGI-PPGI, PURE and UBFC-rPPG and
+over all recordings.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">LGI-PPGI</th>
+<th style="text-align: right;">COHFACE</th>
+<th style="text-align: right;">PURE</th>
+<th style="text-align: right;">UBFC-rPPG 1</th>
+<th style="text-align: right;">UBFC-rPPG 2</th>
+<th style="text-align: right;">Without COHFACE (117)</th>
+<th style="text-align: right;">All (277)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td style="text-align: right;">4.8 → 4.9</td>
+<td style="text-align: right;">12.0 → 12.1</td>
+<td style="text-align: right;">0.6 → 0.7</td>
+<td style="text-align: right;">0.4 → 0.5</td>
+<td style="text-align: right;">1.0 → 1.0</td>
+<td style="text-align: right;">1.56 → 1.60</td>
+<td style="text-align: right;">7.59 → 7.68</td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td style="text-align: right;">6.3 → 6.2</td>
+<td style="text-align: right;">13.1 → 13.3</td>
+<td style="text-align: right;">0.6 → 0.7</td>
+<td style="text-align: right;">0.8 → 0.7</td>
+<td style="text-align: right;">1.0 → 0.9</td>
+<td style="text-align: right;">1.88 → 1.86</td>
+<td style="text-align: right;">8.37 → 8.47</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td style="text-align: right;">7.3 → 7.3</td>
+<td style="text-align: right;">11.5 → 11.5</td>
+<td style="text-align: right;">0.8 → 0.8</td>
+<td style="text-align: right;">0.9 → 0.8</td>
+<td style="text-align: right;">1.9 → 1.8</td>
+<td style="text-align: right;">2.35 → 2.34</td>
+<td style="text-align: right;">7.64 → 7.61</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td style="text-align: right;">7.5 → 7.4</td>
+<td style="text-align: right;">11.6 → 11.5</td>
+<td style="text-align: right;">0.8 → 0.8</td>
+<td style="text-align: right;">0.9 → 0.8</td>
+<td style="text-align: right;">1.9 → 1.8</td>
+<td style="text-align: right;">2.40 → 2.36</td>
+<td style="text-align: right;">7.69 → 7.61</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td style="text-align: right;">7.9 → 8.0</td>
+<td style="text-align: right;">13.9 → 13.9</td>
+<td style="text-align: right;">2.6 → 2.6</td>
+<td style="text-align: right;">0.8 → 0.8</td>
+<td style="text-align: right;">2.6 → 2.6</td>
+<td style="text-align: right;">3.59 → 3.59</td>
+<td style="text-align: right;">9.55 → 9.55</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td style="text-align: right;">15.3 → 15.2</td>
+<td style="text-align: right;">11.3 → 11.3</td>
+<td style="text-align: right;">6.7 → 6.8</td>
+<td style="text-align: right;">5.7 → 5.6</td>
+<td style="text-align: right;">4.9 → 4.9</td>
+<td style="text-align: right;">7.97 → 8.01</td>
+<td style="text-align: right;">9.88 → 9.93</td>
+</tr>
+</tbody>
+</table>
+<p>The two scopes agree. For CHROM, LGI, OMIT and LAB they are not different (p = 0.05 to
+0.76). For POS the processing in windows has a slightly higher error (1.60 against
+1.56 bpm without COHFACE and 7.68 against 7.59 bpm over all recordings, p &lt; 0.001), and
+for GREEN over the 277 recordings (9.93 against 9.88 bpm, p = 0.009).</p>
+<p>The scope of the recording stays the default. Its error is equal or slightly lower, and
+it needs one conversion for a recording instead of one for each window.</p>
+<h3 id="detrending">Detrending<a class="headerlink" href="#detrending" title="Permanent link">&para;</a></h3>
+<p>Before the band-pass filter, the pulse is detrended with the smoothness priors method
+of Tarvainen et al. (2002). The method is a high-pass filter, and its smoothing
+parameter sets the cutoff. The library sets this parameter from a cutoff in Hz, the
+frequency at which the detrending halves the amplitude. The default is 0.3 Hz
+(<code>DETREND_CUTOFF</code>), which is 18 bpm. The detrending then keeps 97.5 % of the amplitude
+at 45 bpm and 99 % at 60 bpm, for every length of signal and every frame rate.</p>
+<p><code>detrend_cutoff=None</code> selects another rule, the one of
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;detrend_advanced&lt;/span&gt;" href="../../api/signals/filters/#pysen2sem.signals.detrend_advanced"><code>detrend_advanced</code></a>: the smoothing parameter is
+N / 10 for a signal of N samples. In the original method the parameter is a fixed
+number. With N / 10 the cutoff follows the length of the signal and the frame rate, and
+the gain is one half near sqrt(10 fs / T) / (2π) Hz for a signal of T seconds at fs
+frames per second.</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th style="text-align: right;">Smoothing parameter</th>
+<th style="text-align: right;">Gain of one half at</th>
+<th style="text-align: right;">Gain at 48 bpm</th>
+<th style="text-align: right;">Gain at 60 bpm</th>
+<th style="text-align: right;">Gain at 72 bpm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rule of the length, 60 s at 30 Hz</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">0.36 Hz (21 bpm)</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+<tr>
+<td>Rule of the length, 30 s at 30 Hz</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">0.50 Hz (30 bpm)</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">0.97</td>
+</tr>
+<tr>
+<td>Rule of the length, 10 s at 30 Hz</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.87 Hz (52 bpm)</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">0.78</td>
+</tr>
+<tr>
+<td>Rule of the length, 10 s at 60 Hz</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">1.23 Hz (74 bpm)</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.47</td>
+</tr>
+<tr>
+<td>Default, any length at 30 Hz</td>
+<td style="text-align: right;">253</td>
+<td style="text-align: right;">0.30 Hz (18 bpm)</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+<p>The gains are those of the detrending alone, away from the ends of the signal. For the
+whole recordings of this validation the rule of the length gives a cutoff of 0.12 to
+0.41 Hz (median 0.29 Hz), and this is where the fixed value of 0.3 Hz comes from. For a
+window of 10 s the rule gives a cutoff inside the heart rate band.</p>
+<p>The two tables give the mean MAE in bpm for the two rules and the two scopes: first
+over LGI-PPGI, PURE and UBFC-rPPG (117 recordings), then over all 277 recordings.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Recording, 0.3 Hz (default)</th>
+<th style="text-align: right;">Window, 0.3 Hz</th>
+<th style="text-align: right;">Recording, rule of the length</th>
+<th style="text-align: right;">Window, rule of the length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td style="text-align: right;">1.56</td>
+<td style="text-align: right;">1.60</td>
+<td style="text-align: right;">1.58</td>
+<td style="text-align: right;">2.45</td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td style="text-align: right;">1.88</td>
+<td style="text-align: right;">1.86</td>
+<td style="text-align: right;">1.89</td>
+<td style="text-align: right;">2.63</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td style="text-align: right;">2.35</td>
+<td style="text-align: right;">2.34</td>
+<td style="text-align: right;">2.35</td>
+<td style="text-align: right;">2.76</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td style="text-align: right;">2.40</td>
+<td style="text-align: right;">2.36</td>
+<td style="text-align: right;">2.40</td>
+<td style="text-align: right;">2.76</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td style="text-align: right;">3.59</td>
+<td style="text-align: right;">3.59</td>
+<td style="text-align: right;">3.59</td>
+<td style="text-align: right;">3.89</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td style="text-align: right;">7.97</td>
+<td style="text-align: right;">8.01</td>
+<td style="text-align: right;">7.96</td>
+<td style="text-align: right;">8.19</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Recording, 0.3 Hz (default)</th>
+<th style="text-align: right;">Window, 0.3 Hz</th>
+<th style="text-align: right;">Recording, rule of the length</th>
+<th style="text-align: right;">Window, rule of the length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td style="text-align: right;">7.59</td>
+<td style="text-align: right;">7.68</td>
+<td style="text-align: right;">7.58</td>
+<td style="text-align: right;">9.65</td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td style="text-align: right;">8.37</td>
+<td style="text-align: right;">8.47</td>
+<td style="text-align: right;">8.37</td>
+<td style="text-align: right;">9.92</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td style="text-align: right;">7.64</td>
+<td style="text-align: right;">7.61</td>
+<td style="text-align: right;">7.65</td>
+<td style="text-align: right;">8.62</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td style="text-align: right;">7.69</td>
+<td style="text-align: right;">7.61</td>
+<td style="text-align: right;">7.69</td>
+<td style="text-align: right;">8.63</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td style="text-align: right;">9.55</td>
+<td style="text-align: right;">9.55</td>
+<td style="text-align: right;">9.55</td>
+<td style="text-align: right;">11.02</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td style="text-align: right;">9.88</td>
+<td style="text-align: right;">9.93</td>
+<td style="text-align: right;">9.87</td>
+<td style="text-align: right;">11.60</td>
+</tr>
+</tbody>
+</table>
+<p>On whole recordings the two rules give the same error. The means differ by 0.02 bpm or
+less. The largest change of a single recording is 1.0 bpm without COHFACE and 3.1 bpm
+with it. Without any detrending the means change by 0.06 bpm or less, so on whole recordings
+the band-pass filter does the work. The rules differ for the processing in windows.
+With the rule of the length its error over the 277 recordings is higher for every
+method (POS: 9.65 against 7.68 bpm, p &lt; 0.001).</p>
+<p>The heart rate of the person decides the direction. The table groups the 117 recordings
+of LGI-PPGI, PURE and UBFC-rPPG by their mean reference heart rate. It gives the MAE of
+the processing in windows with the default detrending and, after the arrow, with the
+rule of the length.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align: right;">Under 60 bpm (29)</th>
+<th style="text-align: right;">60 to 90 bpm (55)</th>
+<th style="text-align: right;">Over 90 bpm (33)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS</td>
+<td style="text-align: right;">1.8 → 5.8</td>
+<td style="text-align: right;">1.3 → 1.3</td>
+<td style="text-align: right;">2.0 → 1.4</td>
+</tr>
+<tr>
+<td>CHROM</td>
+<td style="text-align: right;">1.7 → 5.7</td>
+<td style="text-align: right;">1.3 → 1.3</td>
+<td style="text-align: right;">3.0 → 2.2</td>
+</tr>
+<tr>
+<td>LGI</td>
+<td style="text-align: right;">1.6 → 5.3</td>
+<td style="text-align: right;">1.9 → 1.6</td>
+<td style="text-align: right;">3.8 → 2.4</td>
+</tr>
+<tr>
+<td>OMIT</td>
+<td style="text-align: right;">1.6 → 5.3</td>
+<td style="text-align: right;">1.9 → 1.6</td>
+<td style="text-align: right;">3.8 → 2.4</td>
+</tr>
+<tr>
+<td>LAB</td>
+<td style="text-align: right;">2.1 → 8.0</td>
+<td style="text-align: right;">2.5 → 2.2</td>
+<td style="text-align: right;">6.8 → 3.1</td>
+</tr>
+<tr>
+<td>GREEN</td>
+<td style="text-align: right;">4.1 → 12.7</td>
+<td style="text-align: right;">4.8 → 4.5</td>
+<td style="text-align: right;">16.8 → 10.3</td>
+</tr>
+</tbody>
+</table>
+<p>Under 60 bpm the error is three to four times higher with the rule of the length, and
+the mean estimate of POS, CHROM, LGI and OMIT is about 5 bpm too high (bias of +4.8 to
++5.4 bpm, against -0.2 to -0.1 bpm with the default). The estimates are not shifted by
+5 bpm. In these 29 recordings about 9 % of the 1,787 windows are read near twice the
+heart rate of the reference by each of these four methods, against 0.2 to 0.4 % with
+the default, and the other windows stay correct. A pulse of 48 bpm keeps 41 % of its
+amplitude in a window of 10 s at 30 Hz, so that its second harmonic can become the
+highest peak. Between 60 and 90 bpm the change is 0.3 bpm or less. Over 90 bpm the
+error falls for every method, because the stronger high-pass removes more of the slow
+disturbances from motion. In the six exercise videos of LGI-PPGI it falls from 14.9 to
+10.1 bpm for OMIT and from 7.3 to 5.3 bpm for POS.</p>
+<p><strong>Decision.</strong> The fixed cutoff is the default. On whole recordings it gives the error
+of the rule of the length, and it keeps low heart rates in the processing in windows,
+in short clips and at high frame rates. The rule of the length stays available with
+<code>detrend_cutoff=None</code>.</p>
+<p>The value of 0.3 Hz was not selected by its error on these databases. A higher cutoff
+removes more of the motion and starts to remove the pulse. At 0.5 Hz the error over the
+117 recordings falls modestly (OMIT: 2.40 to 2.23 bpm, POS: 1.56 to 1.51 bpm), and the
+error of POS on COHFACE rises from 12.0 to 12.5 bpm.</p>
 <h3 id="selection-among-spectral-lobes">Selection among spectral lobes<a class="headerlink" href="#selection-among-spectral-lobes" title="Permanent link">&para;</a></h3>
 <p>The main protocol takes the highest peak of the spectrum of each window.
 <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_to_hr"><code>bvp_to_hr</code></a> and
@@ -3520,7 +4076,7 @@ reference, which stays the plain peak of the contact PPG.</p>
 <tr>
 <td>POS</td>
 <td>peak</td>
-<td style="text-align: right;">4.9 ± 5.3 / 0.56</td>
+<td style="text-align: right;">4.8 ± 5.2 / 0.56</td>
 <td style="text-align: right;">12.0 ± 7.5 / 0.09</td>
 <td style="text-align: right;">0.6 ± 1.4 / 0.97</td>
 <td style="text-align: right;">0.4 ± 0.2 / 0.98</td>
@@ -3529,8 +4085,8 @@ reference, which stays the plain peak of the contact PPG.</p>
 <tr>
 <td></td>
 <td>lobes</td>
-<td style="text-align: right;">4.7 ± 5.0 / 0.59</td>
-<td style="text-align: right;">9.3 ± 6.1 / 0.11</td>
+<td style="text-align: right;">4.6 ± 5.0 / 0.59</td>
+<td style="text-align: right;">9.4 ± 6.1 / 0.11</td>
 <td style="text-align: right;">1.9 ± 4.8 / 0.96</td>
 <td style="text-align: right;">0.6 ± 0.4 / 0.98</td>
 <td style="text-align: right;">1.2 ± 1.6 / 0.98</td>
@@ -3538,8 +4094,8 @@ reference, which stays the plain peak of the contact PPG.</p>
 <tr>
 <td>CHROM</td>
 <td>peak</td>
-<td style="text-align: right;">6.3 ± 6.1 / 0.34</td>
-<td style="text-align: right;">13.1 ± 6.3 / 0.03</td>
+<td style="text-align: right;">6.3 ± 6.0 / 0.34</td>
+<td style="text-align: right;">13.1 ± 6.3 / 0.02</td>
 <td style="text-align: right;">0.6 ± 1.4 / 0.97</td>
 <td style="text-align: right;">0.8 ± 0.7 / 0.95</td>
 <td style="text-align: right;">1.0 ± 1.3 / 0.97</td>
@@ -3547,25 +4103,25 @@ reference, which stays the plain peak of the contact PPG.</p>
 <tr>
 <td></td>
 <td>lobes</td>
-<td style="text-align: right;">5.5 ± 5.1 / 0.39</td>
-<td style="text-align: right;">10.4 ± 5.5 / 0.07</td>
+<td style="text-align: right;">5.5 ± 5.0 / 0.40</td>
+<td style="text-align: right;">10.4 ± 5.5 / 0.06</td>
 <td style="text-align: right;">1.9 ± 5.2 / 0.97</td>
 <td style="text-align: right;">0.9 ± 0.7 / 0.96</td>
-<td style="text-align: right;">1.2 ± 1.8 / 0.97</td>
+<td style="text-align: right;">1.2 ± 1.9 / 0.97</td>
 </tr>
 <tr>
 <td>LGI</td>
 <td>peak</td>
-<td style="text-align: right;">7.3 ± 7.3 / 0.39</td>
+<td style="text-align: right;">7.3 ± 7.2 / 0.40</td>
 <td style="text-align: right;">11.5 ± 7.5 / 0.08</td>
 <td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
 <td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
-<td style="text-align: right;">1.8 ± 2.2 / 0.96</td>
+<td style="text-align: right;">1.9 ± 2.2 / 0.96</td>
 </tr>
 <tr>
 <td></td>
 <td>lobes</td>
-<td style="text-align: right;">6.1 ± 5.9 / 0.53</td>
+<td style="text-align: right;">6.1 ± 5.8 / 0.53</td>
 <td style="text-align: right;">9.2 ± 6.4 / 0.10</td>
 <td style="text-align: right;">2.0 ± 5.2 / 0.96</td>
 <td style="text-align: right;">1.0 ± 0.9 / 0.95</td>
@@ -3574,8 +4130,8 @@ reference, which stays the plain peak of the contact PPG.</p>
 <tr>
 <td>OMIT</td>
 <td>peak</td>
-<td style="text-align: right;">7.5 ± 7.1 / 0.33</td>
-<td style="text-align: right;">11.6 ± 7.5 / 0.09</td>
+<td style="text-align: right;">7.5 ± 7.1 / 0.34</td>
+<td style="text-align: right;">11.6 ± 7.5 / 0.08</td>
 <td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
 <td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
 <td style="text-align: right;">1.9 ± 2.3 / 0.96</td>
@@ -3583,7 +4139,7 @@ reference, which stays the plain peak of the contact PPG.</p>
 <tr>
 <td></td>
 <td>lobes</td>
-<td style="text-align: right;">6.2 ± 5.8 / 0.53</td>
+<td style="text-align: right;">6.2 ± 5.7 / 0.53</td>
 <td style="text-align: right;">9.2 ± 6.3 / 0.11</td>
 <td style="text-align: right;">2.0 ± 5.3 / 0.96</td>
 <td style="text-align: right;">1.1 ± 0.8 / 0.94</td>
@@ -3592,36 +4148,36 @@ reference, which stays the plain peak of the contact PPG.</p>
 <tr>
 <td>LAB</td>
 <td>peak</td>
-<td style="text-align: right;">8.0 ± 6.9 / 0.21</td>
+<td style="text-align: right;">7.9 ± 6.8 / 0.21</td>
 <td style="text-align: right;">13.9 ± 7.0 / 0.04</td>
-<td style="text-align: right;">2.6 ± 7.4 / 0.94</td>
+<td style="text-align: right;">2.6 ± 7.5 / 0.94</td>
 <td style="text-align: right;">0.8 ± 0.9 / 0.98</td>
 <td style="text-align: right;">2.6 ± 3.2 / 0.92</td>
 </tr>
 <tr>
 <td></td>
 <td>lobes</td>
-<td style="text-align: right;">6.9 ± 6.2 / 0.33</td>
-<td style="text-align: right;">10.9 ± 5.9 / 0.05</td>
-<td style="text-align: right;">4.0 ± 9.2 / 0.94</td>
+<td style="text-align: right;">6.9 ± 6.1 / 0.33</td>
+<td style="text-align: right;">10.9 ± 5.9 / 0.06</td>
+<td style="text-align: right;">4.0 ± 9.3 / 0.94</td>
 <td style="text-align: right;">0.9 ± 0.6 / 0.95</td>
-<td style="text-align: right;">2.7 ± 3.0 / 0.91</td>
+<td style="text-align: right;">2.7 ± 3.1 / 0.90</td>
 </tr>
 <tr>
 <td>GREEN</td>
 <td>peak</td>
-<td style="text-align: right;">15.3 ± 13.6 / 0.11</td>
+<td style="text-align: right;">15.3 ± 13.5 / 0.12</td>
 <td style="text-align: right;">11.3 ± 7.8 / 0.11</td>
-<td style="text-align: right;">6.6 ± 14.2 / 0.76</td>
+<td style="text-align: right;">6.7 ± 14.2 / 0.76</td>
 <td style="text-align: right;">5.7 ± 4.9 / 0.46</td>
-<td style="text-align: right;">4.8 ± 8.1 / 0.74</td>
+<td style="text-align: right;">4.9 ± 8.2 / 0.73</td>
 </tr>
 <tr>
 <td></td>
 <td>lobes</td>
-<td style="text-align: right;">13.7 ± 12.4 / 0.13</td>
+<td style="text-align: right;">13.6 ± 12.3 / 0.13</td>
 <td style="text-align: right;">8.7 ± 5.9 / 0.15</td>
-<td style="text-align: right;">7.2 ± 14.5 / 0.69</td>
+<td style="text-align: right;">7.2 ± 14.6 / 0.69</td>
 <td style="text-align: right;">4.8 ± 4.4 / 0.61</td>
 <td style="text-align: right;">4.6 ± 8.2 / 0.80</td>
 </tr>
@@ -3630,15 +4186,15 @@ reference, which stays the plain peak of the contact PPG.</p>
 <p>The effect depends on the database.</p>
 <ul>
 <li><strong>LGI-PPGI, PURE and UBFC-rPPG.</strong> Over these 117 recordings the plain peak is better.
-  For POS the mean error is 1.58 bpm with the peak and 2.19 bpm with the lobes, and the
+  For POS the mean error is 1.56 bpm with the peak and 2.18 bpm with the lobes, and the
   selection has the higher error in 85 % of the recordings (p &lt; 0.001). On PURE the
   error rises from 0.6 to 1.9 bpm. Four recordings with a heart rate of 45 to 49 bpm
   account for this: their error rises by 9 to 18 bpm, and without them the error is
   0.6 bpm with the lobes against 0.4 bpm with the peak. On LGI-PPGI alone the selection
-  lowers the error of every method, slightly for POS (4.9 to 4.7 bpm) and by 0.8 to
+  lowers the error of every method, slightly for POS (4.8 to 4.6 bpm) and by 0.9 to
   1.6 bpm for the others.</li>
 <li><strong>COHFACE.</strong> The selection lowers the error of every method, for POS from 12.0 to
-  9.3 bpm, in 84 % of the recordings. The median PCC stays at 0.15 or less, and the
+  9.4 bpm, in 84 % of the recordings. The median PCC stays at 0.15 or less, and the
   error is at the level of the constant guess (10.2 bpm). The series is smoother and
   stays closer to its own past values, which lowers the error when the spectrum has no
   clear peak. It is not a better measurement of the heart rate.</li>
@@ -3668,7 +4224,7 @@ spectral peak, next to the numbers of the paper.</p>
 <tr>
 <td>POS</td>
 <td>PySen2Sem, peak</td>
-<td style="text-align: right;">4.9 ± 5.3 / 0.56</td>
+<td style="text-align: right;">4.8 ± 5.2 / 0.56</td>
 <td style="text-align: right;">12.0 ± 7.5 / 0.09</td>
 <td style="text-align: right;">0.6 ± 1.4 / 0.97</td>
 <td style="text-align: right;">0.4 ± 0.2 / 0.98</td>
@@ -3677,8 +4233,8 @@ spectral peak, next to the numbers of the paper.</p>
 <tr>
 <td></td>
 <td>PySen2Sem, lobes</td>
-<td style="text-align: right;">4.7 ± 5.0 / 0.59</td>
-<td style="text-align: right;">9.3 ± 6.1 / 0.11</td>
+<td style="text-align: right;">4.6 ± 5.0 / 0.59</td>
+<td style="text-align: right;">9.4 ± 6.1 / 0.11</td>
 <td style="text-align: right;">1.9 ± 4.8 / 0.96</td>
 <td style="text-align: right;">0.6 ± 0.4 / 0.98</td>
 <td style="text-align: right;">1.2 ± 1.6 / 0.98</td>
@@ -3695,8 +4251,8 @@ spectral peak, next to the numbers of the paper.</p>
 <tr>
 <td>CHROM</td>
 <td>PySen2Sem, peak</td>
-<td style="text-align: right;">6.3 ± 6.1 / 0.34</td>
-<td style="text-align: right;">13.1 ± 6.3 / 0.03</td>
+<td style="text-align: right;">6.3 ± 6.0 / 0.34</td>
+<td style="text-align: right;">13.1 ± 6.3 / 0.02</td>
 <td style="text-align: right;">0.6 ± 1.4 / 0.97</td>
 <td style="text-align: right;">0.8 ± 0.7 / 0.95</td>
 <td style="text-align: right;">1.0 ± 1.3 / 0.97</td>
@@ -3704,11 +4260,11 @@ spectral peak, next to the numbers of the paper.</p>
 <tr>
 <td></td>
 <td>PySen2Sem, lobes</td>
-<td style="text-align: right;">5.5 ± 5.1 / 0.39</td>
-<td style="text-align: right;">10.4 ± 5.5 / 0.07</td>
+<td style="text-align: right;">5.5 ± 5.0 / 0.40</td>
+<td style="text-align: right;">10.4 ± 5.5 / 0.06</td>
 <td style="text-align: right;">1.9 ± 5.2 / 0.97</td>
 <td style="text-align: right;">0.9 ± 0.7 / 0.96</td>
-<td style="text-align: right;">1.2 ± 1.8 / 0.97</td>
+<td style="text-align: right;">1.2 ± 1.9 / 0.97</td>
 </tr>
 <tr>
 <td></td>
@@ -3722,16 +4278,16 @@ spectral peak, next to the numbers of the paper.</p>
 <tr>
 <td>LGI</td>
 <td>PySen2Sem, peak</td>
-<td style="text-align: right;">7.3 ± 7.3 / 0.39</td>
+<td style="text-align: right;">7.3 ± 7.2 / 0.40</td>
 <td style="text-align: right;">11.5 ± 7.5 / 0.08</td>
 <td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
 <td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
-<td style="text-align: right;">1.8 ± 2.2 / 0.96</td>
+<td style="text-align: right;">1.9 ± 2.2 / 0.96</td>
 </tr>
 <tr>
 <td></td>
 <td>PySen2Sem, lobes</td>
-<td style="text-align: right;">6.1 ± 5.9 / 0.53</td>
+<td style="text-align: right;">6.1 ± 5.8 / 0.53</td>
 <td style="text-align: right;">9.2 ± 6.4 / 0.10</td>
 <td style="text-align: right;">2.0 ± 5.2 / 0.96</td>
 <td style="text-align: right;">1.0 ± 0.9 / 0.95</td>
@@ -3749,8 +4305,8 @@ spectral peak, next to the numbers of the paper.</p>
 <tr>
 <td>OMIT</td>
 <td>PySen2Sem, peak</td>
-<td style="text-align: right;">7.5 ± 7.1 / 0.33</td>
-<td style="text-align: right;">11.6 ± 7.5 / 0.09</td>
+<td style="text-align: right;">7.5 ± 7.1 / 0.34</td>
+<td style="text-align: right;">11.6 ± 7.5 / 0.08</td>
 <td style="text-align: right;">0.8 ± 1.7 / 0.97</td>
 <td style="text-align: right;">0.9 ± 0.9 / 0.93</td>
 <td style="text-align: right;">1.9 ± 2.3 / 0.96</td>
@@ -3758,7 +4314,7 @@ spectral peak, next to the numbers of the paper.</p>
 <tr>
 <td></td>
 <td>PySen2Sem, lobes</td>
-<td style="text-align: right;">6.2 ± 5.8 / 0.53</td>
+<td style="text-align: right;">6.2 ± 5.7 / 0.53</td>
 <td style="text-align: right;">9.2 ± 6.3 / 0.11</td>
 <td style="text-align: right;">2.0 ± 5.3 / 0.96</td>
 <td style="text-align: right;">1.1 ± 0.8 / 0.94</td>
@@ -3776,20 +4332,20 @@ spectral peak, next to the numbers of the paper.</p>
 <tr>
 <td>LAB</td>
 <td>PySen2Sem, peak</td>
-<td style="text-align: right;">8.0 ± 6.9 / 0.21</td>
+<td style="text-align: right;">7.9 ± 6.8 / 0.21</td>
 <td style="text-align: right;">13.9 ± 7.0 / 0.04</td>
-<td style="text-align: right;">2.6 ± 7.4 / 0.94</td>
+<td style="text-align: right;">2.6 ± 7.5 / 0.94</td>
 <td style="text-align: right;">0.8 ± 0.9 / 0.98</td>
 <td style="text-align: right;">2.6 ± 3.2 / 0.92</td>
 </tr>
 <tr>
 <td></td>
 <td>PySen2Sem, lobes</td>
-<td style="text-align: right;">6.9 ± 6.2 / 0.33</td>
-<td style="text-align: right;">10.9 ± 5.9 / 0.05</td>
-<td style="text-align: right;">4.0 ± 9.2 / 0.94</td>
+<td style="text-align: right;">6.9 ± 6.1 / 0.33</td>
+<td style="text-align: right;">10.9 ± 5.9 / 0.06</td>
+<td style="text-align: right;">4.0 ± 9.3 / 0.94</td>
 <td style="text-align: right;">0.9 ± 0.6 / 0.95</td>
-<td style="text-align: right;">2.7 ± 3.0 / 0.91</td>
+<td style="text-align: right;">2.7 ± 3.1 / 0.90</td>
 </tr>
 <tr>
 <td></td>
@@ -3803,18 +4359,18 @@ spectral peak, next to the numbers of the paper.</p>
 <tr>
 <td>GREEN</td>
 <td>PySen2Sem, peak</td>
-<td style="text-align: right;">15.3 ± 13.6 / 0.11</td>
+<td style="text-align: right;">15.3 ± 13.5 / 0.12</td>
 <td style="text-align: right;">11.3 ± 7.8 / 0.11</td>
-<td style="text-align: right;">6.6 ± 14.2 / 0.76</td>
+<td style="text-align: right;">6.7 ± 14.2 / 0.76</td>
 <td style="text-align: right;">5.7 ± 4.9 / 0.46</td>
-<td style="text-align: right;">4.8 ± 8.1 / 0.74</td>
+<td style="text-align: right;">4.9 ± 8.2 / 0.73</td>
 </tr>
 <tr>
 <td></td>
 <td>PySen2Sem, lobes</td>
-<td style="text-align: right;">13.7 ± 12.4 / 0.13</td>
+<td style="text-align: right;">13.6 ± 12.3 / 0.13</td>
 <td style="text-align: right;">8.7 ± 5.9 / 0.15</td>
-<td style="text-align: right;">7.2 ± 14.5 / 0.69</td>
+<td style="text-align: right;">7.2 ± 14.6 / 0.69</td>
 <td style="text-align: right;">4.8 ± 4.4 / 0.61</td>
 <td style="text-align: right;">4.6 ± 8.2 / 0.80</td>
 </tr>
@@ -3830,12 +4386,12 @@ spectral peak, next to the numbers of the paper.</p>
 </tbody>
 </table>
 <p>With the plain peak, the framework has a lower error than the paper on PURE and on both
-parts of UBFC-rPPG for all six methods. On LGI-PPGI it has a lower error for POS, CHROM,
-LGI and OMIT, the same error for LAB and a higher error for GREEN. On COHFACE it has a
+parts of UBFC-rPPG for all six methods. On LGI-PPGI it has a lower error for five
+methods, for LAB by 0.1 bpm only, and a higher error for GREEN. On COHFACE it has a
 higher error for five methods and a lower error for GREEN.</p>
 <p>The evaluation code of the paper selected the heart rate among spectral lobes, as the
 option of the previous section does. With this option the two sets of numbers are close
-on COHFACE (9.3 against 9.4 bpm for POS, 9.2 against 9.2 bpm for LGI) and on PURE for
+on COHFACE (9.4 against 9.4 bpm for POS, 9.2 against 9.2 bpm for LGI) and on PURE for
 POS, CHROM, LGI and OMIT (1.9 to 2.0 bpm against 1.5 to 2.6 bpm). The selection explains
 most of the difference between the two implementations on COHFACE. On LGI-PPGI and on
 UBFC-rPPG the framework has a lower or equal error with either selection, except for
@@ -3847,7 +4403,7 @@ databases. The paper reports the correlation of the envelope of the heart rate, 
 correlation columns are not exactly the same quantity. The table therefore shows the
 level of agreement between two implementations. It is not a reproduction of the paper,
 and we did not isolate the contribution of the other differences.</p>
-<p>By activity on LGI-PPGI, the errors of POS (1.3, 4.8, 6.2 and 7.4 bpm for resting,
+<p>By activity on LGI-PPGI, the errors of POS (1.3, 4.6, 6.1 and 7.3 bpm for resting,
 rotation, talk and gym) are close to the errors that Table II of the paper reports for
 its <em>Multi-region</em> pipeline (1.3, 5.1, 5.8 and 7.5 bpm). The dynamic selection of
 regions of that pipeline is not part of the framework yet.</p>
@@ -3864,7 +4420,7 @@ regions of that pipeline is not part of the framework yet.</p>
   steady recordings, with errors of 9.9 and 3.7 bpm. The other eight steady recordings
   have errors of 0.35 bpm or less. A heart rate under 45 bpm cannot be measured with
   this band at all.</li>
-<li><strong>Talking and exercise.</strong> The error grows to 6 to 7 bpm for the best method, and the
+<li><strong>Talking and exercise.</strong> The error grows to 6 to 7 bpm for the default method, and the
   heart rate series follows the reference only loosely while the person talks.</li>
 <li><strong>Small databases.</strong> The databases have 6 to 40 participants, and they do not cover
   skin tones, ages or lighting in a balanced way. The numbers describe these databases.</li>
@@ -3872,6 +4428,9 @@ regions of that pipeline is not part of the framework yet.</p>
   window can jump to a wrong peak, and the user of the framework sees that jump. The
   <a href="#selection-among-spectral-lobes">selection among lobes</a> smooths such jumps and has
   its own failures at low heart rates.</li>
+<li><strong>Short clips.</strong> The recordings of this validation last 43 s or more. Clips of 10 to
+  30 s were not measured as such. The nearest measurement is the
+  <a href="#processing-in-windows">processing in windows</a> of 10 s.</li>
 <li><strong>Offline.</strong> The pipeline processes a whole recording. The online
   <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRateEstimator&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.HeartRateEstimator"><code>HeartRateEstimator</code></a> was not part of this
   validation.</li>
@@ -3889,15 +4448,15 @@ regions of that pipeline is not part of the framework yet.</p>
 <tbody>
 <tr>
 <td>Date of the run</td>
-<td>22 December 2026</td>
+<td>Color traces on 22 December 2026, numbers on 23 December 2026</td>
 </tr>
 <tr>
 <td>Library</td>
-<td>PySen2Sem, development branch after <code>f5fca13</code>, with the rPPG module of this release</td>
+<td>PySen2Sem, development branch after <code>39cd49b</code>, with the rPPG module of release 1.1.0</td>
 </tr>
 <tr>
 <td>Entry points</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Face2PPG&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.Face2PPG"><code>Face2PPG</code></a> for the color traces, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;rgb_to_bvp&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.rgb_to_bvp"><code>rgb_to_bvp</code></a> and <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_to_hr"><code>bvp_to_hr</code></a> with their default settings</td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Face2PPG&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.Face2PPG"><code>Face2PPG</code></a> for the color traces, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;rgb_to_bvp&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.rgb_to_bvp"><code>rgb_to_bvp</code></a> and <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_to_hr"><code>bvp_to_hr</code></a> with their default settings, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;rgb_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.rgb_to_hr"><code>rgb_to_hr</code></a> with <code>scope="window"</code> for the processing in windows and with <code>detrend_cutoff=None</code> for the rule of the length</td>
 </tr>
 <tr>
 <td>Environment</td>
