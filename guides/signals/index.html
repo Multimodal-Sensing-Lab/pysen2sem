@@ -1091,6 +1091,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#which-entry-point-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which entry point to use
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#extraction-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2399,6 +2410,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#which-entry-point-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which entry point to use
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#extraction-methods" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2810,6 +2832,57 @@ pipeline is:</p>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>(SegFace skin mask)  ──▶   mean (3, N)      ──▶    BVP candidate           ──▶  0.75–4 Hz  ──▶   Welch-PSD peak  ──▶  HR (bpm)
 </span></code></pre></div>
 <p><img alt="Contactless rPPG heart-rate overlay: SegFace parsing + skin ROI drive the live pulse and heart rate." src="../../images/rppg_heartrate_overlay.png" /></p>
+<h3 id="which-entry-point-to-use">Which entry point to use<a class="headerlink" href="#which-entry-point-to-use" title="Permanent link">&para;</a></h3>
+<p>The framework has two ways to get a heart rate from a face video. They share the six
+methods, the band-pass filter and <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;bvp_to_hr&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.bvp_to_hr"><code>bvp_to_hr</code></a>. They differ
+in the face region and in the part of the signal that is processed at a time.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Online: <code>Video(rppg=True)</code> and <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;HeartRateEstimator&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.HeartRateEstimator"><code>HeartRateEstimator</code></a></th>
+<th>Offline: <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Face2PPG&lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.Face2PPG"><code>Face2PPG</code></a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Live or streaming video, overlay panels, HRV and respiration</td>
+<td>Heart rate of one person over a whole recording</td>
+</tr>
+<tr>
+<td>Face region</td>
+<td>SegFace skin mask</td>
+<td>Geometrically normalized face</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>Method and band-pass filter on a sliding window</td>
+<td>Method, detrending and band-pass filter on the whole recording</td>
+</tr>
+<tr>
+<td>Result</td>
+<td><code>vitals</code> of each frame, the JSON file and the overlay</td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Face2PPGResult&lt;/span&gt;
+
+
+  &lt;span class=&quot;doc doc-labels&quot;&gt;
+      &lt;small class=&quot;doc doc-label doc-label-dataclass&quot;&gt;&lt;code&gt;dataclass&lt;/code&gt;&lt;/small&gt;
+  &lt;/span&gt;" href="../../api/signals/rppg/#pysen2sem.signals.Face2PPGResult"><code>Face2PPGResult</code></a>: pulse, heart rate of each window, color traces</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Not measured</td>
+<td>Measured on four public databases</td>
+</tr>
+</tbody>
+</table>
+<p>The numbers of the <a href="../../validation/rppg-heart-rate/">rPPG validation</a> describe the offline
+pipeline. They were not measured with <code>Video(rppg=True)</code>. The same page compares the face
+regions with the offline processing, and the normalized face has the lower error when the
+face moves (<a href="../../validation/rppg-heart-rate/#region-of-interest">Region of interest</a>).
+Use <code>Face2PPG</code> when the heart rate of a recording is a result that will be reported. Use
+the online estimator for display and for the signals that <code>Face2PPG</code> does not give.</p>
 <h3 id="extraction-methods">Extraction methods<a class="headerlink" href="#extraction-methods" title="Permanent link">&para;</a></h3>
 <p>Each method is a small class constructed with the frame rate and applied to an RGB skin trace
 of shape <code>(3, N)</code> (rows ordered R, G, B). <code>.apply(trace)</code> returns the 1-D BVP.</p>
