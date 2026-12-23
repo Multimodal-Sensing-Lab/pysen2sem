@@ -876,9 +876,11 @@ low frame rate, and rPPG is known to be sensitive to skin tone. Always interpret
 rate alongside its `snr` — a value is reported whenever the analysis window is full,
 regardless of signal quality. The
 [rPPG validation](https://multimodal-sensing-lab.github.io/pysen2sem/validation/rppg-heart-rate/)
-reports the error of the default method on four public databases: 0.4 to 1.0 bpm on
-uncompressed video of seated people, 4.8 bpm on a database with head rotation, talking and
-exercise, and a failure in most recordings of a strongly compressed database.
+reports the error of the offline `Face2PPG` pipeline with the default method on four public
+databases: 0.4 to 1.0 bpm on uncompressed video of seated people, 4.8 bpm on a database with
+head rotation, talking and exercise, and a failure in most recordings of a strongly compressed
+database. The online estimator of `Video(rppg=True)` samples another face region and works on
+a sliding window. Its error was not measured, so these numbers do not describe it.
 
 **HRV is not validated.** Heart-rate variability is far more demanding than heart rate: the
 heart rate is a spectral peak and tolerates a mis-detected beat, whereas every HRV index is

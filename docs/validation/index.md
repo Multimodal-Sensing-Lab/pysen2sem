@@ -64,7 +64,7 @@ Protocols and the complete results: [Face analysis](face-analysis.md).
 | | LGI-PPGI | MAE | 4.8 bpm (1.3 at rest, 7.3 during exercise) | Measured, 24 recordings |
 | | COHFACE | MAE | 12.0 bpm, above a constant guess (10.2 bpm) | Measured, 160 recordings. The methods fail in most of them |
 | Pulse from a trained network (`ContrastPhys`) | | | | Not measured. The project distributes no weights for it yet |
-| Online heart rate (`HeartRateEstimator`) | | | | Not measured |
+| Online heart rate (`HeartRateEstimator`, the estimator of `Video(rppg=True)`) | | | | Not measured |
 | Heart rate variability | | | | Not measured against a contact reference. The formulas are checked against closed-form definitions and against NeuroKit2 in the test suite |
 | Respiration rate | | | | Not measured |
 
