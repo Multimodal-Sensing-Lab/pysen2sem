@@ -615,8 +615,8 @@ regions of that pipeline is not part of the framework yet.
   30 s were not measured as such. The nearest measurement is the
   [processing in windows](#processing-in-windows) of 10 s.
 - **Offline.** The pipeline processes a whole recording. The online
-  [`HeartRateEstimator`][pysen2sem.signals.HeartRateEstimator] was not part of this
-  validation.
+  [`HeartRateEstimator`][pysen2sem.signals.HeartRateEstimator], which `Video(rppg=True)`
+  uses, was not part of this validation. The numbers of this page do not describe it.
 - **Heart rate only.** Heart rate variability and respiration from the pulse signal are
   not validated here.
 

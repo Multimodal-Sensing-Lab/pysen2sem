@@ -110,6 +110,10 @@ Physiological panels are opt-in and each has a clear signal source:
 | HRV | `hrv=True` | Same pulse, longer (60 s) window | same as `rppg` |
 | Respiration | `respiration=True` | `respiration_source="pulse"` (rPPG amplitude) **or** `"motion"` (shoulder/torso motion, reuses pose keypoints) | skin ROI for `pulse`; `pose` for `motion` |
 
+The heart rate of these panels comes from the online estimator. The
+[rPPG validation](../validation/rppg-heart-rate.md) measures the offline `Face2PPG` pipeline and
+does not describe it. See [Which entry point to use](signals.md#which-entry-point-to-use).
+
 - **`rppg_method`** — extraction algorithm: `"POS"` (default), `"CHROM"`, `"LGI"`, `"OMIT"`.
 - **`rppg_window_sec`** — rPPG sliding-window length (s). `None` (default) auto-selects
   `60` with `hrv` (needed for stable HRV) else `15`. The first reading appears after

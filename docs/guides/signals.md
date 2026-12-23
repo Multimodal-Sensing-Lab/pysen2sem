@@ -61,6 +61,27 @@ FaceSkinExtractor          RGB skin trace          POS / CHROM / LGI / OMIT … 
 
 ![Contactless rPPG heart-rate overlay: SegFace parsing + skin ROI drive the live pulse and heart rate.](../images/rppg_heartrate_overlay.png)
 
+### Which entry point to use
+
+The framework has two ways to get a heart rate from a face video. They share the six
+methods, the band-pass filter and [`bvp_to_hr`][pysen2sem.signals.bvp_to_hr]. They differ
+in the face region and in the part of the signal that is processed at a time.
+
+| | Online: `Video(rppg=True)` and [`HeartRateEstimator`][pysen2sem.signals.HeartRateEstimator] | Offline: [`Face2PPG`][pysen2sem.signals.Face2PPG] |
+| --- | --- | --- |
+| Purpose | Live or streaming video, overlay panels, HRV and respiration | Heart rate of one person over a whole recording |
+| Face region | SegFace skin mask | Geometrically normalized face |
+| Processing | Method and band-pass filter on a sliding window | Method, detrending and band-pass filter on the whole recording |
+| Result | `vitals` of each frame, the JSON file and the overlay | [`Face2PPGResult`][pysen2sem.signals.Face2PPGResult]: pulse, heart rate of each window, color traces |
+| Validation | Not measured | Measured on four public databases |
+
+The numbers of the [rPPG validation](../validation/rppg-heart-rate.md) describe the offline
+pipeline. They were not measured with `Video(rppg=True)`. The same page compares the face
+regions with the offline processing, and the normalized face has the lower error when the
+face moves ([Region of interest](../validation/rppg-heart-rate.md#region-of-interest)).
+Use `Face2PPG` when the heart rate of a recording is a result that will be reported. Use
+the online estimator for display and for the signals that `Face2PPG` does not give.
+
 ### Extraction methods
 
 Each method is a small class constructed with the frame rate and applied to an RGB skin trace
