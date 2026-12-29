@@ -7,7 +7,7 @@ from typing import Optional, Sequence, Tuple
 
 import numpy as np
 
-__all__ = ["box_iou", "clip_box", "crop_square", "assign_ids"]
+__all__ = ["box_iou", "clip_box", "crop_square", "box_truncation", "assign_ids"]
 
 
 def box_iou(boxes_a, boxes_b) -> np.ndarray:
@@ -58,6 +58,50 @@ def clip_box(box, shape: Sequence[int]) -> Optional[Tuple[int, int, int, int]]:
     if x2 <= x1 or y2 <= y1:
         return None
     return x1, y1, x2, y2
+
+
+def box_truncation(box, shape: Sequence[int], scale: float = 1.25) -> float:
+    """Fraction of the square window around a box that lies outside an image.
+
+    The window is the square of [`crop_square`][pysen2sem.core.boxes.crop_square]: its
+    side is ``scale`` times the longer box side and it is centred on the box. A stage
+    that analyses this window pads the part outside the image, and a model then reads
+    the padding as part of the object. A detector clips its boxes to the image, so an
+    object that is cut by the border has a box that touches it, and its window reaches
+    outside.
+
+    Args:
+        box (array-like): ``[x1, y1, x2, y2]`` with a positive width and height.
+        shape (Sequence[int]): The image shape ``(H, W, ...)``.
+        scale (float, optional): Side of the window relative to the longer box side.
+            Defaults to ``1.25``, the window of the face mesh stage.
+
+    Returns:
+        float: ``0.0`` when the window is inside the image, up to ``1.0`` when all of
+            it is outside.
+
+    Raises:
+        ValueError: If the box has no area or ``scale`` is not positive.
+
+    Example:
+        ```python
+        from pysen2sem.core.boxes import box_truncation
+
+        box_truncation([300, 200, 400, 330], (720, 1280))   # 0.0, well inside
+        box_truncation([0, 200, 50, 330], (720, 1280))      # 0.35, half a face at the left border
+        ```
+    """
+    x1, y1, x2, y2 = (float(v) for v in box[:4])
+    if x2 <= x1 or y2 <= y1:
+        raise ValueError(f"A box without area has no window: {[x1, y1, x2, y2]}")
+    if scale <= 0:
+        raise ValueError(f"scale must be positive, got {scale}")
+    height, width = float(shape[0]), float(shape[1])
+    side = max(x2 - x1, y2 - y1) * scale
+    left, top = (x1 + x2) / 2.0 - side / 2.0, (y1 + y2) / 2.0 - side / 2.0
+    inside_width = max(0.0, min(left + side, width) - max(left, 0.0))
+    inside_height = max(0.0, min(top + side, height) - max(top, 0.0))
+    return float(1.0 - inside_width * inside_height / (side * side))
 
 
 def crop_square(frame: np.ndarray, box, scale: float = 1.0

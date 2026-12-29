@@ -383,7 +383,7 @@ class Instance:
             and the unit direction ``[x, y, z]`` in camera coordinates (x right,
             y down, z forward), or ``None``.
         quality (dict | None): Image quality of the face crop ``{"brightness",
-            "sharpness", "area_ratio"}``, or ``None``.
+            "sharpness", "area_ratio", "truncation"}``, or ``None``.
         regions (dict | None): Face parts in the face box ``{"pixel_counts",
             "fractions"}``, keyed by CelebAMask-HQ class name, or ``None``.
 
@@ -439,7 +439,7 @@ class Instance:
             gaze (dict, optional): 3D gaze ``{"pitch", "yaw", "vector"}``. Defaults
                 to ``None``.
             quality (dict, optional): Face-crop quality ``{"brightness",
-                "sharpness", "area_ratio"}``. Defaults to ``None``.
+                "sharpness", "area_ratio", "truncation"}``. Defaults to ``None``.
             regions (dict, optional): Face parts ``{"pixel_counts", "fractions"}``.
                 Defaults to ``None``.
         """

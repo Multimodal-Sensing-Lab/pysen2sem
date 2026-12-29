@@ -467,6 +467,17 @@ class TestFaceStagesOnRealWeights:
             x1, y1, x2, y2 = face.box
             assert q["area_ratio"] == pytest.approx(
                 (x2 - x1) * (y2 - y1) / (selfie.shape[0] * selfie.shape[1]), rel=1e-3)
+            assert q["truncation"] == 0.0               # both faces are inside the image
+
+    def test_quality_flags_a_face_cut_by_the_border(self, selfie):
+        import pysen2sem as s2s
+
+        height, width = selfie.shape[:2]
+        boxes = np.array([[0, 600, 230, 1190],                  # half a face at the left border
+                          [width - 500, 600, width - 40, 1190]], np.float32)
+        cut, near = s2s.FaceQuality()(selfie, boxes)
+        assert cut.quality["truncation"] > s2s.FaceQuality.MAX_TRUNCATION
+        assert 0 < near.quality["truncation"] < s2s.FaceQuality.MAX_TRUNCATION
 
     def test_stages_chain_and_serialize(self, selfie):
         import pysen2sem as s2s

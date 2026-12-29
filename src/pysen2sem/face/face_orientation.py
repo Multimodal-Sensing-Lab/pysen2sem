@@ -23,6 +23,15 @@ class FaceOrientation(FaceStage):
     -- the crop size validated on AFLW (see the face validation guide). At the frame
     border the crop is padded rather than clipped, so it stays square and centred.
 
+    The model covers the full circle, and the yaw is returned within -90 to 90 degrees.
+    A head that the model reads as seen from behind therefore has a pitch and a roll
+    near 180 degrees: ``(yaw 9, pitch 175, roll 173)`` is the same rotation as
+    ``(yaw 171, pitch -5, roll -7)``. For a detected face such a reading is wrong, and
+    it is what the model returns for very small faces (every face under about 50 pixels
+    in the example videos of the project) and for many faces cut by the image border.
+    [`head_orientation`][pysen2sem.signals.head_orientation] gives the angles of a face
+    over time without these samples.
+
     Attributes:
         model (Models.Face.Orientation): The checkpoint in use.
         device (str | int): Compute device.
@@ -41,6 +50,8 @@ class FaceOrientation(FaceStage):
     See Also:
         [`Face`][pysen2sem.Face]: the face detector that supplies the faces.
         [`FaceLandmarks`][pysen2sem.FaceLandmarks]: the face mesh of the same faces.
+        [`head_orientation`][pysen2sem.signals.head_orientation]: the angles of one face
+            over time, with the unreliable samples removed.
     """
 
     provides = "orientation"

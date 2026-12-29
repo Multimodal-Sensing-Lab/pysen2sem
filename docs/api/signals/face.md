@@ -19,6 +19,12 @@ Facial geometry from face landmarks, and per-face signals over a video. See the
 
 ::: pysen2sem.signals.blink_rate
 
+::: pysen2sem.signals.eye_openness
+
+::: pysen2sem.signals.perclos
+
+::: pysen2sem.signals.head_orientation
+
 ::: pysen2sem.signals.mouth_movement
 
 ::: pysen2sem.signals.face_window_summary

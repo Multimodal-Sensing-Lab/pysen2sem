@@ -48,6 +48,9 @@ number yet.
 | Head orientation (`FaceOrientation`) | AFLW | MAE of the three angles | 12.9° | Measured |
 | Gaze (`GazeEstimator`) | MPIIFaceGaze | Mean angular error | 8.2° | Measured |
 | Blinks (`detect_blinks`) | MPEBlink, test split | F1 at a temporal IoU of 0.5 | 0.49 (adaptive, default), 0.29 (threshold) | Measured, two methods |
+| Blink timing (`detect_blinks`) | MPEBlink, test split, and simulated blinks | MAE of the onset and the offset against the annotated interval | 31 and 88 ms at 20 to 30 fps | Measured for the boundaries. The closing and opening phase and the velocities have no reference, and their limits by frame rate come from a simulation |
+| Eye openness and PERCLOS (`eye_openness`, `perclos`) | | | | Not measured. A lowered gaze reads as a closed eye |
+| Face cut by the border and head orientation checks (`FaceQuality`, `head_orientation`) | Example videos of the project | Head angles more than 10° off | 16 % without the checks, 2 % with them | Measured on one synthetic video, not a benchmark |
 | Mouth openness and movement | FELT reference for RAVDESS | Pearson correlation | 0.93 and 0.83 | Measured |
 | Face regions (`FaceRegions`) | CelebAMask-HQ | mIoU | 0.815 | Measured |
 | Face tracking (`Face` with OC-SORT) | ECCV 2016 face tracking videos | MOTA | 53 % (recall 91 %, precision 72 %) | Measured |

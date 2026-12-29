@@ -316,6 +316,25 @@ def test_box_iou_matches_hand_computed_overlaps():
     assert box_iou(np.empty((0, 4)), [[0, 0, 1, 1]]).shape == (0, 1)
 
 
+def test_box_truncation_is_the_share_of_the_window_outside_the_image():
+    from pysen2sem.core.boxes import box_truncation
+
+    shape = (100, 200)
+    assert box_truncation([80, 30, 120, 70], shape) == 0.0
+    # A 40 px box at the left border: the 50 px window starts 5 px outside.
+    assert box_truncation([0, 30, 40, 70], shape) == pytest.approx(5 / 50)
+    # Half a face at the left border: 20 px wide, 40 px tall, window 50 px, 15 px outside.
+    assert box_truncation([0, 30, 20, 70], shape) == pytest.approx(15 / 50)
+    # A corner loses a part of both sides: 1 - (45 / 50) ** 2.
+    assert box_truncation([0, 0, 40, 40], shape) == pytest.approx(1 - 0.9 ** 2)
+    assert box_truncation([0, 30, 40, 70], shape, scale=1.0) == 0.0
+    assert box_truncation([-300, 30, -260, 70], shape) == 1.0
+    with pytest.raises(ValueError, match="without area"):
+        box_truncation([5, 5, 5, 9], shape)
+    with pytest.raises(ValueError, match="scale"):
+        box_truncation([0, 0, 4, 4], shape, scale=0)
+
+
 def test_crop_square_pads_at_the_border_and_maps_back():
     from pysen2sem.core.boxes import crop_square
 

@@ -92,6 +92,9 @@ from .face.temporal import (
     face_feature_sequence,
     detect_blinks,
     blink_rate,
+    eye_openness,
+    perclos,
+    head_orientation,
     mouth_movement,
     face_window_summary,
 )
@@ -204,6 +207,9 @@ __all__ = [
     "face_feature_sequence",
     "detect_blinks",
     "blink_rate",
+    "eye_openness",
+    "perclos",
+    "head_orientation",
     "mouth_movement",
     "face_window_summary",
     # result <-> dict adapters

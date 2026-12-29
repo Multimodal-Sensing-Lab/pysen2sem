@@ -11,9 +11,9 @@ import pysen2sem as s2s
 from pysen2sem.signals import (
     extract_keypoint_sequence_2d, extract_keypoint_sequence_3d, add_pelvic_centroid,
     compute_all_joint_angles, joint_angles, compute_rom_angles,
-    FACE_LANDMARK_TABLES, blink_rate, detect_blinks, eye_aspect_ratio,
-    face_feature_sequence, face_window_summary, iris_position, mouth_aspect_ratio,
-    mouth_movement,
+    FACE_LANDMARK_TABLES, blink_rate, detect_blinks, eye_aspect_ratio, eye_openness,
+    face_feature_sequence, face_window_summary, head_orientation, iris_position,
+    mouth_aspect_ratio, mouth_movement, perclos,
 )
 from pysen2sem.signals.motion.features import (
     compute_joint_angle_2d, compute_joint_angle_3d,
@@ -260,6 +260,9 @@ class TestFaceGeometry:
 
 
 ABSENT = "absent"
+BLINK_COLUMNS = ["start", "end", "duration", "min_ear", "depth", "onset", "apex", "offset",
+                 "closing_time", "opening_time", "closing_velocity", "opening_velocity",
+                 "amplitude", "partial"]
 
 
 def _run(ears, fps=30.0, ids=(1,), times=None, mars=None, yaws=None, expressions=None):
@@ -410,7 +413,7 @@ class TestAdaptiveBlinks:
     def test_reports_times_depth_and_deepest_closure(self):
         ear = _blinking(self.ONSETS, open_level=0.3, depth=0.6)
         blinks = detect_blinks(_run(ear.tolist()), method="adaptive")
-        assert list(blinks.columns) == ["start", "end", "duration", "min_ear", "depth"]
+        assert list(blinks.columns) == BLINK_COLUMNS
         assert (blinks.end - blinks.start).to_numpy() == pytest.approx(blinks.duration.to_numpy())
         # The dip lasts 0.25 s from the open level and back; the part below the 30 %
         # level is shorter.
@@ -506,7 +509,7 @@ class TestAdaptiveBlinks:
     def test_short_runs_give_no_blink(self):
         assert detect_blinks(_run([O, C, O]), method="adaptive").empty
         assert detect_blinks(_run([O]), method="adaptive").empty
-        assert list(detect_blinks(_run([O]), method="adaptive").columns)[-1] == "depth"
+        assert list(detect_blinks(_run([O]), method="adaptive").columns) == BLINK_COLUMNS
 
     def test_parameters_are_validated(self):
         run = _run(SCENARIO)
@@ -527,10 +530,9 @@ class TestAdaptiveBlinks:
         assert face_window_summary(run).equals(face_window_summary(run, method="adaptive"))
 
     def test_both_methods_return_the_same_columns(self):
-        columns = ["start", "end", "duration", "min_ear", "depth"]
         for run in (_run(SCENARIO), _run([O])):
             for method in ("adaptive", "threshold"):
-                assert list(detect_blinks(run, method=method).columns) == columns
+                assert list(detect_blinks(run, method=method).columns) == BLINK_COLUMNS
 
     def test_a_setting_of_the_other_method_is_rejected(self):
         # A call written for the threshold rule must not silently run the adaptive
@@ -549,6 +551,311 @@ class TestAdaptiveBlinks:
             detect_blinks(run, None, 0.22)
         with pytest.raises(TypeError):
             face_window_summary(run, 5.0, 0.22)
+
+
+def _asymmetric_blinks(onsets, closing=0.08, opening=0.18, depth=0.65, open_level=0.3,
+                       fps=120.0, seconds=8.0):
+    """An EAR series with blinks that close in ``closing`` s and reopen in ``opening`` s.
+
+    Each phase is half a raised cosine. The eye has travelled 30 % of the dip at
+    ``acos(0.4) / pi`` = 0.369 of a phase, so the closing and opening times that
+    ``detect_blinks`` reports are 0.631 of the phases, and the peak velocity of a phase
+    is ``depth * pi / (2 * phase)``.
+    """
+    t = np.arange(int(round(seconds * fps))) / fps
+    ear = np.full(t.size, float(open_level))
+    for onset in onsets:
+        down = (t >= onset) & (t < onset + closing)
+        up = (t >= onset + closing) & (t <= onset + closing + opening)
+        ear[down] -= open_level * depth * 0.5 * (1 - np.cos(np.pi * (t[down] - onset) / closing))
+        ear[up] -= open_level * depth * 0.5 * (
+            1 + np.cos(np.pi * (t[up] - onset - closing) / opening))
+    return ear
+
+
+def _with_quality(run, truncation):
+    """``run`` with ``quality["truncation"]`` set per frame (``None`` leaves a frame)."""
+    for frame, value in zip(run, truncation):
+        if value is not None:
+            frame.faces.instances = [
+                f.replace(quality={"brightness": 0.5, "sharpness": 100.0, "area_ratio": 0.1,
+                                   "truncation": value}) for f in frame.faces]
+    return run
+
+
+class TestBlinkTiming:
+    """Timing and completeness of the blinks of ``method="adaptive"``."""
+
+    ONSETS = (1.0, 2.5, 4.0, 6.2)
+    PART = 1.0 - math.acos(0.4) / math.pi          # 0.631: from 30 % of the dip to the apex
+
+    def test_reads_the_two_phases_of_an_asymmetric_blink(self):
+        closing, opening, depth = 0.08, 0.18, 0.65
+        for fps in (60.0, 120.0, 240.0):
+            ear = _asymmetric_blinks(self.ONSETS, closing, opening, depth, fps=fps)
+            blinks = detect_blinks(_run(ear.tolist(), fps=fps))
+            assert len(blinks) == 4
+            assert blinks.apex.to_numpy() == pytest.approx(
+                np.array(self.ONSETS) + closing, abs=0.012)
+            assert blinks.closing_time.to_numpy() == pytest.approx(self.PART * closing, abs=0.012)
+            assert blinks.opening_time.to_numpy() == pytest.approx(self.PART * opening, abs=0.012)
+            assert (blinks.opening_time > blinks.closing_time).all()
+            assert blinks.closing_velocity.to_numpy() == pytest.approx(
+                depth * math.pi / (2 * closing), rel=0.15)
+            assert blinks.opening_velocity.to_numpy() == pytest.approx(
+                depth * math.pi / (2 * opening), rel=0.15)
+
+    def test_the_times_are_consistent(self):
+        ear = _asymmetric_blinks(self.ONSETS, fps=60.0)
+        blinks = detect_blinks(_run(ear.tolist(), fps=60.0))
+        assert (blinks.onset < blinks.apex).all() and (blinks.apex < blinks.offset).all()
+        assert (blinks.apex - blinks.onset).to_numpy() == pytest.approx(
+            blinks.closing_time.to_numpy())
+        assert (blinks.offset - blinks.apex).to_numpy() == pytest.approx(
+            blinks.opening_time.to_numpy())
+        # The onset and the offset lie between frames, inside the frames of the event.
+        frame = 1 / 60.0
+        assert (blinks.onset > blinks.start - 2 * frame).all()
+        assert (blinks.offset < blinks.end + 2 * frame).all()
+        assert not np.allclose((blinks.onset * 60) % 1, 0)
+
+    def test_low_frame_rates_still_order_the_phases(self):
+        # At 30 frames per second the closing phase is two frames. The times are coarse
+        # (see the face validation guide), and the slower phase is still the longer one.
+        ear = _asymmetric_blinks(self.ONSETS, fps=30.0)
+        blinks = detect_blinks(_run(ear.tolist(), fps=30.0))
+        assert len(blinks) == 4
+        assert (blinks.opening_time > blinks.closing_time).all()
+        assert blinks.closing_time.to_numpy() == pytest.approx(self.PART * 0.08, abs=0.03)
+        assert (blinks.closing_velocity < 0.65 * math.pi / (2 * 0.08)).all()
+
+    def test_survives_landmark_noise(self, rng):
+        ear = _asymmetric_blinks(self.ONSETS, fps=120.0)
+        ear = ear + rng.normal(0.0, 0.008, size=ear.size)
+        blinks = detect_blinks(_run(ear.tolist(), fps=120.0))
+        assert len(blinks) == 4
+        assert blinks.closing_time.to_numpy() == pytest.approx(self.PART * 0.08, abs=0.02)
+        assert blinks.opening_time.to_numpy() == pytest.approx(self.PART * 0.18, abs=0.02)
+
+    def test_the_threshold_rule_has_no_timing(self):
+        blinks = detect_blinks(_run(SCENARIO), method="threshold")
+        assert len(blinks) == 4
+        for column in BLINK_COLUMNS[4:-1]:
+            assert blinks[column].isna().all()
+        assert blinks.partial.isna().all()
+
+    def test_a_blink_next_to_a_gap_is_not_timed(self):
+        ear = _blinking(self.ONSETS).tolist()
+        timed = detect_blinks(_run(ear))
+        first = int(round(timed.start[0] * 30))
+        ear[first - 1] = None                      # no mesh in the frame before the first blink
+        blinks = detect_blinks(_run(ear))
+        assert len(blinks) == 4 and blinks.start.tolist() == timed.start.tolist()
+        assert math.isnan(blinks.onset[0]) and math.isnan(blinks.closing_velocity[0])
+        assert blinks.onset[1:].tolist() == pytest.approx(timed.onset[1:].tolist())
+
+    def test_amplitude_separates_partial_blinks(self):
+        t = np.arange(360) / 30.0
+        ear = np.full(t.size, 0.3)
+        depths = (0.6, 0.6, 0.4, 0.6, 0.4, 0.6)
+        for onset, depth in zip((1.0, 2.5, 4.0, 6.0, 8.0, 10.0), depths):
+            phase = (t - onset) / 0.25
+            inside = (phase >= 0) & (phase <= 1)
+            ear[inside] -= 0.3 * depth * np.sin(np.pi * phase[inside]) ** 2
+        blinks = detect_blinks(_run(ear.tolist()))
+        assert len(blinks) == 6
+        assert blinks.partial.tolist() == [depth < 0.5 for depth in depths]
+        full = blinks[~blinks.partial.astype(bool)]
+        assert full.amplitude.to_numpy() == pytest.approx(1.0, abs=0.02)
+        # A blink that loses 40 % of the open level against 60 %: two thirds of the way.
+        assert blinks.amplitude[2] == pytest.approx(0.4 / 0.6, abs=0.03)
+        assert blinks.partial.mean() == pytest.approx(2 / 6)
+
+    def test_completeness_needs_three_blinks(self):
+        blinks = detect_blinks(_run(_blinking((1.0, 2.5)).tolist()))
+        assert len(blinks) == 2
+        assert blinks.amplitude.isna().all() and blinks.partial.isna().all()
+        assert blinks.onset.notna().all()           # the timing does not need the scale
+
+
+class TestEyeOpenness:
+    ONSETS = (1.0, 2.5, 4.0, 6.2)
+
+    def test_scale_runs_from_the_closed_to_the_open_eye_of_the_face(self):
+        for open_level in (0.55, 0.30, 0.18):
+            ear = _blinking(self.ONSETS, open_level, depth=0.6)
+            eye = eye_openness(_run(ear.tolist()))
+            assert list(eye.columns) == ["time", "ear", "openness", "open_level", "closed_level"]
+            assert eye.open_level.unique().tolist() == pytest.approx([open_level])
+            assert eye.closed_level.unique().tolist() == pytest.approx([0.4 * open_level], rel=0.03)
+            assert eye.openness.max() == pytest.approx(1.0)
+            assert eye.openness.min() == 0.0
+            assert eye.openness[0] == pytest.approx(1.0)
+            assert eye.ear.to_numpy() == pytest.approx(ear)
+
+    def test_missing_frames_stay_missing(self):
+        ear = _blinking(self.ONSETS).tolist()
+        ear[100], ear[101] = None, ABSENT
+        eye = eye_openness(_run(ear))
+        assert len(eye) == 240 and eye.openness.isna().sum() == 2
+        assert math.isnan(eye.ear[100]) and math.isnan(eye.openness[101])
+
+    def test_without_three_blinks_there_is_no_scale(self):
+        run = _run(_blinking((1.0, 2.5)).tolist())
+        eye = eye_openness(run)
+        assert eye.openness.isna().all() and eye.closed_level.isna().all()
+        assert eye.open_level[0] == pytest.approx(0.3)
+        assert math.isnan(perclos(run))
+        # The levels of the face can be given instead.
+        eye = eye_openness(run, closed_level=0.1)
+        assert eye.openness.min() == pytest.approx((0.12 - 0.1) / 0.2, abs=0.01)
+        assert perclos(run, closed_level=0.1, open_level=0.3) > 0
+
+    def test_perclos_is_the_share_of_closed_frames(self):
+        ear = np.full(300, 0.3)
+        ear[100:160] = 0.12                         # two seconds with the eyes closed
+        ear[200:230] = 0.2                          # one second half closed: openness 0.5
+        run = _run(ear.tolist())
+        assert perclos(run, open_level=0.3, closed_level=0.1) == pytest.approx(60 / 300)
+        assert perclos(run, open_level=0.3, closed_level=0.1, closed_below=0.6) == \
+            pytest.approx(90 / 300)
+        assert len(detect_blinks(run)) == 0         # a long closure is not a blink
+        # The share is taken over the frames with a measurement.
+        ear = ear.tolist()
+        ear[0:50] = [ABSENT] * 50
+        assert perclos(_run(ear), open_level=0.3, closed_level=0.1) == pytest.approx(60 / 250)
+
+    def test_blinks_alone_give_a_small_perclos(self):
+        value = perclos(_run(_blinking(self.ONSETS).tolist()))
+        assert 0 < value < 0.06
+        assert math.isnan(perclos(_run([])))
+
+    def test_blinks_can_be_left_out_of_the_closed_time(self):
+        ear = _blinking(self.ONSETS)
+        run = _run(ear.tolist())
+        assert perclos(run, include_blinks=False) == 0.0
+        # A closure that is not a blink stays in the result.
+        ear[150:210] = 0.12
+        run = _run(ear.tolist())
+        with_blinks = perclos(run)
+        without = perclos(run, include_blinks=False)
+        assert without == pytest.approx(60 / 240)
+        assert with_blinks > without
+
+    def test_a_face_cut_by_the_border_is_not_measured(self):
+        ear = _blinking(self.ONSETS)
+        ear[150:210] = 0.05                         # a cut face reads as a closed eye
+        cut = [0.4 if 150 <= i < 210 else 0.0 for i in range(240)]
+        run = _with_quality(_run(ear.tolist()), cut)
+        eye = eye_openness(run)
+        assert eye.openness[150:210].isna().all() and eye.openness[:150].notna().all()
+        assert perclos(run) < 0.06
+        assert perclos(run, max_truncation=None) > 0.25
+        # Without FaceQuality there is nothing to check, and every face is kept.
+        assert perclos(_run(ear.tolist())) > 0.25
+
+    def test_arguments_are_validated(self):
+        run = _run(_blinking(self.ONSETS).tolist())
+        with pytest.raises(ValueError, match="open_level must be greater than closed_level"):
+            eye_openness(run, open_level=0.1, closed_level=0.2)
+        with pytest.raises(ValueError, match="closed_level must be greater than zero"):
+            eye_openness(run, closed_level=0)
+        with pytest.raises(ValueError, match="closed_below"):
+            perclos(run, closed_below=1.0)
+        with pytest.raises(ValueError, match="max_truncation"):
+            perclos(run, max_truncation=1.5)
+        with pytest.raises(ValueError, match="pass detection_id"):
+            eye_openness(_run([O] * 5, ids=(4, 9)))
+        with pytest.raises(TypeError):              # settings are keyword-only
+            eye_openness(run, None, 0.3)
+
+
+class TestHeadOrientation:
+    def test_a_sample_that_jumps_is_dropped(self):
+        yaws = [10.0 + 0.1 * i for i in range(60)]
+        yaws[20], yaws[41] = 80.0, -70.0
+        pose = head_orientation(_run([O] * 60, yaws=yaws))
+        assert list(pose.columns) == ["time", "yaw", "pitch", "roll", "turn", "rejected"]
+        assert np.flatnonzero(pose.rejected).tolist() == [20, 41]
+        assert pose.yaw.isna().sum() == 2 and pose.pitch.isna().sum() == 2
+        assert pose.turn.isna().sum() == 2
+        assert head_orientation(_run([O] * 60, yaws=yaws), max_deviation=None).yaw.notna().all()
+        kept = pose.yaw.dropna()
+        assert kept.to_numpy() == pytest.approx([y for i, y in enumerate(yaws) if i not in (20, 41)])
+
+    def test_a_fast_turn_is_kept(self):
+        yaws = [-60.0 + 10.0 * i for i in range(13)]        # 300 degrees per second
+        pose = head_orientation(_run([O] * 13, yaws=yaws))
+        assert not pose.rejected.any()
+        assert pose.yaw.to_numpy() == pytest.approx(yaws)
+
+    def test_angles_are_compared_on_the_circle(self):
+        yaws = [176.0, 178.0, -180.0, -178.0, -176.0, 179.0, -179.0, 177.0, -177.0, 178.0]
+        assert not head_orientation(_run([O] * 10, yaws=yaws), max_turn=None).rejected.any()
+
+    def test_turn_is_the_angle_from_the_camera_axis(self):
+        pose = head_orientation(_run([O] * 4, yaws=[0.0, 30.0, -90.0, 60.0]), max_deviation=None)
+        # The test faces have a pitch of 2 degrees.
+        expected = np.degrees(np.arccos(np.cos(np.radians([0.0, 30.0, 90.0, 60.0]))
+                                        * np.cos(np.radians(2.0))))
+        assert pose.turn.to_numpy() == pytest.approx(expected)
+        assert not pose.rejected.any()
+
+    def test_a_head_seen_from_behind_is_not_a_face(self):
+        # (yaw 9, pitch 175, roll 173) is the rotation (yaw 171, pitch -5, roll -7): the
+        # reading of the orientation model for a face that is too small to read.
+        run = _run([O] * 6)
+        for frame in run[2:5]:
+            frame.faces.instances = [f.replace(orientation={"yaw": 9.0, "pitch": 175.0,
+                                                            "roll": 173.0})
+                                     for f in frame.faces]
+        pose = head_orientation(run)
+        assert pose.rejected.tolist() == [False, False, True, True, True, False]
+        assert pose.pitch[2:5].isna().all() and pose.turn[2:5].isna().all()
+        assert pose.pitch.dropna().tolist() == [2.0, 2.0, 2.0]
+        raw = head_orientation(run, max_turn=None, max_deviation=None)
+        assert raw.pitch.tolist() == [2.0, 2.0, 175.0, 175.0, 175.0, 2.0]
+        # Both sets of angles give the same turn: acos(cos 9 cos 175) = acos(cos 171 cos 5).
+        assert raw.turn[2] == pytest.approx(169.71, abs=0.01)
+        assert raw.turn[2] == pytest.approx(math.degrees(math.acos(
+            math.cos(math.radians(171.0)) * math.cos(math.radians(-5.0)))))
+        # The limit can be tightened to keep only the faces that look at the camera.
+        strict = head_orientation(_run([O] * 3, yaws=[0.0, 20.0, 50.0]), max_turn=30.0,
+                                  max_deviation=None)
+        assert strict.rejected.tolist() == [False, False, True]
+
+    def test_isolated_samples_are_kept_unchecked(self):
+        ears = [O, O, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, ABSENT, O, O]
+        yaws = [5.0, 90.0, 0, 0, 0, 0, 0, 0, 5.0, 90.0]
+        pose = head_orientation(_run(ears, yaws=yaws))
+        assert not pose.rejected.any()
+        assert pose.yaw.isna().sum() == 6
+
+    def test_the_window_is_in_seconds(self):
+        yaws = [0.0] * 30 + [90.0] * 2 + [0.0] * 30          # two wrong samples in a row
+        assert head_orientation(_run([O] * 62, yaws=yaws)).rejected.sum() == 2
+        assert head_orientation(_run([O] * 62, yaws=yaws), window=0.1).rejected.sum() == 0
+        assert head_orientation(_run([O] * 62, yaws=yaws, fps=120.0)).rejected.sum() == 2
+
+    def test_a_face_cut_by_the_border_is_left_out(self):
+        yaws = [10.0] * 30
+        cut = [0.4 if 10 <= i < 20 else 0.0 for i in range(30)]
+        run = _with_quality(_run([O] * 30, yaws=yaws), cut)
+        pose = head_orientation(run)
+        assert pose.yaw[10:20].isna().all() and not pose.rejected.any()
+        assert head_orientation(run, max_truncation=None).yaw.notna().all()
+
+    def test_arguments_are_validated(self):
+        run = _run([O] * 5)
+        with pytest.raises(ValueError, match="max_deviation"):
+            head_orientation(run, max_deviation=0)
+        with pytest.raises(ValueError, match="max_turn"):
+            head_orientation(run, max_turn=200)
+        with pytest.raises(ValueError, match="window"):
+            head_orientation(run, window=0)
+        with pytest.raises(ValueError, match="max_truncation"):
+            head_orientation(run, max_truncation=-0.1)
+        assert head_orientation(_run([])).empty
 
 
 class TestMouthMovement:
@@ -610,4 +917,7 @@ def test_face_feature_sequence_tabulates_every_face():
     assert face1.iris_x.tolist() == pytest.approx([0.65] * 3)
     assert (face1[["x1", "y1", "x2", "y2"]].to_numpy() == [0, 0, 50, 50]).all()
     assert (df.yaw == 1.0).all() and df.expression.isna().all()
+    assert df.truncation.isna().all()                       # FaceQuality did not run
+    cut = face_feature_sequence(_with_quality(_run([O, C, O]), [0.0, 0.4, None]))
+    assert cut.truncation.tolist()[:2] == [0.0, 0.4] and math.isnan(cut.truncation[2])
     assert face_feature_sequence(_run([])).empty

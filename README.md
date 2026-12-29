@@ -353,7 +353,7 @@ stream is used.
 | **Face parsing** | Face-part segmentation (19 classes) | SegFace (Swin-Base) |
 | **Depth** | Monocular dense depth estimation | Depth-Anything-V2 (s/b/l), ZipDepth (base/npu) |
 | **Face** | Face detection, then per-face stages: head orientation, 478-point face mesh, expression (+ valence/arousal), 3D gaze, image quality, visible face parts | YOLO-Face, 6DRepNet360, CMVS-FO-VR, MediaPipe Face Landmarker, EmotiEffLib, ETH-XGaze / MPIIFaceGaze / MPIIGaze, SegFace |
-| **Face signals** | Eye / mouth aspect ratio and iris position per frame; blinks, blink rate, mouth movement and windowed statistics per tracked face | Soukupová & Čech EAR, validated on MPEBlink and FELT / RAVDESS |
+| **Face signals** | Eye / mouth aspect ratio and iris position per frame; blinks with their timing, blink rate, eye openness, PERCLOS, checked head orientation, mouth movement and windowed statistics per tracked face | Soukupová & Čech EAR, validated on MPEBlink and FELT / RAVDESS |
 | **Signals** | rPPG heart rate, HRV, respiration + motion features | POS, CHROM, LGI, OMIT, LAB, GREEN; offline Face2PPG pipeline; RR intervals; Lipponen-Tarvainen artefact correction; Task-Force HRV |
 | **Joint angles & ROM** | 8 anatomical joint angles + clinical range-of-motion (flexion/extension/abduction/adduction) as rows in the left-side angle panel, plus a clean full-room **skeleton canvas** | goniometry from pose |
 | **Camera motion** | Dominant motion of the image background per frame (shift, rotation, scale, equivalent yaw / pitch / roll) and the motion of each tracked face or object after removing it | Shi–Tomasi features, Lucas–Kanade optical flow, RANSAC partial-affine fit |
@@ -520,7 +520,8 @@ pysen2sem.signals ─┬─ compute (plotter-free, use directly):
                    │    rPPG: POS/CHROM/LGI/OMIT/LAB/GREEN · HeartRateEstimator · Face2PPG · bvp_to_hr · bvp_snr
                    │    pulse analysis: bvp_to_rri · correct_rr_artifacts · compute_hrv · respiration_from_pulse/rri
                    │    face: eye_aspect_ratio · mouth_aspect_ratio · iris_position ·
-                   │          detect_blinks · blink_rate · mouth_movement ·
+                   │          detect_blinks · blink_rate · eye_openness · perclos ·
+                   │          head_orientation · mouth_movement ·
                    │          face_feature_sequence · face_window_summary
                    │    filters · agreement metrics (Pearson, RMSE, DTW, hrv_errors, …)
                    └─ overlays (optional, wrap the compute above):
@@ -966,6 +967,9 @@ will change. Numbers in brackets point to the publications under the list.
 - [x] A validation section in the documentation, with the measured accuracy of each
   module and the modules that are not measured yet
   ([overview](https://multimodal-sensing-lab.github.io/pysen2sem/validation/))
+- [x] Blink timing, eye openness and PERCLOS from the face mesh, and checks that leave
+  out face readings that cannot be true
+  ([limits](https://multimodal-sensing-lab.github.io/pysen2sem/validation/face-analysis/#blink-timing-eye-openness-and-reliability-checks))
 
 **RGB video, next steps**
 
