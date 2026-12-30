@@ -480,7 +480,7 @@ class Models:
 
     #: The project's HuggingFace repository, which hosts every checkpoint not fetched
     #: from its upstream publisher.
-    _PROJECT_REPO = "https://huggingface.co/tharindu326/physiotrack/resolve/main"
+    _PROJECT_REPO = "https://huggingface.co/Multimodal-Sensing-Lab/pysen2sem/resolve/main"
 
     @staticmethod
     def _download_project_model(model_info, download_path):
