@@ -1351,6 +1351,100 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#blink-timing-eye-openness-and-reliability-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blink timing, eye openness and reliability checks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Blink timing, eye openness and reliability checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#timing-against-the-annotated-blinks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timing against the annotated blinks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits-of-the-timing-by-frame-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits of the timing by frame rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eye-openness-and-perclos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eye openness and PERCLOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#faces-cut-by-the-image-border" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Faces cut by the image border
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#head-orientation-of-small-faces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Head orientation of small faces
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-tested-only-on-synthetic-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is tested only on synthetic series
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manifest-of-the-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manifest of the runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2419,6 +2513,100 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#blink-timing-eye-openness-and-reliability-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blink timing, eye openness and reliability checks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Blink timing, eye openness and reliability checks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#timing-against-the-annotated-blinks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timing against the annotated blinks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits-of-the-timing-by-frame-rate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits of the timing by frame rate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eye-openness-and-perclos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eye openness and PERCLOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#faces-cut-by-the-image-border" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Faces cut by the image border
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#head-orientation-of-small-faces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Head orientation of small faces
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-tested-only-on-synthetic-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is tested only on synthetic series
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#manifest-of-the-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manifest of the runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2625,6 +2813,21 @@ components the defaults are the settings of the thesis validation.</p>
 <td>Blinks (<code>detect_blinks</code>, <code>method="threshold"</code>, EAR 0.22, 3 frames)</td>
 <td>same split and protocol, thesis validation</td>
 <td>precision 0.32, recall 0.26, F1 0.29; mean duration error 0.10 s</td>
+</tr>
+<tr>
+<td>Blink timing (<code>detect_blinks</code>: <code>onset</code>, <code>apex</code>, <code>offset</code>, phases, velocities)</td>
+<td>MPEBlink test split for the boundaries, simulated blinks for the rest, <a href="#blink-timing-eye-openness-and-reliability-checks">details</a></td>
+<td>onset MAE 31 ms and offset MAE 88 ms against the annotated interval at 20 to 30 fps. No reference for the apex, the phases and the velocities</td>
+</tr>
+<tr>
+<td>Eye openness and PERCLOS (<code>eye_openness</code>, <code>perclos</code>)</td>
+<td>none</td>
+<td>not measured, <a href="#eye-openness-and-perclos">limits</a></td>
+</tr>
+<tr>
+<td>Face cut by the border (<code>FaceQuality</code> truncation) and head orientation checks (<code>head_orientation</code>)</td>
+<td>example videos of the project, <a href="#faces-cut-by-the-image-border">details</a></td>
+<td>head angles more than 10° off: 16 % without the checks, 2 % with them. One synthetic video, not a benchmark</td>
 </tr>
 <tr>
 <td>Mouth openness (<code>mouth_aspect_ratio</code>)</td>
@@ -2924,6 +3127,433 @@ methods. The cause was not studied.</p>
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nt">matching</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">one to one, temporal IoU &gt;= 0.5</span>
 </span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="nt">pysen2sem_commit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80f7412</span>
 </span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-12-22</span>
+</span></code></pre></div>
+<h3 id="blink-timing-eye-openness-and-reliability-checks">Blink timing, eye openness and reliability checks<a class="headerlink" href="#blink-timing-eye-openness-and-reliability-checks" title="Permanent link">&para;</a></h3>
+<p>On 29 December 2026 the face signals got four additions: the timing and the
+completeness of each blink in <code>detect_blinks</code>, the eye openness of a face
+(<code>eye_openness</code>), PERCLOS (<code>perclos</code>), and checks that leave out face readings that
+cannot be true (<code>quality["truncation"]</code> of <code>FaceQuality</code>, and <code>head_orientation</code>). The
+blink detector itself did not change, and the run of the MPEBlink benchmark gives the
+same result as before, number by number.</p>
+<p>Only a part of these additions has a reference:</p>
+<table>
+<thead>
+<tr>
+<th>Addition</th>
+<th>Reference</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Onset, offset and duration between frames</td>
+<td>annotated blink intervals of MPEBlink</td>
+<td>measured</td>
+</tr>
+<tr>
+<td>Apex, closing and opening time, velocities</td>
+<td>none in a public database with ordinary video</td>
+<td>simulated blinks, and a check of plausibility</td>
+</tr>
+<tr>
+<td>Amplitude and partial blinks</td>
+<td>none</td>
+<td>not measured</td>
+</tr>
+<tr>
+<td>Eye openness and PERCLOS</td>
+<td>none</td>
+<td>not measured, one bound and one counterexample</td>
+</tr>
+<tr>
+<td>Face cut by the image border</td>
+<td>one example video with a still head</td>
+<td>measured on that video</td>
+</tr>
+<tr>
+<td>Head turned away, angle jumps</td>
+<td>example videos, synthetic series</td>
+<td>described</td>
+</tr>
+</tbody>
+</table>
+<h4 id="timing-against-the-annotated-blinks">Timing against the annotated blinks<a class="headerlink" href="#timing-against-the-annotated-blinks" title="Permanent link">&para;</a></h4>
+<p>MPEBlink annotates a blink as an interval of frames. The table compares the two pairs
+of boundaries that <code>detect_blinks</code> returns with that interval, on the 2,885 correct
+blinks of the test split that have a timing. The bias is the library minus the
+annotation. One frame is 42 ms at the median frame rate of the database.</p>
+<table>
+<thead>
+<tr>
+<th>Boundaries</th>
+<th style="text-align: right;">Onset, bias / MAE</th>
+<th style="text-align: right;">Offset, bias / MAE</th>
+<th style="text-align: right;">Duration, bias / MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>start</code>, <code>end</code> (frames of the event)</td>
+<td style="text-align: right;">-26 / 36 ms</td>
+<td style="text-align: right;">-25 / 51 ms</td>
+<td style="text-align: right;">+2 / 57 ms</td>
+</tr>
+<tr>
+<td><code>onset</code>, <code>offset</code> (30 % of the dip, between frames)</td>
+<td style="text-align: right;">-13 / 31 ms</td>
+<td style="text-align: right;">-78 / 88 ms</td>
+<td style="text-align: right;">-66 / 84 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The onset between frames is slightly closer to the annotated start. The offset between
+frames comes 78 ms before the annotated end, and the duration is 66 ms shorter (median
+201 ms against 252 ms). This is a difference of definition. The annotation runs until
+the eye is open again, the eye reopens slowly, and the offset is taken where 30 % of
+the reopening is still to come. <code>duration</code> therefore stays the measure to compare with
+annotated blinks, and <code>closing_time</code> plus <code>opening_time</code> is a narrower width of the
+same blink.</p>
+<p>Three properties of the eyelid can be checked without a reference. The lid closes
+faster than it reopens, and a deeper blink is faster (Evinger et al., 1991).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Correct blinks (2,885)</th>
+<th style="text-align: right;">All detected blinks with a timing (4,328 of 4,350)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Closing time, median (quartiles)</td>
+<td style="text-align: right;">74 ms (59 to 100)</td>
+<td style="text-align: right;">77 ms (61 to 112)</td>
+</tr>
+<tr>
+<td>Opening time, median (quartiles)</td>
+<td style="text-align: right;">116 ms (88 to 155)</td>
+<td style="text-align: right;">118 ms (86 to 161)</td>
+</tr>
+<tr>
+<td>Opening longer than closing</td>
+<td style="text-align: right;">80.8 %</td>
+<td style="text-align: right;">75.3 %</td>
+</tr>
+<tr>
+<td>Peak closing velocity above peak opening velocity</td>
+<td style="text-align: right;">85.6 %</td>
+<td style="text-align: right;">79.0 %</td>
+</tr>
+<tr>
+<td>Spearman correlation of depth and closing velocity</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">0.56</td>
+</tr>
+</tbody>
+</table>
+<p>The share of blinks with a longer opening is between 80 and 82 % in each of the four
+frame-rate groups of the database. The direction is the expected one. The values
+themselves are coarse at these frame rates, as the next section shows: the closing time
+is probably 10 to 20 ms too long.</p>
+<h4 id="limits-of-the-timing-by-frame-rate">Limits of the timing by frame rate<a class="headerlink" href="#limits-of-the-timing-by-frame-rate" title="Permanent link">&para;</a></h4>
+<p>No public database has the apex or the velocity of a blink together with ordinary
+video. The limits were therefore measured on simulated blinks with a known timing: a
+closing phase of 80 ms and an opening phase of 180 ms, sampled at each frame rate with
+a random phase, with noise of 2.7 % of the open-eye level on the EAR, 500 blinks per
+row. Two shapes were used, one with raised-cosine phases and one with a slow tail of
+the reopening. At 30 % of the dip the true closing time is 50 ms, the true opening time
+114 or 91 ms and the true duration 164 or 142 ms. Each range in the table covers the
+two shapes.</p>
+<table>
+<thead>
+<tr>
+<th>Frame rate</th>
+<th style="text-align: right;">Closing time, bias</th>
+<th style="text-align: right;">Opening time, bias</th>
+<th style="text-align: right;">Duration, MAE</th>
+<th style="text-align: right;">Closing velocity, bias</th>
+<th style="text-align: right;">Opening velocity, bias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 fps</td>
+<td style="text-align: right;">+25 to +32 ms</td>
+<td style="text-align: right;">-9 to +6 ms</td>
+<td style="text-align: right;">23 to 31 ms</td>
+<td style="text-align: right;">-42 to -43 %</td>
+<td style="text-align: right;">-31 to -16 %</td>
+</tr>
+<tr>
+<td>24 to 25 fps</td>
+<td style="text-align: right;">+11 to +19 ms</td>
+<td style="text-align: right;">-7 to +5 ms</td>
+<td style="text-align: right;">12 to 16 ms</td>
+<td style="text-align: right;">-25 to -23 %</td>
+<td style="text-align: right;">-15 to -4 %</td>
+</tr>
+<tr>
+<td>30 fps</td>
+<td style="text-align: right;">+9 to +15 ms</td>
+<td style="text-align: right;">-6 to +4 ms</td>
+<td style="text-align: right;">10 to 13 ms</td>
+<td style="text-align: right;">-19 to -17 %</td>
+<td style="text-align: right;">-9 to +1 %</td>
+</tr>
+<tr>
+<td>50 to 60 fps</td>
+<td style="text-align: right;">+5 to +12 ms</td>
+<td style="text-align: right;">-6 to +2 ms</td>
+<td style="text-align: right;">5 to 9 ms</td>
+<td style="text-align: right;">-15 to -8 %</td>
+<td style="text-align: right;">+1 to +8 %</td>
+</tr>
+<tr>
+<td>120 fps</td>
+<td style="text-align: right;">+3 to +7 ms</td>
+<td style="text-align: right;">-4 to +1 ms</td>
+<td style="text-align: right;">4 to 5 ms</td>
+<td style="text-align: right;">-2 to 0 %</td>
+<td style="text-align: right;">+10 to +13 %</td>
+</tr>
+<tr>
+<td>240 fps</td>
+<td style="text-align: right;">+2 to +7 ms</td>
+<td style="text-align: right;">-4 to +1 ms</td>
+<td style="text-align: right;">3 to 4 ms</td>
+<td style="text-align: right;">+1 to +3 %</td>
+<td style="text-align: right;">+14 to +16 %</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Every simulated blink was found at every frame rate.</li>
+<li><strong>The closing phase needs 60 frames per second or more.</strong> At 24 to 30 frames per
+  second it is one or two frames long, the closing time is read 10 to 20 ms too long
+  (20 to 40 % of a closing time of 50 ms), and the peak closing velocity about 20 % too
+  low.</li>
+<li><strong>The order of the two phases survives low frame rates.</strong> The opening is read as the
+  longer phase in at least 99.8 % of the blinks from 24 frames per second, and in 83 to
+  94 % at 15.</li>
+<li><strong>The peak opening velocity is read too high at high frame rates</strong>, by 10 to 16 %.
+  The peak of a noisy derivative is biased upwards, and the opening is the slow phase.
+  With twice the noise the bias reaches 35 % at 240 frames per second, and the mean
+  error of the duration at 24 to 30 frames per second grows to 15 to 25 ms.</li>
+<li>The simulation says what the sampling and the noise cost. It does not say how well
+  the EAR of a face mesh follows a real eyelid.</li>
+</ul>
+<p>The timing is read from the closure with a smoothing of 0.07 s, and without smoothing
+under about 50 frames per second. The smoothing of 0.2 s that the detection uses was
+tried first and rejected for the timing: it lengthened the closing time by 35 to 43 ms.</p>
+<h4 id="eye-openness-and-perclos">Eye openness and PERCLOS<a class="headerlink" href="#eye-openness-and-perclos" title="Permanent link">&para;</a></h4>
+<p><code>eye_openness</code> and <code>perclos</code> were not compared with a reference measurement of the
+eyelid. No database with such a reference was available. The following was measured.</p>
+<p><strong>The scale.</strong> The closed level of a face comes from its own blinks and needs three of
+them. In the MPEBlink test split, 255 of the 687 person sequences have three detected
+blinks. They hold 80 % of the measured time. The other sequences are short (median
+6 s), have no scale, and give <code>NaN</code>. In the sequences with a scale the closed level is
+15 % of the open level (median EAR 0.055 against 0.362). Of the 4,092 blinks with an
+amplitude, 18.9 % are partial (amplitude under 0.75). This share has no reference.</p>
+<p><strong>An upper bound of false closures.</strong> Outside an annotated blink the eye of a person on
+film is usually open. In the sequences with a scale, 11.6 % of the frames outside the
+annotated blinks (with one frame of margin) have an openness below 0.2. Almost half of
+these frames (47 %) belong to periods longer than one second, which are not blinks. The
+database does not say whether the eye was closed or the person looked down in them, so
+the number is an upper bound.</p>
+<table>
+<thead>
+<tr>
+<th>Eye width</th>
+<th style="text-align: right;">Sequences</th>
+<th style="text-align: right;">Frames outside blinks that read as closed, pooled</th>
+<th style="text-align: right;">Median of the sequences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>under 15 px</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">9.3 %</td>
+<td style="text-align: right;">7.8 %</td>
+</tr>
+<tr>
+<td>15 to 25 px</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">14.4 %</td>
+<td style="text-align: right;">11.1 %</td>
+</tr>
+<tr>
+<td>25 to 40 px</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">12.9 %</td>
+<td style="text-align: right;">5.2 %</td>
+</tr>
+<tr>
+<td>40 px or more</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">6.8 %</td>
+<td style="text-align: right;">1.0 %</td>
+</tr>
+</tbody>
+</table>
+<p>PERCLOS of a sequence is almost unrelated to the share of its frames inside annotated
+blinks (Spearman correlation 0.09). On this material it is driven by the periods above
+and not by the blinks.</p>
+<p><strong>A counterexample.</strong> In the example video of the project with two students at a
+table, one face reads a book for a part of the time. Its PERCLOS is 0.44, and the eyes
+are open. In the frames that read as closed the gaze estimator gives a median gaze
+pitch of 46° downwards, against 10° in the other frames, and the openness follows the
+gaze pitch with a Spearman correlation of -0.80. A lowered gaze lowers the eyelid, and
+from the front the camera cannot tell it from a closed eye.</p>
+<div class="admonition warning">
+<p class="admonition-title">Where PERCLOS can be used</p>
+<p>Use <code>perclos</code> for a face that looks towards the camera, with eyes of about 40
+pixels or more, and check the gaze or the head pitch of the frames that read as
+closed. On unconstrained video the result is dominated by lowered gazes.</p>
+</div>
+<h4 id="faces-cut-by-the-image-border">Faces cut by the image border<a class="headerlink" href="#faces-cut-by-the-image-border" title="Permanent link">&para;</a></h4>
+<p><code>FaceQuality</code> reports <code>truncation</code>, the share of the square face window (1.25 times the
+longer side of the face box) that lies outside the frame. One example video of the
+project allows a measurement: the head is still, the camera moves, and the face of
+about 300 pixels leaves the frame in part. The head angles of the whole face are the
+reference for the same face when it is cut. An error is the largest of the three
+differences in yaw, pitch and roll.</p>
+<table>
+<thead>
+<tr>
+<th>Face</th>
+<th style="text-align: right;">Samples</th>
+<th style="text-align: right;">Median error</th>
+<th style="text-align: right;">More than 10° off</th>
+<th style="text-align: right;">Largest error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole (truncation 0)</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">0.9°</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9.3°</td>
+</tr>
+<tr>
+<td>Truncation up to 0.15</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">1.9°</td>
+<td style="text-align: right;">4 (24 %)</td>
+<td style="text-align: right;">22.0°</td>
+</tr>
+<tr>
+<td>Truncation above 0.15</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">11.4°</td>
+<td style="text-align: right;">35 (70 %)</td>
+<td style="text-align: right;">84.0°</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th><code>head_orientation</code> on the same video</th>
+<th style="text-align: right;">Samples kept</th>
+<th style="text-align: right;">More than 10° off</th>
+<th style="text-align: right;">Largest error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No check</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">39 (16.2 %)</td>
+<td style="text-align: right;">84.0°</td>
+</tr>
+<tr>
+<td>Turn and jump checks</td>
+<td style="text-align: right;">239</td>
+<td style="text-align: right;">38 (15.9 %)</td>
+<td style="text-align: right;">76.9°</td>
+</tr>
+<tr>
+<td>All checks, with <code>max_truncation=0.15</code> (default)</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">4 (2.1 %)</td>
+<td style="text-align: right;">22.0°</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The limit of 0.15 removes most of the wrong angles and not all of them. Four of the
+  17 samples under the limit are 10 to 22° off. <code>max_truncation=0</code> keeps only whole
+  faces.</li>
+<li>On this video the truncation check does the work. The turn and the jump check remove
+  one sample.</li>
+<li>The effect of a cut face on the eye aspect ratio could not be measured on this
+  video. <code>eye_openness</code> and <code>perclos</code> apply the same limit as a precaution.</li>
+<li>The video is synthetic and holds one face. It is not a benchmark.</li>
+</ul>
+<h4 id="head-orientation-of-small-faces">Head orientation of small faces<a class="headerlink" href="#head-orientation-of-small-faces" title="Permanent link">&para;</a></h4>
+<p><code>FaceOrientation</code> covers the full circle and returns the yaw within -90 to 90°. A head
+that the model reads as seen from behind therefore has a pitch and a roll near 180°.
+For a detected face that reading is wrong. In the three example videos (1,568 face
+samples with an orientation, 259 of them cut):</p>
+<table>
+<thead>
+<tr>
+<th>Faces</th>
+<th style="text-align: right;">Samples</th>
+<th style="text-align: right;">Read as turned away (turn above 90°)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole, 18 to 47 px high (3 samples of 80 px)</td>
+<td style="text-align: right;">513</td>
+<td style="text-align: right;">100 %</td>
+</tr>
+<tr>
+<td>Whole, 160 to 307 px high</td>
+<td style="text-align: right;">796</td>
+<td style="text-align: right;">0 %</td>
+</tr>
+<tr>
+<td>Cut (truncation above 0.15)</td>
+<td style="text-align: right;">259</td>
+<td style="text-align: right;">63 %</td>
+</tr>
+</tbody>
+</table>
+<p><code>head_orientation</code> drops these samples. In the example video with a head that turns
+from the front to a yaw of 64°, with steps of up to 13° between two frames, it drops
+none of the 240 samples.</p>
+<p>The validation on AFLW above (MAE 12.9°) used faces of benchmark size. These numbers
+say that the model cannot be used on faces under about 50 pixels in these videos. The
+smallest usable size was not measured on a database.</p>
+<h4 id="what-is-tested-only-on-synthetic-series">What is tested only on synthetic series<a class="headerlink" href="#what-is-tested-only-on-synthetic-series" title="Permanent link">&para;</a></h4>
+<p>The jump check of <code>head_orientation</code> (a sample more than 35° away from the median of
+its neighbours within 0.3 s), <code>amplitude</code>, <code>partial</code> and the option
+<code>include_blinks=False</code> of <code>perclos</code> are covered by the test suite on synthetic series.
+Their benefit on real video is not shown.</p>
+<h4 id="manifest-of-the-runs">Manifest of the runs<a class="headerlink" href="#manifest-of-the-runs" title="Permanent link">&para;</a></h4>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">date</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2026-12-29</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">blink_timing</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">dataset</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MPEBlink 2.0, test split, 687 person sequences</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">signal</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">the cached EAR series of the run of 2026-12-22 (same detector, same settings)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="nt">detector</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">detect_blinks, method adaptive, min_depth 0.35</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="nt">matching</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">one to one, temporal IoU &gt;= 0.5, 2,888 correct blinks, 2,885 with a timing</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nt">simulation</span><span class="p">:</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span><span class="nt">shapes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">raised cosine, smooth step with a stretched exponential reopening</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">  </span><span class="nt">blink</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">closing 80 ms, opening 180 ms, depth 0.65 of an open EAR of 0.30</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">  </span><span class="nt">noise</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">standard deviation 0.008 and 0.015 EAR</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">  </span><span class="nt">frame_rates</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">15</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">24</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">25</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">30</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">50</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">60</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">120</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">240</span><span class="p p-Indicator">]</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">  </span><span class="nt">blinks_per_setting</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">500</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="nt">example_videos</span><span class="p">:</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">  </span><span class="nt">files</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">examples/face_tracking/data/*.mp4 (synthetic, see MEDIA.yml)</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">  </span><span class="nt">stages</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Face, FaceLandmarks, FaceOrientation, FaceQuality, GazeEstimator for the counterexample</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="nt">references</span><span class="p">:</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Evinger, Manning and Sibony, Eyelid movements. Mechanisms and normal data, Investigative Ophthalmology and Visual Science 32(2), 1991</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Wierwille et al., Research on vehicle-based driver status/performance monitoring, report DOT HS 808 247, 1994</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dinges and Grace, PERCLOS, a valid psychophysiological measure of alertness as assessed by psychomotor vigilance, report FHWA-MCRT-98-006, 1998</span>
 </span></code></pre></div>
 
 

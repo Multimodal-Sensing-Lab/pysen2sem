@@ -5542,6 +5542,14 @@ returns the same faces with <code>orientation = {"yaw", "pitch", "roll"}</code> 
 <p>Each face is analysed on a square crop 1.2x its longer box side, centred on the box
 -- the crop size validated on AFLW (see the face validation guide). At the frame
 border the crop is padded rather than clipped, so it stays square and centred.</p>
+<p>The model covers the full circle, and the yaw is returned within -90 to 90 degrees.
+A head that the model reads as seen from behind therefore has a pitch and a roll
+near 180 degrees: <code>(yaw 9, pitch 175, roll 173)</code> is the same rotation as
+<code>(yaw 171, pitch -5, roll -7)</code>. For a detected face such a reading is wrong, and
+it is what the model returns for very small faces (every face under about 50 pixels
+in the example videos of the project) and for many faces cut by the image border.
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;head_orientation&lt;/span&gt;" href="../signals/face/#pysen2sem.signals.head_orientation"><code>head_orientation</code></a> gives the angles of a face
+over time without these samples.</p>
 
 
 <p><span class="doc-section-title">Attributes:</span></p>
@@ -5595,7 +5603,9 @@ border the crop is padded rather than clipped, so it stays square and centred.</
 <details class="see-also" open>
   <summary>See Also</summary>
   <p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Face&lt;/span&gt;" href="#pysen2sem.Face"><code>Face</code></a>: the face detector that supplies the faces.
-<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceLandmarks&lt;/span&gt;" href="#pysen2sem.FaceLandmarks"><code>FaceLandmarks</code></a>: the face mesh of the same faces.</p>
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceLandmarks&lt;/span&gt;" href="#pysen2sem.FaceLandmarks"><code>FaceLandmarks</code></a>: the face mesh of the same faces.
+<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;head_orientation&lt;/span&gt;" href="../signals/face/#pysen2sem.signals.head_orientation"><code>head_orientation</code></a>: the angles of one face
+    over time, with the unreliable samples removed.</p>
 </details>
         <p>Load the head-orientation model.</p>
 
@@ -5687,18 +5697,7 @@ CUDA index. Defaults to <code>"cpu"</code>.</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/pysen2sem/face/face_orientation.py</code></summary>
-                    <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-49">49</a></span>
-<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-50">50</a></span>
-<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-51">51</a></span>
-<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-52">52</a></span>
-<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-53">53</a></span>
-<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-54">54</a></span>
-<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-55">55</a></span>
-<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-56">56</a></span>
-<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-57">57</a></span>
-<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-58">58</a></span>
-<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-59">59</a></span>
-<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-60">60</a></span>
+                    <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-60">60</a></span>
 <span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-61">61</a></span>
 <span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-62">62</a></span>
 <span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-63">63</a></span>
@@ -5711,31 +5710,42 @@ CUDA index. Defaults to <code>"cpu"</code>.</p>
 <span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-70">70</a></span>
 <span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-71">71</a></span>
 <span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-72">72</a></span>
-<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-73">73</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="pysen2sem.FaceOrientation--source--__span-0-49"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-49" name="pysen2sem.FaceOrientation--source--__codelineno-0-49"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"cpu"</span><span class="p">):</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-50"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-50" name="pysen2sem.FaceOrientation--source--__codelineno-0-50"></a><span class="w">    </span><span class="sd">"""Load the head-orientation model.</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-51"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-51" name="pysen2sem.FaceOrientation--source--__codelineno-0-51"></a>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-52"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-52" name="pysen2sem.FaceOrientation--source--__codelineno-0-52"></a><span class="sd">    Args:</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-53"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-53" name="pysen2sem.FaceOrientation--source--__codelineno-0-53"></a><span class="sd">        model (Models.Face.Orientation, optional): Checkpoint. Defaults to ``None``,</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-54"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-54" name="pysen2sem.FaceOrientation--source--__codelineno-0-54"></a><span class="sd">            meaning ``Models.Face.Orientation.default`` (6DRepNet360 trained on</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-55"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-55" name="pysen2sem.FaceOrientation--source--__codelineno-0-55"></a><span class="sd">            300W-LP + Panoptic); ``Models.Face.Orientation.VR`` is tuned for faces</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-56"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-56" name="pysen2sem.FaceOrientation--source--__codelineno-0-56"></a><span class="sd">            wearing a VR headset.</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-57"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-57" name="pysen2sem.FaceOrientation--source--__codelineno-0-57"></a><span class="sd">        device (str | int, optional): ``"cpu"``, ``"cuda"``, ``"cuda:&lt;i&gt;"`` or a</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-58"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-58" name="pysen2sem.FaceOrientation--source--__codelineno-0-58"></a><span class="sd">            CUDA index. Defaults to ``"cpu"``.</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-59"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-59" name="pysen2sem.FaceOrientation--source--__codelineno-0-59"></a>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-60"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-60" name="pysen2sem.FaceOrientation--source--__codelineno-0-60"></a><span class="sd">    Raises:</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-61"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-61" name="pysen2sem.FaceOrientation--source--__codelineno-0-61"></a><span class="sd">        ValueError: If ``model`` is not a ``Models.Face.Orientation`` member.</span>
+<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-75">75</a></span>
+<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-76">76</a></span>
+<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-77">77</a></span>
+<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-78">78</a></span>
+<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-79">79</a></span>
+<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-80">80</a></span>
+<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-81">81</a></span>
+<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-82">82</a></span>
+<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-83">83</a></span>
+<span class="normal"><a href="#pysen2sem.FaceOrientation--source--__codelineno-0-84">84</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="pysen2sem.FaceOrientation--source--__span-0-60"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-60" name="pysen2sem.FaceOrientation--source--__codelineno-0-60"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"cpu"</span><span class="p">):</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-61"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-61" name="pysen2sem.FaceOrientation--source--__codelineno-0-61"></a><span class="w">    </span><span class="sd">"""Load the head-orientation model.</span>
 </span><span id="pysen2sem.FaceOrientation--source--__span-0-62"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-62" name="pysen2sem.FaceOrientation--source--__codelineno-0-62"></a>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-63"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-63" name="pysen2sem.FaceOrientation--source--__codelineno-0-63"></a><span class="sd">    Note:</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-64"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-64" name="pysen2sem.FaceOrientation--source--__codelineno-0-64"></a><span class="sd">        The weights are downloaded into the model cache on first use.</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-65"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-65" name="pysen2sem.FaceOrientation--source--__codelineno-0-65"></a><span class="sd">    """</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-66"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-66" name="pysen2sem.FaceOrientation--source--__codelineno-0-66"></a>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-67"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-67" name="pysen2sem.FaceOrientation--source--__codelineno-0-67"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">..modules._6DRepNet360</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeadPoseEstimator</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-68"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-68" name="pysen2sem.FaceOrientation--source--__codelineno-0-68"></a>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-69"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-69" name="pysen2sem.FaceOrientation--source--__codelineno-0-69"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">Models</span><span class="o">.</span><span class="n">Face</span><span class="o">.</span><span class="n">Orientation</span><span class="o">.</span><span class="n">default</span> <span class="k">if</span> <span class="n">model</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">model</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-70"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-70" name="pysen2sem.FaceOrientation--source--__codelineno-0-70"></a>    <span class="n">Models</span><span class="o">.</span><span class="n">validate_face_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"Orientation"</span><span class="p">)</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-71"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-71" name="pysen2sem.FaceOrientation--source--__codelineno-0-71"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-72"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-72" name="pysen2sem.FaceOrientation--source--__codelineno-0-72"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">device</span>
-</span><span id="pysen2sem.FaceOrientation--source--__span-0-73"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-73" name="pysen2sem.FaceOrientation--source--__codelineno-0-73"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_estimator</span> <span class="o">=</span> <span class="n">HeadPoseEstimator</span><span class="p">(</span><span class="n">Models</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">model</span><span class="p">),</span> <span class="n">torch_device</span><span class="p">(</span><span class="n">device</span><span class="p">))</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-63"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-63" name="pysen2sem.FaceOrientation--source--__codelineno-0-63"></a><span class="sd">    Args:</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-64"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-64" name="pysen2sem.FaceOrientation--source--__codelineno-0-64"></a><span class="sd">        model (Models.Face.Orientation, optional): Checkpoint. Defaults to ``None``,</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-65"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-65" name="pysen2sem.FaceOrientation--source--__codelineno-0-65"></a><span class="sd">            meaning ``Models.Face.Orientation.default`` (6DRepNet360 trained on</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-66"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-66" name="pysen2sem.FaceOrientation--source--__codelineno-0-66"></a><span class="sd">            300W-LP + Panoptic); ``Models.Face.Orientation.VR`` is tuned for faces</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-67"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-67" name="pysen2sem.FaceOrientation--source--__codelineno-0-67"></a><span class="sd">            wearing a VR headset.</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-68"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-68" name="pysen2sem.FaceOrientation--source--__codelineno-0-68"></a><span class="sd">        device (str | int, optional): ``"cpu"``, ``"cuda"``, ``"cuda:&lt;i&gt;"`` or a</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-69"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-69" name="pysen2sem.FaceOrientation--source--__codelineno-0-69"></a><span class="sd">            CUDA index. Defaults to ``"cpu"``.</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-70"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-70" name="pysen2sem.FaceOrientation--source--__codelineno-0-70"></a>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-71"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-71" name="pysen2sem.FaceOrientation--source--__codelineno-0-71"></a><span class="sd">    Raises:</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-72"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-72" name="pysen2sem.FaceOrientation--source--__codelineno-0-72"></a><span class="sd">        ValueError: If ``model`` is not a ``Models.Face.Orientation`` member.</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-73"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-73" name="pysen2sem.FaceOrientation--source--__codelineno-0-73"></a>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-74"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-74" name="pysen2sem.FaceOrientation--source--__codelineno-0-74"></a><span class="sd">    Note:</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-75"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-75" name="pysen2sem.FaceOrientation--source--__codelineno-0-75"></a><span class="sd">        The weights are downloaded into the model cache on first use.</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-76"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-76" name="pysen2sem.FaceOrientation--source--__codelineno-0-76"></a><span class="sd">    """</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-77"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-77" name="pysen2sem.FaceOrientation--source--__codelineno-0-77"></a>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-78"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-78" name="pysen2sem.FaceOrientation--source--__codelineno-0-78"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">..modules._6DRepNet360</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeadPoseEstimator</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-79"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-79" name="pysen2sem.FaceOrientation--source--__codelineno-0-79"></a>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-80"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-80" name="pysen2sem.FaceOrientation--source--__codelineno-0-80"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">Models</span><span class="o">.</span><span class="n">Face</span><span class="o">.</span><span class="n">Orientation</span><span class="o">.</span><span class="n">default</span> <span class="k">if</span> <span class="n">model</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">model</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-81"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-81" name="pysen2sem.FaceOrientation--source--__codelineno-0-81"></a>    <span class="n">Models</span><span class="o">.</span><span class="n">validate_face_model</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"Orientation"</span><span class="p">)</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-82"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-82" name="pysen2sem.FaceOrientation--source--__codelineno-0-82"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">model</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-83"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-83" name="pysen2sem.FaceOrientation--source--__codelineno-0-83"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">device</span>
+</span><span id="pysen2sem.FaceOrientation--source--__span-0-84"><a id="pysen2sem.FaceOrientation--source--__codelineno-0-84" name="pysen2sem.FaceOrientation--source--__codelineno-0-84"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_estimator</span> <span class="o">=</span> <span class="n">HeadPoseEstimator</span><span class="p">(</span><span class="n">Models</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">model</span><span class="p">),</span> <span class="n">torch_device</span><span class="p">(</span><span class="n">device</span><span class="p">))</span>
 </span></code></pre></div></td></tr></table></div>
                   </details>
 
@@ -8548,10 +8558,10 @@ call.</p>
 
 
 
-        <p>Image quality of each face crop: brightness, sharpness and relative size.</p>
+        <p>Image quality of each face crop: brightness, sharpness, relative size and truncation.</p>
 <p>A model-free face stage for screening faces before trusting downstream measures
-(landmarks, expression, rPPG): dark, blurred or tiny faces are the usual cause of
-unreliable results. Each face gets <code>quality = {"brightness", "sharpness", "area_ratio"}</code>:</p>
+(landmarks, expression, rPPG): dark, blurred, tiny or cut faces are the usual cause
+of unreliable results. Each face gets <code>quality = {"brightness", "sharpness", "area_ratio", "truncation"}</code>:</p>
 <ul>
 <li><code>brightness</code> -- mean grey level of the crop in <code>[0, 1]</code>.</li>
 <li><code>sharpness</code> -- variance of the Laplacian of the grey crop (Pech-Pacheco et al.,
@@ -8559,6 +8569,18 @@ unreliable results. Each face gets <code>quality = {"brightness", "sharpness", "
   Pattern Recognition 2013). The crop is first resized to 112 x 112 px, so the value
   compares focus across faces of different sizes rather than their resolution.</li>
 <li><code>area_ratio</code> -- face box area over frame area.</li>
+<li><code>truncation</code> -- fraction of the square face window that lies outside the frame
+  (<a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;box_truncation&lt;/span&gt;" href="../core/#pysen2sem.core.boxes.box_truncation"><code>box_truncation</code></a>, with the window of
+  <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceLandmarks&lt;/span&gt;" href="#pysen2sem.FaceLandmarks"><code>FaceLandmarks</code></a>). It is 0 for a face inside the frame.
+  A face that is cut by the image border still gets head angles, and often a mesh
+  and an expression, and nothing marks them as unreliable. For a face box of the
+  usual proportions, the box reaches a side border of the image at a truncation of
+  about 0.15 to 0.2. In the example video of the project in which the head is still
+  and the camera moves, no head angle of the whole face is more than 10 degrees
+  from its usual value, against 70 % of the samples with a truncation above 0.15
+  (see the face validation guide). <code>FaceQuality.MAX_TRUNCATION</code> is 0.15, and the
+  eye openness and head orientation series of <code>pysen2sem.signals</code> leave the faces
+  above it out.</li>
 </ul>
 
 
@@ -8568,6 +8590,7 @@ unreliable results. Each face gets <code>quality = {"brightness", "sharpness", "
 </span><span id="pysen2sem.FaceQuality--__span-0-2"><a id="pysen2sem.FaceQuality--__codelineno-0-2" name="pysen2sem.FaceQuality--__codelineno-0-2" href="#pysen2sem.FaceQuality--__codelineno-0-2"></a>
 </span><span id="pysen2sem.FaceQuality--__span-0-3"><a id="pysen2sem.FaceQuality--__codelineno-0-3" name="pysen2sem.FaceQuality--__codelineno-0-3" href="#pysen2sem.FaceQuality--__codelineno-0-3"></a><span class="n">faces</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">FaceQuality</span><span class="p">()(</span><span class="n">frame</span><span class="p">,</span> <span class="n">s2s</span><span class="o">.</span><span class="n">Face</span><span class="p">()(</span><span class="n">frame</span><span class="p">))</span>
 </span><span id="pysen2sem.FaceQuality--__span-0-4"><a id="pysen2sem.FaceQuality--__codelineno-0-4" name="pysen2sem.FaceQuality--__codelineno-0-4" href="#pysen2sem.FaceQuality--__codelineno-0-4"></a><span class="n">sharp</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">faces</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">quality</span><span class="p">[</span><span class="s2">"sharpness"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">]</span>
+</span><span id="pysen2sem.FaceQuality--__span-0-5"><a id="pysen2sem.FaceQuality--__codelineno-0-5" name="pysen2sem.FaceQuality--__codelineno-0-5" href="#pysen2sem.FaceQuality--__codelineno-0-5"></a><span class="n">whole</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">faces</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">quality</span><span class="p">[</span><span class="s2">"truncation"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">FaceQuality</span><span class="o">.</span><span class="n">MAX_TRUNCATION</span><span class="p">]</span>
 </span></code></pre></div>
 </details>
         <p>Create the stage (it has no model or options).</p>
@@ -8581,11 +8604,11 @@ unreliable results. Each face gets <code>quality = {"brightness", "sharpness", "
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/pysen2sem/face/quality.py</code></summary>
-                    <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#pysen2sem.FaceQuality--source--__codelineno-0-38">38</a></span>
-<span class="normal"><a href="#pysen2sem.FaceQuality--source--__codelineno-0-39">39</a></span>
-<span class="normal"><a href="#pysen2sem.FaceQuality--source--__codelineno-0-40">40</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="pysen2sem.FaceQuality--source--__span-0-38"><a id="pysen2sem.FaceQuality--source--__codelineno-0-38" name="pysen2sem.FaceQuality--source--__codelineno-0-38"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="pysen2sem.FaceQuality--source--__span-0-39"><a id="pysen2sem.FaceQuality--source--__codelineno-0-39" name="pysen2sem.FaceQuality--source--__codelineno-0-39"></a><span class="w">    </span><span class="sd">"""Create the stage (it has no model or options)."""</span>
-</span><span id="pysen2sem.FaceQuality--source--__span-0-40"><a id="pysen2sem.FaceQuality--source--__codelineno-0-40" name="pysen2sem.FaceQuality--source--__codelineno-0-40"></a>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+                    <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#pysen2sem.FaceQuality--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#pysen2sem.FaceQuality--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#pysen2sem.FaceQuality--source--__codelineno-0-57">57</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="pysen2sem.FaceQuality--source--__span-0-55"><a id="pysen2sem.FaceQuality--source--__codelineno-0-55" name="pysen2sem.FaceQuality--source--__codelineno-0-55"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="pysen2sem.FaceQuality--source--__span-0-56"><a id="pysen2sem.FaceQuality--source--__codelineno-0-56" name="pysen2sem.FaceQuality--source--__codelineno-0-56"></a><span class="w">    </span><span class="sd">"""Create the stage (it has no model or options)."""</span>
+</span><span id="pysen2sem.FaceQuality--source--__span-0-57"><a id="pysen2sem.FaceQuality--source--__codelineno-0-57" name="pysen2sem.FaceQuality--source--__codelineno-0-57"></a>    <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 </span></code></pre></div></td></tr></table></div>
                   </details>
 

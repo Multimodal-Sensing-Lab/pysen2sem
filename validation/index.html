@@ -2240,6 +2240,27 @@ number yet.</p>
 <td>Measured, two methods</td>
 </tr>
 <tr>
+<td>Blink timing (<code>detect_blinks</code>)</td>
+<td>MPEBlink, test split, and simulated blinks</td>
+<td>MAE of the onset and the offset against the annotated interval</td>
+<td>31 and 88 ms at 20 to 30 fps</td>
+<td>Measured for the boundaries. The closing and opening phase and the velocities have no reference, and their limits by frame rate come from a simulation</td>
+</tr>
+<tr>
+<td>Eye openness and PERCLOS (<code>eye_openness</code>, <code>perclos</code>)</td>
+<td></td>
+<td></td>
+<td></td>
+<td>Not measured. A lowered gaze reads as a closed eye</td>
+</tr>
+<tr>
+<td>Face cut by the border and head orientation checks (<code>FaceQuality</code>, <code>head_orientation</code>)</td>
+<td>Example videos of the project</td>
+<td>Head angles more than 10° off</td>
+<td>16 % without the checks, 2 % with them</td>
+<td>Measured on one synthetic video, not a benchmark</td>
+</tr>
+<tr>
 <td>Mouth openness and movement</td>
 <td>FELT reference for RAVDESS</td>
 <td>Pearson correlation</td>

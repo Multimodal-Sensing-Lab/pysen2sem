@@ -1012,6 +1012,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#checks-of-the-face-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks of the face signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#facial-regions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2332,6 +2343,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#checks-of-the-face-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks of the face signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#facial-regions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2445,7 +2467,7 @@ a video they turn those measures into blinks, blink rate and mouth movement.</p>
 </tr>
 <tr>
 <td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceQuality&lt;/span&gt;" href="../../api/face/#pysen2sem.FaceQuality"><code>FaceQuality</code></a></td>
-<td><code>quality</code> — brightness, sharpness, size</td>
+<td><code>quality</code> — brightness, sharpness, size, truncation</td>
 <td>none</td>
 </tr>
 <tr>
@@ -2645,7 +2667,10 @@ so it must come after <code>FaceLandmarks</code>, and raises a clear error other
 <div class="admonition note">
 <p class="admonition-title">Units and conventions</p>
 <ul>
-<li><code>orientation</code> — yaw, pitch, roll in degrees, as drawn by the head axes.</li>
+<li><code>orientation</code> — yaw, pitch, roll in degrees, as drawn by the head axes. The yaw
+  is within -90 to 90 degrees. A head that the model reads as seen from behind has
+  a pitch and a roll near 180 degrees, which is the reading of very small faces
+  (see <a href="#checks-of-the-face-signals">Checks of the face signals</a>).</li>
 <li><code>gaze["vector"]</code> — unit direction in camera coordinates (x right, y down,
   z forward; looking at the camera is <code>[0, 0, -1]</code>). <code>gaze["yaw"]</code> is positive
   towards the image right and <code>gaze["pitch"]</code> positive downwards, in degrees.
@@ -2654,7 +2679,8 @@ so it must come after <code>FaceLandmarks</code>, and raises a clear error other
   <code>Anger, Contempt, Disgust, Fear, Happiness, Neutral, Sadness, Surprise</code>. The
   categories describe the visible facial configuration, not what a person feels.</li>
 <li><code>quality</code> — <code>brightness</code> in <code>[0, 1]</code>, <code>sharpness</code> as the Laplacian variance of
-  the crop resized to 112 × 112 px, <code>area_ratio</code> of face box to frame.</li>
+  the crop resized to 112 × 112 px, <code>area_ratio</code> of face box to frame, <code>truncation</code>
+  as the share of the square face window outside the frame (0 for a whole face).</li>
 <li>Face-mesh keypoints carry <code>confidence=None</code>: MediaPipe reports none.</li>
 </ul>
 </div>
@@ -2707,12 +2733,43 @@ and saved under <code>"faces"</code> in its JSON.</p>
 <p>See <a href="../signals/#face-signals">Face signals</a> for the definitions. Blinks are detected
 with the adaptive method by default. The threshold rule of the thesis validation is
 <code>detect_blinks(..., method="threshold")</code>, and both are compared in
-<a href="../../validation/face-analysis/#blink-detection-two-methods-on-the-same-protocol">Face validation</a>.</p>
+<a href="../../validation/face-analysis/#blink-detection-two-methods-on-the-same-protocol">Face validation</a>.
+With the adaptive method each blink also has its timing (closing and opening phase,
+peak velocities) and its completeness.</p>
+<h3 id="checks-of-the-face-signals">Checks of the face signals<a class="headerlink" href="#checks-of-the-face-signals" title="Permanent link">&para;</a></h3>
+<p>A face stage reads every face it is given, and some readings look valid and are not.
+Three signals take this into account:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">video</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">Video</span><span class="p">(</span><span class="s2">"clip.mp4"</span><span class="p">,</span> <span class="n">detector</span><span class="o">=</span><span class="n">s2s</span><span class="o">.</span><span class="n">Face</span><span class="p">(),</span> <span class="n">tracker</span><span class="o">=</span><span class="n">s2s</span><span class="o">.</span><span class="n">Tracker</span><span class="p">(),</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>                  <span class="n">face_stages</span><span class="o">=</span><span class="p">[</span><span class="n">s2s</span><span class="o">.</span><span class="n">FaceLandmarks</span><span class="p">(),</span> <span class="n">s2s</span><span class="o">.</span><span class="n">FaceOrientation</span><span class="p">(),</span> <span class="n">s2s</span><span class="o">.</span><span class="n">FaceQuality</span><span class="p">()])</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">results</span> <span class="o">=</span> <span class="n">video</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">eye</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">eye_openness</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>       <span class="c1"># 0 closed .. 1 open, per frame</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">share</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">perclos</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>          <span class="c1"># share of time with closed eyes</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">pose</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">head_orientation</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># yaw, pitch, roll, turn, rejected</span>
+</span></code></pre></div>
+<ul>
+<li><strong>A face cut by the image border.</strong> <code>FaceQuality</code> reports <code>quality["truncation"]</code>.
+  The three functions leave a face above 0.15 out. In the example video with a still
+  head and a moving camera, 16 % of the head angles are more than 10 degrees off
+  without the checks and 2 % with them.</li>
+<li><strong>A face too small to read.</strong> <code>FaceOrientation</code> reads every face under about 50
+  pixels in the example videos as a head seen from behind (pitch and roll near 180
+  degrees). <code>head_orientation</code> drops these samples, and <code>turn</code> gives the angle between
+  the face direction and the camera axis for the others.</li>
+<li><strong>An angle that jumps.</strong> <code>head_orientation</code> drops a sample that is more than 35
+  degrees away from the median of its neighbours in time.</li>
+<li><strong>An eye that only looks closed.</strong> The eye aspect ratio falls when a person looks
+  down. <code>eye_openness</code> and <code>perclos</code> are meant for a face that looks towards the camera
+  with eyes of about 40 pixels or more, and neither was compared with a reference
+  measurement.</li>
+</ul>
+<p>The measurements behind these statements are in the
+<a href="../../validation/face-analysis/#blink-timing-eye-openness-and-reliability-checks">face validation guide</a>.</p>
 <h3 id="facial-regions">Facial regions<a class="headerlink" href="#facial-regions" title="Permanent link">&para;</a></h3>
 <p><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceRegions&lt;/span&gt;" href="../../api/face/#pysen2sem.FaceRegions"><code>FaceRegions</code></a> parses each face with SegFace and reports the
 share of its box per face part — how much is visible skin, hair, glasses, a hat:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">faces</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">FaceRegions</span><span class="p">()(</span><span class="n">image</span><span class="p">,</span> <span class="n">faces</span><span class="p">)</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">regions</span><span class="p">[</span><span class="s2">"fractions"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"skin"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>  <span class="c1"># share of the box that is skin</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">faces</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">FaceRegions</span><span class="p">()(</span><span class="n">image</span><span class="p">,</span> <span class="n">faces</span><span class="p">)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">regions</span><span class="p">[</span><span class="s2">"fractions"</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"skin"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>  <span class="c1"># share of the box that is skin</span>
 </span></code></pre></div>
 <p>For the frame-level parsing and its colour overlay, use
 <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;Segmentation&lt;/span&gt;" href="../../api/segmentation/#pysen2sem.Segmentation"><code>Segmentation.Face</code></a>.</p>

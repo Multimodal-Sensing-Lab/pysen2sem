@@ -2799,7 +2799,7 @@ wrappers you can drop onto any video frame.</p>
 </tr>
 <tr>
 <td>Face over time</td>
-<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;detect_blinks&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.detect_blinks"><code>detect_blinks</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;blink_rate&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.blink_rate"><code>blink_rate</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;mouth_movement&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.mouth_movement"><code>mouth_movement</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;face_feature_sequence&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.face_feature_sequence"><code>face_feature_sequence</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;face_window_summary&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.face_window_summary"><code>face_window_summary</code></a></td>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;detect_blinks&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.detect_blinks"><code>detect_blinks</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;blink_rate&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.blink_rate"><code>blink_rate</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;eye_openness&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.eye_openness"><code>eye_openness</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;perclos&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.perclos"><code>perclos</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;head_orientation&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.head_orientation"><code>head_orientation</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;mouth_movement&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.mouth_movement"><code>mouth_movement</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;face_feature_sequence&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.face_feature_sequence"><code>face_feature_sequence</code></a>, <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;face_window_summary&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.face_window_summary"><code>face_window_summary</code></a></td>
 <td>events, rates, DataFrames</td>
 <td><a href="#face-signals">Face signals</a></td>
 </tr>
@@ -3487,11 +3487,23 @@ gaps. Times are the frame timestamps; a record without one is rejected.</p>
 </tr>
 <tr>
 <td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;detect_blinks&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.detect_blinks"><code>detect_blinks</code></a></td>
-<td>DataFrame of blinks: <code>start</code>, <code>end</code>, <code>duration</code>, <code>min_ear</code>, <code>depth</code></td>
+<td>DataFrame of blinks: <code>start</code>, <code>end</code>, <code>duration</code>, <code>min_ear</code>, <code>depth</code>, the timing (<code>onset</code>, <code>apex</code>, <code>offset</code>, <code>closing_time</code>, <code>opening_time</code>, <code>closing_velocity</code>, <code>opening_velocity</code>), <code>amplitude</code>, <code>partial</code></td>
 </tr>
 <tr>
 <td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;blink_rate&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.blink_rate"><code>blink_rate</code></a></td>
 <td>blinks per minute over the time the face was present</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;eye_openness&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.eye_openness"><code>eye_openness</code></a></td>
+<td>DataFrame: <code>time</code>, <code>ear</code>, <code>openness</code> from the closed eye (0) to the open eye (1) of the same face, and the two levels of the scale</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;perclos&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.perclos"><code>perclos</code></a></td>
+<td>share of the measured time with the eye at least 80 % closed</td>
+</tr>
+<tr>
+<td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;head_orientation&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.head_orientation"><code>head_orientation</code></a></td>
+<td>DataFrame: <code>time</code>, <code>yaw</code>, <code>pitch</code>, <code>roll</code>, <code>turn</code>, <code>rejected</code>, without the samples that cannot be true</td>
 </tr>
 <tr>
 <td><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-function&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-function-name&quot;&gt;mouth_movement&lt;/span&gt;" href="../../api/signals/face/#pysen2sem.signals.mouth_movement"><code>mouth_movement</code></a></td>
@@ -3511,8 +3523,14 @@ gaps. Times are the frame timestamps; a record without one is rejected.</p>
 </span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="n">motion</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">mouth_movement</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="n">windows</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">face_window_summary</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">window</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
 </span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>
-</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="c1"># The fixed EAR threshold of the thesis validation, to reproduce or compare:</span>
-</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="n">reference</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">detect_blinks</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"threshold"</span><span class="p">)</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="c1"># Eye openness, PERCLOS and a cleaned head pose. Add FaceOrientation and FaceQuality to</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="c1"># the face stages for the pose and for the check of faces cut by the image border.</span>
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="n">eye</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">eye_openness</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="n">closed_share</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">perclos</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="n">pose</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">head_orientation</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>
+</span><span id="__span-20-15"><a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="c1"># The fixed EAR threshold of the thesis validation, to reproduce or compare:</span>
+</span><span id="__span-20-16"><a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="n">reference</span> <span class="o">=</span> <span class="n">s2s</span><span class="o">.</span><span class="n">signals</span><span class="o">.</span><span class="n">detect_blinks</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">detection_id</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"threshold"</span><span class="p">)</span>
 </span></code></pre></div>
 <ul>
 <li><strong>Blinks.</strong> <code>detect_blinks</code>, <code>blink_rate</code> and <code>face_window_summary</code> share two blink
@@ -3538,6 +3556,66 @@ gaps. Times are the frame timestamps; a record without one is rejected.</p>
   open-eye level (<code>NaN</code> with the threshold rule, which does not measure it).</li>
 </ul>
 </li>
+<li><strong>Blink timing.</strong> The adaptive method also times each blink between frames. <code>onset</code>
+  and <code>offset</code> are the points at which the closure is at 30 % of the dip, on the way
+  down and on the way back, <code>apex</code> is the lowest point, <code>closing_time</code> runs from the onset to the apex and
+  <code>opening_time</code> from the apex to the offset. <code>closing_velocity</code> and <code>opening_velocity</code>
+  are the peak rates of change of the closure in each phase, in open-eye levels per
+  second. The timing is read from the closure with a short smoothing (0.07 s, none
+  under about 50 frames per second), because the smoothing that the detection needs
+  lengthens the closing phase.<ul>
+<li>The frame rate limits these columns. At 24 to 30 frames per second a closing
+  phase is one or two frames long. On simulated blinks the closing time is then
+  read 10 to 20 ms too long and the closing velocity about 20 % too low. Use 60
+  frames per second or more when the two phases or the velocities matter. The
+  numbers are in the
+  <a href="../../validation/face-analysis/#limits-of-the-timing-by-frame-rate">face validation guide</a>.</li>
+<li><code>closing_time</code> plus <code>opening_time</code> is shorter than <code>duration</code>. The first is
+  measured at 30 % of the dip, the second counts the frames of the event and is the
+  one that was compared with the annotated blinks.</li>
+<li><code>amplitude</code> says how far the eye closed on the openness scale below, 1 when it
+  closed as far as the deepest blinks of the face. <code>partial</code> is <code>True</code> when the
+  amplitude is under 0.75. Both need at least three blinks of the face.</li>
+</ul>
+</li>
+<li><strong>Eye openness.</strong> The EAR of a closed eye is not zero, and the open and the closed
+  value differ between faces. <code>eye_openness</code> puts the mean EAR of a face between two
+  levels of the same face over the record: the open level (90 % quantile of the EAR)
+  and the closed level (10 % quantile of the lowest EAR of its own blinks). With fewer
+  than three detected blinks the closed eye of the face was not seen, and the openness
+  is <code>NaN</code>. Both levels can be passed when they are known, for example from a
+  calibration recording.</li>
+<li>
+<p><strong>PERCLOS.</strong> The share of the measured frames with an openness below 0.2, the P80
+  form of the measure (Wierwille et al., 1994, and Dinges and Grace, 1998). The measure
+  was defined for slow closures. <code>include_blinks=False</code> leaves the frames of the
+  detected blinks out of the closed time. It is a descriptive statistic and not a
+  verdict on drowsiness.</p>
+<div class="admonition warning">
+<p class="admonition-title">PERCLOS needs a face that looks at the camera</p>
+<p>The EAR falls when a person looks down, so a lowered gaze reads as a partly
+closed eye. On the film material of MPEBlink, 12 % of the frames outside the
+annotated blinks read as closed (1 % for the median face with eyes of 40
+pixels or more). Neither the openness nor PERCLOS was compared with a
+reference measurement of the eyelid. See the
+<a href="../../validation/face-analysis/#eye-openness-and-perclos">face validation guide</a>.</p>
+</div>
+</li>
+<li>
+<p><strong>Head orientation over time.</strong> <code>head_orientation</code> returns the angles of one face
+  without three kinds of sample: a head that the model reads as turned away from the
+  camera (the reading of <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceOrientation&lt;/span&gt;" href="../../api/face/#pysen2sem.FaceOrientation"><code>FaceOrientation</code></a> for very small
+  faces, which shows as a pitch and a roll near 180 degrees), a face cut by the image
+  border, and an angle that jumps more than 35 degrees away from the median of its
+  neighbours within 0.3 s. <code>turn</code> is the angle between the face direction and the
+  camera axis, 0 for a face that looks into the camera and 90 for a profile.</p>
+</li>
+<li><strong>Faces cut by the image border.</strong> <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceQuality&lt;/span&gt;" href="../../api/face/#pysen2sem.FaceQuality"><code>FaceQuality</code></a> reports
+  <code>truncation</code>, the share of the square face window that lies outside the frame.
+  <code>eye_openness</code>, <code>perclos</code> and <code>head_orientation</code> treat a face above
+  <code>max_truncation</code> (0.15) as not measured. The check needs <code>FaceQuality</code> among the face
+  stages, and <code>max_truncation=None</code> switches it off. <code>detect_blinks</code> and <code>blink_rate</code>
+  do not apply it, so that they stay as they were validated.</li>
 <li><strong>Blink rate.</strong> Blinks divided by the time the face was in view — its frames times
   the mean processing interval — so frames without the face do not dilute it.</li>
 <li><strong>Mouth movement.</strong> The absolute change of the MAR since the previous frame, and that
@@ -3557,7 +3635,12 @@ implementation (<code>tests/test_motion.py</code>). Blink counting there is the 
 rule. The adaptive blink method is tested on synthetic blinks of wide and narrow
 eyes, at 15 to 120 frames per second, with gaps, long closures and changes of
 level. The accuracy of both methods on real video is in the
-<a href="../../validation/face-analysis/#blink-detection-two-methods-on-the-same-protocol">face validation guide</a>.</p>
+<a href="../../validation/face-analysis/#blink-detection-two-methods-on-the-same-protocol">face validation guide</a>.
+The blink timing is tested on simulated blinks with a known closing and opening
+phase at 30 to 240 frames per second. The eye openness, PERCLOS and the three checks
+of the head orientation are tested on synthetic series. What was measured on video,
+and what was not, is in the
+<a href="../../validation/face-analysis/#blink-timing-eye-openness-and-reliability-checks">face validation guide</a>.</p>
 </div>
 <hr />
 <h2 id="filters-normalization">Filters &amp; Normalization<a class="headerlink" href="#filters-normalization" title="Permanent link">&para;</a></h2>
