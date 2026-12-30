@@ -222,6 +222,9 @@ class Models:
             class VRHEAD(Enum):
                 M11 = "yolo11m_VR_head.pt"
                 M8_251029 =  'yolo8m_VR_head_251029.pt'
+                # Two classes: VR headset (class 0, seg_map value 28) and the visible face and
+                # neck below it (class 1, seg_map value 29).
+                M11_faceNeck = "yolo11m_VR_faceNeck.pt"
 
             class PERSON(Enum):
                 m_person = "yolo11m-seg.pt"
@@ -382,7 +385,7 @@ class Models:
             from pysen2sem import Models
             Models.list(task="depth")
             # ['Depth.DepthAnythingV2.vitb', 'Depth.DepthAnythingV2.vitl', ...]
-            len(Models.list(weights_only=True))   # 59 downloadable checkpoints
+            len(Models.list(weights_only=True))   # 60 downloadable checkpoints
             ```
         """
         if task is not None:
@@ -513,6 +516,8 @@ class Models:
             "ff3861130a2d64584daabf35165a63696f965408b31a7b2fe37fc6fef1799d7e",
         'yolo11l_VRstudent.pt':
             "4374082f3fec4ee873734244e8c61acfd73f7261bf5fa2dde4ee8aa902eba334",
+        'yolo11m_VR_faceNeck.pt':
+            "2d93a2b9fa2a2dd7042d3702c3a44daa71f22c0f85b4288f10e8126f36277c41",
         'yolo11m_VR_head.pt':
             "689f500d9814831fb58000cdc7231abbe3e6158f07e85087ff0c6341a601f54d",
         'yolo11m_VRstudent.pt':
@@ -521,6 +526,8 @@ class Models:
             "a6c05740a0c4ed74823c1ddba5cbe2f8b3c491d35167759c386ec47c98ec1703",
         'yolo8m_VR_head_251029.pt':
             "b56537fa35b7df110794b50d9f3607ca5102be7a32414545f79485e133ce80a5",
+        'yolov11l-face.pt':
+            "ba0000a5945ef6c4b5841b06478ff9a55649073d01cf98f382dd4991100c9514",
         'yolov11m-face.pt':
             "6ccbe920c1fac95ed84de570519e89fbe24d326d466a7aae297960b3ecc6c661",
         'yolov11n-face.pt':
@@ -542,9 +549,10 @@ class Models:
         ``"sub/weights.bin"``) is cached under the same subdirectory.
 
         Raises:
-            FileNotFoundError: If the registry names a file that the project
-                repository does not host. A copy placed by hand in the weight cache
-                is still used, because the cache is read before any download.
+            FileNotFoundError: If the registry names a file without an entry in
+                ``_PROJECT_SHA256``, that is, a file that the project repository does
+                not host. A copy placed by hand in the weight cache is still used,
+                because the cache is read before any download.
         """
         file_name = model_info['file_name']
         target_dir = os.path.join(download_path, os.path.dirname(file_name))

@@ -241,9 +241,6 @@ class TestFaceRegistry:
 class TestProjectRepository:
     """Checkpoints of the project repository are pinned by their SHA-256."""
 
-    # Named in the registry, but not uploaded to the project repository.
-    NOT_HOSTED = {"yolov11l-face.pt"}
-
     @staticmethod
     def _project_members(monkeypatch, target):
         """Registry members whose download goes to the project repository."""
@@ -259,11 +256,7 @@ class TestProjectRepository:
             if not member.value:
                 continue
             before = len(calls)
-            try:
-                Models.download_model(member, str(target))
-            except FileNotFoundError:
-                members[member.value] = (member, None, None)
-                continue
+            Models.download_model(member, str(target))
             if len(calls) > before and calls[-1][0].startswith(Models._PROJECT_REPO):
                 members[member.value] = (member, calls[-1][0], calls[-1][2])
         return members
@@ -274,27 +267,26 @@ class TestProjectRepository:
 
     def test_every_hosted_checkpoint_is_downloaded_with_its_checksum(self, isolated_home,
                                                                      monkeypatch):
-        members = self._project_members(monkeypatch, isolated_home / "weights")
-        hosted = {name: entry for name, entry in members.items()
-                  if name not in self.NOT_HOSTED}
-        assert len(hosted) == 22
+        hosted = self._project_members(monkeypatch, isolated_home / "weights")
+        assert len(hosted) == 24
         assert set(hosted) == set(Models._PROJECT_SHA256)
         for name, (_, url, sha256) in hosted.items():
             assert url == f"{Models._PROJECT_REPO}/{name}?download=true"
             assert sha256 == Models._PROJECT_SHA256[name]
             assert len(sha256) == 64 and set(sha256) <= set("0123456789abcdef")
 
-    def test_a_checkpoint_that_is_not_hosted_is_reported_and_can_be_placed_by_hand(
+    def test_a_checkpoint_without_a_checksum_is_reported_and_can_be_placed_by_hand(
             self, isolated_home, monkeypatch):
         import requests
 
         def no_network(*args, **kwargs):
-            raise AssertionError("no request is expected for a file that is not hosted")
+            raise AssertionError("no request is expected for a file without a checksum")
 
         monkeypatch.setattr(requests, "get", no_network)
         member = Models.Detection.YOLO.FACE.l_face
-        assert member.value in self.NOT_HOSTED
-        assert member.value not in Models._PROJECT_SHA256
+        pinned = {name: sha256 for name, sha256 in Models._PROJECT_SHA256.items()
+                  if name != member.value}
+        monkeypatch.setattr(Models, "_PROJECT_SHA256", pinned)
         with pytest.raises(FileNotFoundError, match="not hosted on the project repository"):
             Models.resolve(member)
         placed = weights_dir() / member.value
