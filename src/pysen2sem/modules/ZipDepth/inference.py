@@ -84,7 +84,7 @@ class ZipDepthInference:
                 f"The model file '{model_name}' does not exist at {model_path}\n"
                 f"It is normally auto-downloaded from the project HuggingFace "
                 f"repo on first use. To place it manually, download it from:\n"
-                f"  https://huggingface.co/tharindu326/physiotrack/resolve/main/{model_name}\n"
+                f"  https://huggingface.co/Multimodal-Sensing-Lab/pysen2sem/resolve/main/{model_name}\n"
                 f"And place it in: {os.path.abspath(model_dir)}/"
             )
 

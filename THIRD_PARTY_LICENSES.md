@@ -62,7 +62,7 @@ that *re-hosting* is itself the licence-sensitive act:
 
 | Source | Notes |
 |---|---|
-| `tharindu326/physiotrack` (Hugging Face) | Project-hosted. Includes **re-hosted Depth-Anything-V2 weights**, i.e. this project redistributes them — the upstream licence must permit that. |
+| `Multimodal-Sensing-Lab/pysen2sem` (Hugging Face) | Project-hosted. Includes **re-hosted Depth-Anything-V2 weights**, i.e. this project redistributes them — the upstream licence must permit that. |
 | `facebook/sapiens-*`, `noahcao/sapiens-pose-coco` | Upstream Sapiens weights. **VERIFY** terms. |
 | `JunkyByte/easy_ViTPose` | Upstream ViTPose weights. **VERIFY**. |
 | `walterzhu/MotionBERT` | Upstream MotionBERT weights. **VERIFY**; see SMPL note above. |
