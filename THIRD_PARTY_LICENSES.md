@@ -62,7 +62,7 @@ that *re-hosting* is itself the licence-sensitive act:
 
 | Source | Notes |
 |---|---|
-| `Multimodal-Sensing-Lab/pysen2sem` (Hugging Face) | Project-hosted. Includes **re-hosted Depth-Anything-V2 weights**, i.e. this project redistributes them — the upstream licence must permit that. |
+| `Multimodal-Sensing-Lab/pysen2sem` (Hugging Face) | Project-hosted, SHA-256 verified. It holds weights trained in the lab and **re-hosted third-party weights**, i.e. this project redistributes them. The origin and the licence of each file are in the table below. |
 | `facebook/sapiens-*`, `noahcao/sapiens-pose-coco` | Upstream Sapiens weights. **VERIFY** terms. |
 | `JunkyByte/easy_ViTPose` | Upstream ViTPose weights. **VERIFY**. |
 | `walterzhu/MotionBERT` | Upstream MotionBERT weights. **VERIFY**; see SMPL note above. |
@@ -71,11 +71,32 @@ that *re-hosting* is itself the licence-sensitive act:
 | EmotiEffLib ONNX models (`Models.Face.Expression`) | `sb-ai-lab/EmotiEffLib` at a pinned commit, SHA-256 verified. Repository Apache-2.0, but the models are trained on **AffectNet**, whose licence is **non-commercial research only**. |
 | ptgaze gaze models (`Models.Face.Gaze`) | `hysts/ptgaze-*` at pinned revisions, SHA-256 verified. Repositories MIT, but the models are trained on **ETH-XGaze** (CC BY-NC-SA 4.0), **MPIIGaze** and **MPIIFaceGaze** (both CC BY-NC-SA 4.0): non-commercial. |
 
+### Files of the project repository
+
+The origin is the one stated by the maintainers of the repository. The licence is the
+one that the publisher declares for its repository or model card, read on
+31 December 2026. It does not replace the terms of the training data.
+
+| Files | Origin | Licence at the origin |
+|---|---|---|
+| `best_model_3DPCNet*.pth` (4 files), `CMVS-FO-VR_epoch80.pth` | Trained in the lab | Own work |
+| `yolo11m_VR_head.pt`, `yolo11m_VR_faceNeck.pt`, `yolo8m_VR_head_251029.pt`, `yolo11m_VRstudent.pt`, `yolo11l_VRstudent.pt`, `yolo11l_RLDETR_VRstudent.pt`, `yolo11x_RLDETR_VRstudent.pt` | Trained in the lab with `ultralytics` | Ultralytics states that models trained with its code are **AGPL-3.0** by default |
+| `yolov11n-face.pt`, `yolov11m-face.pt`, `yolov11l-face.pt`, `yolov12l-face.pt` | `akanametov/yolo-face`, release 1.0.0 | **GPL-3.0** (repository). Trained with `ultralytics`, see the row above |
+| `depth_anything_v2_vits.pth` | Depth Anything V2, identical file | **Apache-2.0** (model card) |
+| `depth_anything_v2_vitb.pth`, `depth_anything_v2_vitl.pth` | Depth Anything V2, identical files | **CC-BY-NC-4.0** (model cards): non-commercial |
+| `segface_swinb_celeba_512.pt` | SegFace, from `swinb_celeba_512/model_299.pt`. The hosted file is smaller than the published one | **MIT** (repository and model card) |
+| `6DRepNet360_Full-Rotation_300W_LP+Panoptic.pth` | `thohemp/6DRepNet360` | **MIT** (repository) |
+| `best_epoch_DDHPose.bin` | DDHPose authors (`Andyen512/DDHPose`) | **MIT** (repository) |
+| `zipdepth_base.pth`, `zipdepth_base_npu.pth` | `fabiotosi92/ZipDepth` | **MIT** (repository) |
+
 ## Required actions
 
 1. Reconcile the **ultralytics AGPL-3.0** dependency with the project's GPL-3.0 claim.
 2. Vendor the upstream `LICENSE` text for every component listed above.
-3. Confirm redistribution rights for the **re-hosted Depth-Anything-V2** weights.
+3. Put the table "Files of the project repository" on the card of the project weights
+   repository, and state the licence of the weights trained in the lab. The **re-hosted
+   Depth-Anything-V2** Base and Large weights are CC-BY-NC-4.0. The alternative is to fetch
+   them from their upstream repositories.
 4. Resolve the **SMPL**, **VideoPose3D**, **AffectNet** (expression weights) and
    **ETH-XGaze / MPIIGaze / MPIIFaceGaze** (gaze weights) non-commercial terms, which are incompatible with an
    unqualified "free for any use" reading of GPL-3.0.

@@ -20,7 +20,7 @@ Face analysis is built from two kinds of object:
 | [`FaceLandmarks`][pysen2sem.FaceLandmarks] | `keypoints` — 478-point `"FACEMESH"` | MediaPipe Face Landmarker |
 | [`FaceExpression`][pysen2sem.FaceExpression] | `expression` — AffectNet category (+ valence / arousal) | EmotiEffLib EfficientNets |
 | [`GazeEstimator`][pysen2sem.GazeEstimator] | `gaze` — 3D direction + angles | ETH-XGaze / MPIIFaceGaze / MPIIGaze |
-| [`FaceQuality`][pysen2sem.FaceQuality] | `quality` — brightness, sharpness, size | none |
+| [`FaceQuality`][pysen2sem.FaceQuality] | `quality` — brightness, sharpness, size, truncation | none |
 | [`FaceRegions`][pysen2sem.FaceRegions] | `regions` — visible face parts per box (skin, eyes, ...) | SegFace |
 
 !!! info "Install the face extra"
@@ -131,7 +131,10 @@ A stage that needs another's output says so: `GazeEstimator` requires the face m
 so it must come after `FaceLandmarks`, and raises a clear error otherwise.
 
 !!! note "Units and conventions"
-    - `orientation` — yaw, pitch, roll in degrees, as drawn by the head axes.
+    - `orientation` — yaw, pitch, roll in degrees, as drawn by the head axes. The yaw
+      is within -90 to 90 degrees. A head that the model reads as seen from behind has
+      a pitch and a roll near 180 degrees, which is the reading of very small faces
+      (see [Checks of the face signals](#checks-of-the-face-signals)).
     - `gaze["vector"]` — unit direction in camera coordinates (x right, y down,
       z forward; looking at the camera is `[0, 0, -1]`). `gaze["yaw"]` is positive
       towards the image right and `gaze["pitch"]` positive downwards, in degrees.
@@ -140,7 +143,8 @@ so it must come after `FaceLandmarks`, and raises a clear error otherwise.
       `Anger, Contempt, Disgust, Fear, Happiness, Neutral, Sadness, Surprise`. The
       categories describe the visible facial configuration, not what a person feels.
     - `quality` — `brightness` in `[0, 1]`, `sharpness` as the Laplacian variance of
-      the crop resized to 112 × 112 px, `area_ratio` of face box to frame.
+      the crop resized to 112 × 112 px, `area_ratio` of face box to frame, `truncation`
+      as the share of the square face window outside the frame (0 for a whole face).
     - Face-mesh keypoints carry `confidence=None`: MediaPipe reports none.
 
 !!! note "Gaze needs the camera"
@@ -204,6 +208,41 @@ See [Face signals](signals.md#face-signals) for the definitions. Blinks are dete
 with the adaptive method by default. The threshold rule of the thesis validation is
 `detect_blinks(..., method="threshold")`, and both are compared in
 [Face validation](../validation/face-analysis.md#blink-detection-two-methods-on-the-same-protocol).
+With the adaptive method each blink also has its timing (closing and opening phase,
+peak velocities) and its completeness.
+
+### Checks of the face signals
+
+A face stage reads every face it is given, and some readings look valid and are not.
+Three signals take this into account:
+
+```python
+video = s2s.Video("clip.mp4", detector=s2s.Face(), tracker=s2s.Tracker(),
+                  face_stages=[s2s.FaceLandmarks(), s2s.FaceOrientation(), s2s.FaceQuality()])
+results = video.run()
+
+eye = s2s.signals.eye_openness(results, detection_id=1)       # 0 closed .. 1 open, per frame
+share = s2s.signals.perclos(results, detection_id=1)          # share of time with closed eyes
+pose = s2s.signals.head_orientation(results, detection_id=1)  # yaw, pitch, roll, turn, rejected
+```
+
+- **A face cut by the image border.** `FaceQuality` reports `quality["truncation"]`.
+  The three functions leave a face above 0.15 out. In the example video with a still
+  head and a moving camera, 16 % of the head angles are more than 10 degrees off
+  without the checks and 2 % with them.
+- **A face too small to read.** `FaceOrientation` reads every face under about 50
+  pixels in the example videos as a head seen from behind (pitch and roll near 180
+  degrees). `head_orientation` drops these samples, and `turn` gives the angle between
+  the face direction and the camera axis for the others.
+- **An angle that jumps.** `head_orientation` drops a sample that is more than 35
+  degrees away from the median of its neighbours in time.
+- **An eye that only looks closed.** The eye aspect ratio falls when a person looks
+  down. `eye_openness` and `perclos` are meant for a face that looks towards the camera
+  with eyes of about 40 pixels or more, and neither was compared with a reference
+  measurement.
+
+The measurements behind these statements are in the
+[face validation guide](../validation/face-analysis.md#blink-timing-eye-openness-and-reliability-checks).
 
 ### Facial regions
 

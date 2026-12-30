@@ -41,7 +41,7 @@ from pysen2sem.signals import (
 | Joint angles | [`joint_angles`][pysen2sem.signals.joint_angles], [`compute_all_joint_angles`][pysen2sem.signals.compute_all_joint_angles] | angles (see the [units note](#warning-degrees-vs-radians)) | [Motion, Joint Angles & ROM](#motion-features-joint-angles-rom) |
 | Clinical ROM | [`compute_rom_angles`][pysen2sem.signals.compute_rom_angles], [`JointAnglePlotter`][pysen2sem.signals.JointAnglePlotter] | degrees + overlay | [Motion, Joint Angles & ROM](#motion-features-joint-angles-rom) |
 | Face geometry | [`eye_aspect_ratio`][pysen2sem.signals.eye_aspect_ratio], [`mouth_aspect_ratio`][pysen2sem.signals.mouth_aspect_ratio], [`iris_position`][pysen2sem.signals.iris_position] | ratios per frame | [Face signals](#face-signals) |
-| Face over time | [`detect_blinks`][pysen2sem.signals.detect_blinks], [`blink_rate`][pysen2sem.signals.blink_rate], [`mouth_movement`][pysen2sem.signals.mouth_movement], [`face_feature_sequence`][pysen2sem.signals.face_feature_sequence], [`face_window_summary`][pysen2sem.signals.face_window_summary] | events, rates, DataFrames | [Face signals](#face-signals) |
+| Face over time | [`detect_blinks`][pysen2sem.signals.detect_blinks], [`blink_rate`][pysen2sem.signals.blink_rate], [`eye_openness`][pysen2sem.signals.eye_openness], [`perclos`][pysen2sem.signals.perclos], [`head_orientation`][pysen2sem.signals.head_orientation], [`mouth_movement`][pysen2sem.signals.mouth_movement], [`face_feature_sequence`][pysen2sem.signals.face_feature_sequence], [`face_window_summary`][pysen2sem.signals.face_window_summary] | events, rates, DataFrames | [Face signals](#face-signals) |
 | Filters | `bandpass_filter`, `highpass_filter`, `notch_filter`, … | filtered arrays | [Filters & Normalization](#filters-normalization) |
 | Normalization | `z_score_normalize`, `min_max_normalize`, … | scaled series | [Filters & Normalization](#filters-normalization) |
 | Signal metrics | `compute_plv`, `calculate_pearson_correlation`, `compute_rmse`, `calculate_dtw_distance` | agreement scores | [Signal metrics](#signal-metrics) |
@@ -631,8 +631,11 @@ gaps. Times are the frame timestamps; a record without one is rejected.
 | Function | Output |
 | --- | --- |
 | [`face_feature_sequence`][pysen2sem.signals.face_feature_sequence] | DataFrame, one row per face per frame: box, head pose, EAR, MAR, iris, expression, gaze, quality, skin fraction |
-| [`detect_blinks`][pysen2sem.signals.detect_blinks] | DataFrame of blinks: `start`, `end`, `duration`, `min_ear`, `depth` |
+| [`detect_blinks`][pysen2sem.signals.detect_blinks] | DataFrame of blinks: `start`, `end`, `duration`, `min_ear`, `depth`, the timing (`onset`, `apex`, `offset`, `closing_time`, `opening_time`, `closing_velocity`, `opening_velocity`), `amplitude`, `partial` |
 | [`blink_rate`][pysen2sem.signals.blink_rate] | blinks per minute over the time the face was present |
+| [`eye_openness`][pysen2sem.signals.eye_openness] | DataFrame: `time`, `ear`, `openness` from the closed eye (0) to the open eye (1) of the same face, and the two levels of the scale |
+| [`perclos`][pysen2sem.signals.perclos] | share of the measured time with the eye at least 80 % closed |
+| [`head_orientation`][pysen2sem.signals.head_orientation] | DataFrame: `time`, `yaw`, `pitch`, `roll`, `turn`, `rejected`, without the samples that cannot be true |
 | [`mouth_movement`][pysen2sem.signals.mouth_movement] | DataFrame: `time`, `mar`, `mar_movement`, `mar_velocity` |
 | [`face_window_summary`][pysen2sem.signals.face_window_summary] | DataFrame, per face per frame: mean / std / min / max of each measure over the last `window` seconds, blinks in the window, dominant expression |
 
@@ -644,6 +647,12 @@ blinks = s2s.signals.detect_blinks(results, detection_id=1)
 rate = s2s.signals.blink_rate(results, detection_id=1)
 motion = s2s.signals.mouth_movement(results, detection_id=1)
 windows = s2s.signals.face_window_summary(results, window=5.0)
+
+# Eye openness, PERCLOS and a cleaned head pose. Add FaceOrientation and FaceQuality to
+# the face stages for the pose and for the check of faces cut by the image border.
+eye = s2s.signals.eye_openness(results, detection_id=1)
+closed_share = s2s.signals.perclos(results, detection_id=1)
+pose = s2s.signals.head_orientation(results, detection_id=1)
 
 # The fixed EAR threshold of the thesis validation, to reproduce or compare:
 reference = s2s.signals.detect_blinks(results, detection_id=1, method="threshold")
@@ -670,6 +679,60 @@ reference = s2s.signals.detect_blinks(results, detection_id=1, method="threshold
     - A blink has `start` (first frame of the blink), `end` (first frame after it),
       `duration`, `min_ear` and `depth`, the depth of the dip as a fraction of the
       open-eye level (`NaN` with the threshold rule, which does not measure it).
+- **Blink timing.** The adaptive method also times each blink between frames. `onset`
+  and `offset` are the points at which the closure is at 30 % of the dip, on the way
+  down and on the way back, `apex` is the lowest point, `closing_time` runs from the onset to the apex and
+  `opening_time` from the apex to the offset. `closing_velocity` and `opening_velocity`
+  are the peak rates of change of the closure in each phase, in open-eye levels per
+  second. The timing is read from the closure with a short smoothing (0.07 s, none
+  under about 50 frames per second), because the smoothing that the detection needs
+  lengthens the closing phase.
+    - The frame rate limits these columns. At 24 to 30 frames per second a closing
+      phase is one or two frames long. On simulated blinks the closing time is then
+      read 10 to 20 ms too long and the closing velocity about 20 % too low. Use 60
+      frames per second or more when the two phases or the velocities matter. The
+      numbers are in the
+      [face validation guide](../validation/face-analysis.md#limits-of-the-timing-by-frame-rate).
+    - `closing_time` plus `opening_time` is shorter than `duration`. The first is
+      measured at 30 % of the dip, the second counts the frames of the event and is the
+      one that was compared with the annotated blinks.
+    - `amplitude` says how far the eye closed on the openness scale below, 1 when it
+      closed as far as the deepest blinks of the face. `partial` is `True` when the
+      amplitude is under 0.75. Both need at least three blinks of the face.
+- **Eye openness.** The EAR of a closed eye is not zero, and the open and the closed
+  value differ between faces. `eye_openness` puts the mean EAR of a face between two
+  levels of the same face over the record: the open level (90 % quantile of the EAR)
+  and the closed level (10 % quantile of the lowest EAR of its own blinks). With fewer
+  than three detected blinks the closed eye of the face was not seen, and the openness
+  is `NaN`. Both levels can be passed when they are known, for example from a
+  calibration recording.
+- **PERCLOS.** The share of the measured frames with an openness below 0.2, the P80
+  form of the measure (Wierwille et al., 1994, and Dinges and Grace, 1998). The measure
+  was defined for slow closures. `include_blinks=False` leaves the frames of the
+  detected blinks out of the closed time. It is a descriptive statistic and not a
+  verdict on drowsiness.
+
+    !!! warning "PERCLOS needs a face that looks at the camera"
+        The EAR falls when a person looks down, so a lowered gaze reads as a partly
+        closed eye. On the film material of MPEBlink, 12 % of the frames outside the
+        annotated blinks read as closed (1 % for the median face with eyes of 40
+        pixels or more). Neither the openness nor PERCLOS was compared with a
+        reference measurement of the eyelid. See the
+        [face validation guide](../validation/face-analysis.md#eye-openness-and-perclos).
+
+- **Head orientation over time.** `head_orientation` returns the angles of one face
+  without three kinds of sample: a head that the model reads as turned away from the
+  camera (the reading of [`FaceOrientation`][pysen2sem.FaceOrientation] for very small
+  faces, which shows as a pitch and a roll near 180 degrees), a face cut by the image
+  border, and an angle that jumps more than 35 degrees away from the median of its
+  neighbours within 0.3 s. `turn` is the angle between the face direction and the
+  camera axis, 0 for a face that looks into the camera and 90 for a profile.
+- **Faces cut by the image border.** [`FaceQuality`][pysen2sem.FaceQuality] reports
+  `truncation`, the share of the square face window that lies outside the frame.
+  `eye_openness`, `perclos` and `head_orientation` treat a face above
+  `max_truncation` (0.15) as not measured. The check needs `FaceQuality` among the face
+  stages, and `max_truncation=None` switches it off. `detect_blinks` and `blink_rate`
+  do not apply it, so that they stay as they were validated.
 - **Blink rate.** Blinks divided by the time the face was in view — its frames times
   the mean processing interval — so frames without the face do not dilute it.
 - **Mouth movement.** The absolute change of the MAR since the previous frame, and that
@@ -689,6 +752,11 @@ reference = s2s.signals.detect_blinks(results, detection_id=1, method="threshold
     eyes, at 15 to 120 frames per second, with gaps, long closures and changes of
     level. The accuracy of both methods on real video is in the
     [face validation guide](../validation/face-analysis.md#blink-detection-two-methods-on-the-same-protocol).
+    The blink timing is tested on simulated blinks with a known closing and opening
+    phase at 30 to 240 frames per second. The eye openness, PERCLOS and the three checks
+    of the head orientation are tested on synthetic series. What was measured on video,
+    and what was not, is in the
+    [face validation guide](../validation/face-analysis.md#blink-timing-eye-openness-and-reliability-checks).
 
 ---
 

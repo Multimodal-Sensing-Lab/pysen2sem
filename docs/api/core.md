@@ -35,4 +35,6 @@ Shared by the predictors, the tracker and the video pipeline; boxes are
 
 ::: pysen2sem.core.boxes.crop_square
 
+::: pysen2sem.core.boxes.box_truncation
+
 ::: pysen2sem.core.boxes.assign_ids
