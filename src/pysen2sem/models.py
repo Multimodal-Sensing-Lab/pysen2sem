@@ -222,6 +222,9 @@ class Models:
             class VRHEAD(Enum):
                 M11 = "yolo11m_VR_head.pt"
                 M8_251029 =  'yolo8m_VR_head_251029.pt'
+                # Two classes: VR headset (class 0, seg_map value 28) and the visible face and
+                # neck below it (class 1, seg_map value 29).
+                M11_faceNeck = "yolo11m_VR_faceNeck.pt"
 
             class PERSON(Enum):
                 m_person = "yolo11m-seg.pt"
@@ -382,7 +385,7 @@ class Models:
             from pysen2sem import Models
             Models.list(task="depth")
             # ['Depth.DepthAnythingV2.vitb', 'Depth.DepthAnythingV2.vitl', ...]
-            len(Models.list(weights_only=True))   # 59 downloadable checkpoints
+            len(Models.list(weights_only=True))   # 60 downloadable checkpoints
             ```
         """
         if task is not None:

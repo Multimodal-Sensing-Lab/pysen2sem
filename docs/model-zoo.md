@@ -268,6 +268,7 @@ the upsampling head (`upsample_unfold`):
 | `Models.Segmentation.Sapiens.BodyPart.B1_TS_SEG` | Sapiens | `sapiens_1b_goliath_best_goliath_mIoU_7994_epoch_151_torchscript.pt2` | Sapiens 1B Goliath, mIoU 79.94 (epoch 151) |
 | `Models.Segmentation.YOLO.VRHEAD.M11` | YOLO | `yolo11m_VR_head.pt` | YOLO11-m VR head segmentation |
 | `Models.Segmentation.YOLO.VRHEAD.M8_251029` | YOLO | `yolo8m_VR_head_251029.pt` | YOLO8-m VR head segmentation (2025-10-29) |
+| `Models.Segmentation.YOLO.VRHEAD.M11_faceNeck` | YOLO | `yolo11m_VR_faceNeck.pt` | YOLO11-m, two classes: VR headset (class `0`, `seg_map` value `28`) and the visible face and neck (class `1`, `seg_map` value `29`) |
 | `Models.Segmentation.YOLO.PERSON.m_person` | YOLO | `yolo11m-seg.pt` | YOLO11-m person seg (stock, ultralytics) |
 | `Models.Segmentation.YOLO.PERSON.l_person` | YOLO | `yolo11l-seg.pt` | YOLO11-l person seg (stock, ultralytics) |
 | `Models.Segmentation.SegFace.Face.swinb_celeba_512` | SegFace | `segface_swinb_celeba_512.pt` | SegFace Swin-B @ 512, CelebAMask-HQ (19 classes) |
