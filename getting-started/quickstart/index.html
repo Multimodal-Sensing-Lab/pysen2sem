@@ -2332,8 +2332,7 @@ frame loop, overlay compositing, and writing an annotated MP4 + JSON dump:</p>
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">data</span> <span class="o">=</span> <span class="n">video</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">output_video</span><span class="o">=</span><span class="s2">"out.mp4"</span><span class="p">,</span> <span class="n">output_json</span><span class="o">=</span><span class="s2">"out.json"</span><span class="p">)</span>
 </span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"processed </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2"> frames"</span><span class="p">)</span>
 </span></code></pre></div>
-<p>A single-model pipeline is just as valid — e.g. <code>s2s.Video(source="clip.mp4",
-pose=s2s.Pose.VRStudent()).run("out.mp4", "out.json")</code>.</p>
+<p>A single-model pipeline is just as valid — e.g. <code>s2s.Video(source="clip.mp4", pose=s2s.Pose.VRStudent()).run("out.mp4", "out.json")</code>.</p>
 </div>
 </div>
 </div>

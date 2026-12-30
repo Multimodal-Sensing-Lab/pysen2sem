@@ -7002,8 +7002,7 @@ call.</p>
 <p>A face stage built on EmotiEffLib's EfficientNets (Savchenko, IEEE SISY 2021),
 trained on AffectNet. It classifies the face box crop into <code>Anger</code>, <code>Contempt</code>,
 <code>Disgust</code>, <code>Fear</code>, <code>Happiness</code>, <code>Neutral</code>, <code>Sadness</code> and <code>Surprise</code>
-(the <code>*_7</code> model has no <code>Contempt</code>) and sets <code>expression = {"label",
-"confidence", "scores"}</code>: the most probable category, its probability, and the
+(the <code>*_7</code> model has no <code>Contempt</code>) and sets <code>expression = {"label", "confidence", "scores"}</code>: the most probable category, its probability, and the
 probability of every category. The multi-task <code>enet_b0_8_va_mtl</code> model also adds
 <code>"valence"</code> and <code>"arousal"</code>, EmotiEffLib's continuous affect estimates (roughly
 in <code>[-1, 1]</code>).</p>
@@ -8552,8 +8551,7 @@ call.</p>
         <p>Image quality of each face crop: brightness, sharpness and relative size.</p>
 <p>A model-free face stage for screening faces before trusting downstream measures
 (landmarks, expression, rPPG): dark, blurred or tiny faces are the usual cause of
-unreliable results. Each face gets <code>quality = {"brightness", "sharpness",
-"area_ratio"}</code>:</p>
+unreliable results. Each face gets <code>quality = {"brightness", "sharpness", "area_ratio"}</code>:</p>
 <ul>
 <li><code>brightness</code> -- mean grey level of the crop in <code>[0, 1]</code>.</li>
 <li><code>sharpness</code> -- variance of the Laplacian of the grey crop (Pech-Pacheco et al.,

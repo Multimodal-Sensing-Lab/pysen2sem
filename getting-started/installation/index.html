@@ -2515,8 +2515,7 @@ compiled into the active OpenCV build, video creation fails with an actionable e
 Installing the FFmpeg command-line program does not automatically change the codecs
 compiled into <code>opencv-python</code>; use an OpenCV build appropriate for the platform when
 you require a specific encoder.</p>
-<p>Some FFmpeg backends print low-level H.264 errors such as <code>Could not find a valid
-device</code> during that probe even though the subsequent <code>mp4v</code> fallback succeeds. To skip
+<p>Some FFmpeg backends print low-level H.264 errors such as <code>Could not find a valid device</code> during that probe even though the subsequent <code>mp4v</code> fallback succeeds. To skip
 the probe, construct the pipeline with <code>Video(..., output_codec="mp4v")</code>. Use
 <code>output_codec="avc1"</code> to require H.264, or <code>output_codec="auto"</code>/<code>None</code> for fallback.</p>
 <p>Annotated outputs never copy source audio.</p>

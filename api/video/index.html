@@ -2828,8 +2828,7 @@ detector: the (tracked) detections are then the faces.</p>
             <td>
               <div class="doc-md-description">
                 <p>Face stages applied, in order, to
-every face -- e.g. <code>[FaceOrientation(), FaceLandmarks(),
-FaceExpression()]</code>. A stage that needs another's output (e.g.
+every face -- e.g. <code>[FaceOrientation(), FaceLandmarks(), FaceExpression()]</code>. A stage that needs another's output (e.g.
 <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;GazeEstimator&lt;/span&gt;" href="../face/#pysen2sem.GazeEstimator"><code>GazeEstimator</code></a> needs
 <a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;FaceLandmarks&lt;/span&gt;" href="../face/#pysen2sem.FaceLandmarks"><code>FaceLandmarks</code></a>) must come after it.
 Requires faces from <code>face</code> or a face <code>detector</code>. Defaults to
@@ -3380,8 +3379,7 @@ pose estimator is provided. Defaults to <code>False</code>.</p>
             <td>
               <div class="doc-md-description">
                 <p>Subset of joint names to show in the
-angle panel, e.g. <code>["leftElbow", "rightElbow", "leftKnee",
-"rightKnee"]</code>. Only used when <code>plot_angles</code> is <code>True</code>. Defaults
+angle panel, e.g. <code>["leftElbow", "rightElbow", "leftKnee", "rightKnee"]</code>. Only used when <code>plot_angles</code> is <code>True</code>. Defaults
 to <code>None</code> (shows all available joints).</p>
               </div>
             </td>
@@ -5263,8 +5261,7 @@ detectors configured, returns copies of the frames with empty detection lists.</
             </td>
             <td>
               <div class="doc-md-description">
-                <p>One <code>(combined_frame,
-all_detections)</code> tuple per input frame. <code>combined_frame</code> is the
+                <p>One <code>(combined_frame, all_detections)</code> tuple per input frame. <code>combined_frame</code> is the
 frame with detection boxes drawn; <code>all_detections</code> is a list with
 one <code>(N, 6)</code> array per detector, each row
 <code>(x1, y1, x2, y2, conf, cls)</code>.</p>

@@ -3537,9 +3537,9 @@ single-subject lock heuristic, and the on-frame overlay style.
 Every field has a sensible default, so <code>TrackerConfig()</code> is a valid,
 ready-to-use configuration.</p>
 <p>Settings can be provided two ways, and both may be mixed::</p>
-<div class="language-text highlight"><pre><span></span><code>cfg = TrackerConfig(tracker_type="ocsort", classes=[0])   # via constructor kwargs
-cfg.debug_mode = True                                # via attribute assignment
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cfg = TrackerConfig(tracker_type="ocsort", classes=[0])   # via constructor kwargs
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cfg.debug_mode = True                                # via attribute assignment
+</span></code></pre></div>
 <p>Any keyword that is not a known field raises <code>TypeError</code>, which guards against
 silent typos — including at construction time, so a misspelled setting is never
 accepted and then ignored.</p>
