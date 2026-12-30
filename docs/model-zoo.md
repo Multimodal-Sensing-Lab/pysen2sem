@@ -93,7 +93,7 @@ Where a checkpoint comes from depends on the backend:
 | Source | Which models | Notes |
 |---|---|---|
 | **Ultralytics** (auto, on demand) | All `Pose.YOLO`; every `PERSON` YOLO/RT-DETR variant (`Detection.YOLO.PERSON`, `Detection.RTDETR.PERSON`, `Segmentation.YOLO.PERSON`) | `download_model` returns `None` — ultralytics fetches stock weights itself |
-| **`tharindu326/physiotrack`** (Hugging Face) | Detection FACE / VRFACE / VR / VRSTUDENT, RT-DETR VRSTUDENT, Segmentation VRHEAD, DDH, Face Orientation, Canonicalizer (3DPCNet), DepthAnythingV2, ZipDepth, SegFace | Project-hosted checkpoints |
+| **`Multimodal-Sensing-Lab/pysen2sem`** (Hugging Face) | Detection FACE / VRFACE / VR / VRSTUDENT, RT-DETR VRSTUDENT, Segmentation VRHEAD, DDH, Face Orientation, Canonicalizer (3DPCNet), DepthAnythingV2, ZipDepth, SegFace | Project-hosted checkpoints, each with a pinned SHA-256. A download is refused if the checksum differs |
 | **Upstream publishers, pinned + SHA-256** | Face Landmarks → MediaPipe model storage; Face Expression → `sb-ai-lab/EmotiEffLib`; Face Gaze → `hysts/ptgaze-*` | Fetched at a fixed revision and refused if the checksum differs |
 | **Upstream Hugging Face repos** | `Sapiens` pose → `noahcao/sapiens-pose-coco`; `Sapiens` seg → `facebook/sapiens-seg-{size}-torchscript`; `ViTPose` → `JunkyByte/easy_ViTPose`; `MotionBERT` → `walterzhu/MotionBERT` | Fetched from the original authors' repos |
 
@@ -139,7 +139,7 @@ result = pose.predict(frame)
 | `Models.Detection.YOLO.PERSON.l_person` | YOLO | `yolo11l.pt` | YOLO11-l person (stock, ultralytics) |
 | `Models.Detection.YOLO.FACE.n_face` | YOLO | `yolov11n-face.pt` | YOLO11-n face |
 | `Models.Detection.YOLO.FACE.m_face` | YOLO | `yolov11m-face.pt` | YOLO11-m face |
-| `Models.Detection.YOLO.FACE.l_face` | YOLO | `yolov11l-face.pt` | YOLO11-l face |
+| `Models.Detection.YOLO.FACE.l_face` | YOLO | `yolov11l-face.pt` | YOLO11-l face. The weights are not hosted yet, so the file has to be placed in the cache by hand |
 | `Models.Detection.YOLO.VRFACE.l_vrface` | YOLO | `yolov12l-face.pt` | YOLO12-l VR face |
 | `Models.Detection.YOLO.VR.m_vr` | YOLO | `yolo11m_VR_head.pt` | Only published VR-head size; masks are discarded by the detection API |
 | `Models.Detection.YOLO.VRSTUDENT.m_vrstudent` | YOLO | `yolo11m_VRstudent.pt` | YOLO11-m VR-student |

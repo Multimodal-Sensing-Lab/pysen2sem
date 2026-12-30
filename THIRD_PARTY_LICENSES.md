@@ -62,7 +62,7 @@ that *re-hosting* is itself the licence-sensitive act:
 
 | Source | Notes |
 |---|---|
-| `tharindu326/physiotrack` (Hugging Face) | Project-hosted. Includes **re-hosted Depth-Anything-V2 weights**, i.e. this project redistributes them — the upstream licence must permit that. |
+| `Multimodal-Sensing-Lab/pysen2sem` (Hugging Face) | Project-hosted, SHA-256 verified. Includes **re-hosted Depth-Anything-V2 weights**, identical to the upstream files, i.e. this project redistributes them. Licence tags of the upstream repositories: Small **Apache-2.0**, Base and Large **CC-BY-NC-4.0** (non-commercial). |
 | `facebook/sapiens-*`, `noahcao/sapiens-pose-coco` | Upstream Sapiens weights. **VERIFY** terms. |
 | `JunkyByte/easy_ViTPose` | Upstream ViTPose weights. **VERIFY**. |
 | `walterzhu/MotionBERT` | Upstream MotionBERT weights. **VERIFY**; see SMPL note above. |
@@ -75,7 +75,9 @@ that *re-hosting* is itself the licence-sensitive act:
 
 1. Reconcile the **ultralytics AGPL-3.0** dependency with the project's GPL-3.0 claim.
 2. Vendor the upstream `LICENSE` text for every component listed above.
-3. Confirm redistribution rights for the **re-hosted Depth-Anything-V2** weights.
+3. State the licence of every file on the card of the project weights repository. The
+   **re-hosted Depth-Anything-V2** Base and Large weights are CC-BY-NC-4.0. The alternative
+   is to fetch them from their upstream repositories.
 4. Resolve the **SMPL**, **VideoPose3D**, **AffectNet** (expression weights) and
    **ETH-XGaze / MPIIGaze / MPIIFaceGaze** (gaze weights) non-commercial terms, which are incompatible with an
    unqualified "free for any use" reading of GPL-3.0.

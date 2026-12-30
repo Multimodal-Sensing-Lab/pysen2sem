@@ -236,3 +236,68 @@ class TestFaceRegistry:
         path = Models._download_file("https://example.invalid/w", "w.bin", target,
                                      sha256=good)
         assert Path(path).read_bytes() == b"bytes"
+
+
+class TestProjectRepository:
+    """Checkpoints of the project repository are pinned by their SHA-256."""
+
+    # Named in the registry, but not uploaded to the project repository.
+    NOT_HOSTED = {"yolov11l-face.pt"}
+
+    @staticmethod
+    def _project_members(monkeypatch, target):
+        """Registry members whose download goes to the project repository."""
+        calls = []
+
+        def record(url, file_name, download_path, sha256=None):
+            calls.append((url, file_name, sha256))
+            return os.path.join(str(download_path), file_name)
+
+        monkeypatch.setattr(Models, "_download_file", staticmethod(record))
+        members = {}
+        for _, _, _, member in Models._walk():
+            if not member.value:
+                continue
+            before = len(calls)
+            try:
+                Models.download_model(member, str(target))
+            except FileNotFoundError:
+                members[member.value] = (member, None, None)
+                continue
+            if len(calls) > before and calls[-1][0].startswith(Models._PROJECT_REPO):
+                members[member.value] = (member, calls[-1][0], calls[-1][2])
+        return members
+
+    def test_the_project_repository_is_the_one_of_the_lab(self):
+        assert Models._PROJECT_REPO == (
+            "https://huggingface.co/Multimodal-Sensing-Lab/pysen2sem/resolve/main")
+
+    def test_every_hosted_checkpoint_is_downloaded_with_its_checksum(self, isolated_home,
+                                                                     monkeypatch):
+        members = self._project_members(monkeypatch, isolated_home / "weights")
+        hosted = {name: entry for name, entry in members.items()
+                  if name not in self.NOT_HOSTED}
+        assert len(hosted) == 22
+        assert set(hosted) == set(Models._PROJECT_SHA256)
+        for name, (_, url, sha256) in hosted.items():
+            assert url == f"{Models._PROJECT_REPO}/{name}?download=true"
+            assert sha256 == Models._PROJECT_SHA256[name]
+            assert len(sha256) == 64 and set(sha256) <= set("0123456789abcdef")
+
+    def test_a_checkpoint_that_is_not_hosted_is_reported_and_can_be_placed_by_hand(
+            self, isolated_home, monkeypatch):
+        import requests
+
+        def no_network(*args, **kwargs):
+            raise AssertionError("no request is expected for a file that is not hosted")
+
+        monkeypatch.setattr(requests, "get", no_network)
+        member = Models.Detection.YOLO.FACE.l_face
+        assert member.value in self.NOT_HOSTED
+        assert member.value not in Models._PROJECT_SHA256
+        with pytest.raises(FileNotFoundError, match="not hosted on the project repository"):
+            Models.resolve(member)
+        placed = weights_dir() / member.value
+        placed.write_bytes(b"placed by hand")
+        assert Models.resolve(member) == str(placed)
+        assert Models.download_model(member) == str(placed)

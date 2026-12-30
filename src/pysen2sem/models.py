@@ -480,19 +480,86 @@ class Models:
 
     #: The project's HuggingFace repository, which hosts every checkpoint not fetched
     #: from its upstream publisher.
-    _PROJECT_REPO = "https://huggingface.co/tharindu326/physiotrack/resolve/main"
+    _PROJECT_REPO = "https://huggingface.co/Multimodal-Sensing-Lab/pysen2sem/resolve/main"
+
+    #: SHA-256 of every checkpoint that the registry fetches from the project
+    #: repository. A download whose digest differs is refused, so a file that is
+    #: replaced on the host cannot change the results of a released version unnoticed.
+    #: A new checkpoint is added here together with its registry member.
+    _PROJECT_SHA256 = {
+        '6DRepNet360_Full-Rotation_300W_LP+Panoptic.pth':
+            "3ee08f1e04b8d452a6c4a40926a6f38051894ae6d0aaa6d191fe6d8bc6e4f9c6",
+        'CMVS-FO-VR_epoch80.pth':
+            "bb65524d887d6d4a007bae1ff30bbb0098f9f0d2adbd7ff7372995c96ad841b8",
+        'best_epoch_DDHPose.bin':
+            "f58a3274a024ac0dbe0e0c11c40cbbbac850cbeaf89be00bfc7192f463f1dea3",
+        'best_model_3DPCNetS2.pth':
+            "9b88d29a4cd13de72a6b310fee339c57063f3709f8bf1f2d124c3108751c390b",
+        'best_model_3DPCNetS3.pth':
+            "086cef9c1696f10ac790e4c4da27f325fc39f529376ec63e941567d8df2eec02",
+        'best_model_3DPCNetTC48_byAction.pth':
+            "aeaf7636448168ef02e884660b4d4458385aa67ea8542440ba74dd1517332f00",
+        'best_model_3DPCNetTC48_byCam.pth':
+            "f542d585e6685206aa665d788dca529c88b2a9272609a30a21a363f1c7a615b1",
+        'depth_anything_v2_vitb.pth':
+            "0d2b7002e62d39d655571c371333340bd88f67ab95050c03591555aa05645328",
+        'depth_anything_v2_vitl.pth':
+            "a7ea19fa0ed99244e67b624c72b8580b7e9553043245905be58796a608eb9345",
+        'depth_anything_v2_vits.pth':
+            "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+        'segface_swinb_celeba_512.pt':
+            "ed84c98eae626924e63925a199db4cfa1e9db0756ec793ea0768b9c97770ac64",
+        'yolo11l_RLDETR_VRstudent.pt':
+            "ff3861130a2d64584daabf35165a63696f965408b31a7b2fe37fc6fef1799d7e",
+        'yolo11l_VRstudent.pt':
+            "4374082f3fec4ee873734244e8c61acfd73f7261bf5fa2dde4ee8aa902eba334",
+        'yolo11m_VR_head.pt':
+            "689f500d9814831fb58000cdc7231abbe3e6158f07e85087ff0c6341a601f54d",
+        'yolo11m_VRstudent.pt':
+            "ba63790eee4f731caed105711ae9e457c064280fd9e11031c4742ded1ee54114",
+        'yolo11x_RLDETR_VRstudent.pt':
+            "a6c05740a0c4ed74823c1ddba5cbe2f8b3c491d35167759c386ec47c98ec1703",
+        'yolo8m_VR_head_251029.pt':
+            "b56537fa35b7df110794b50d9f3607ca5102be7a32414545f79485e133ce80a5",
+        'yolov11m-face.pt':
+            "6ccbe920c1fac95ed84de570519e89fbe24d326d466a7aae297960b3ecc6c661",
+        'yolov11n-face.pt':
+            "9420a9d4933940d2202f511d45df1750e3c1546dd9efc7a3985caae3bbbf7ed2",
+        'yolov12l-face.pt':
+            "e6c2424dbeb78be0a03af61e3d53cc103786aa24f040e727084e4e027b7918fa",
+        'zipdepth_base.pth':
+            "a55910bb0b99c8c5e641cb9206e810b269690ad94e8a2ef08c827c4679391a65",
+        'zipdepth_base_npu.pth':
+            "627c04fda584133ead4310074884a4a037061b4c01ba86e73e492ea30fab570d",
+    }
 
     @staticmethod
     def _download_project_model(model_info, download_path):
         """Download a checkpoint hosted on the project's HuggingFace repository.
 
-        A registry value with a directory part (e.g. ``"sub/weights.bin"``) is cached
-        under the same subdirectory.
+        The expected SHA-256 comes from ``_PROJECT_SHA256``, and a download whose
+        digest differs is refused. A registry value with a directory part (e.g.
+        ``"sub/weights.bin"``) is cached under the same subdirectory.
+
+        Raises:
+            FileNotFoundError: If the registry names a file that the project
+                repository does not host. A copy placed by hand in the weight cache
+                is still used, because the cache is read before any download.
         """
         file_name = model_info['file_name']
         target_dir = os.path.join(download_path, os.path.dirname(file_name))
+        base_name = os.path.basename(file_name)
+        if os.path.exists(os.path.join(target_dir, base_name)):
+            return os.path.join(target_dir, base_name)
+        sha256 = Models._PROJECT_SHA256.get(file_name)
+        if sha256 is None:
+            raise FileNotFoundError(
+                f"The weights '{file_name}' of {model_info['path']} are not hosted on "
+                f"the project repository yet. To use this model, place the file in: "
+                f"{os.path.abspath(target_dir)}/"
+            )
         return Models._download_file(f"{Models._PROJECT_REPO}/{file_name}?download=true",
-                                     os.path.basename(file_name), target_dir)
+                                     base_name, target_dir, sha256=sha256)
 
     @staticmethod
     def _download_sapiens_model(model_info, download_path):
@@ -643,7 +710,11 @@ class Models:
 
         Raises:
             ValueError: If ``model_enum`` is not a registry member.
+            FileNotFoundError: If the weights are neither cached nor hosted on the
+                project repository.
             requests.exceptions.RequestException: If a required download fails.
+            IOError: If a download is truncated or its SHA-256 differs from the
+                pinned one.
 
         Example:
             ```python
@@ -709,8 +780,13 @@ class Models:
         Raises:
             ValueError: If ``model_enum`` is not an ``Enum`` instance, cannot be
                 located in the registry, or belongs to an unknown backend.
+            FileNotFoundError: If the registry names a file that the project
+                repository does not host.
             requests.exceptions.RequestException: If the HTTP download fails (a
                 partial file is removed before re-raising).
+            IOError: If the download is truncated or its SHA-256 differs from the
+                pinned one. Checkpoints of the project repository and the
+                third-party face weights are verified in this way.
 
         Example:
             ```python
